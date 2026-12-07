@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mon CV - EmploiGabon</title>
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="header-top">
+                <div class="logo"><a href="index.html"><i class="fas fa-briefcase"></i><span>E<span class="highlight">wilo</span></span></a></div>
+                <nav class="nav-desktop"><ul><li><a href="offres.html">Offres</a></li><li><a href="barometre.html">Baromètre</a></li><li><a href="blog.html">Ressources</a></li><li><a href="contact.html">Contact</a></li></ul></nav>
+                <div class="header-actions"><a href="candidat-dashboard.html" class="btn btn-primary"><i class="fas fa-user"></i> Mon Espace</a><button class="btn btn-outline" onclick="logout()"><i class="fas fa-sign-out-alt"></i></button></div>
+            </div>
+        </div>
+    </header>
+
+    <section class="dashboard-section">
+        <div class="container">
+            <div class="dashboard-layout">
+                <aside class="dashboard-sidebar">
+                    <div class="dashboard-user"><div class="user-avatar"><i class="fas fa-user"></i></div><div class="user-name">Jean Dupont</div><div class="user-role">Candidat</div></div>
+                    <ul class="dashboard-nav">
+                        <li class="nav-section">Navigation</li>
+                        <li><a href="candidat-dashboard.html"><i class="fas fa-tachometer-alt"></i> Tableau de bord</a></li>
+                        <li><a href="candidat-profil.html"><i class="fas fa-user-circle"></i> Mon profil</a></li>
+                        <li><a href="candidat-candidatures.html"><i class="fas fa-file-alt"></i> Mes candidatures</a></li>
+                        <li><a href="candidat-favoris.html"><i class="fas fa-bookmark"></i> Offres sauvegardées</a></li>
+                        <li><a href="candidat-alertes.html"><i class="fas fa-bell"></i> Mes alertes</a></li>
+                        <li><a href="candidat-messagerie.html"><i class="fas fa-comments"></i> Messagerie</a></li>
+                        <li class="nav-section">Documents</li>
+                        <li><a href="candidat-cv.html" class="active"><i class="fas fa-file-pdf"></i> Mon CV</a></li>
+                        <li class="nav-section">Paramètres</li>
+                        <li><a href="candidat-parametres.html"><i class="fas fa-cog"></i> Configuration</a></li>
+                        <li><a href="#" onclick="logout(); return false;"><i class="fas fa-sign-out-alt"></i> Déconnexion</a></li>
+                    </ul>
+                </aside>
+
+                <main class="dashboard-main">
+                    <div class="dashboard-header">
+                        <h1><i class="fas fa-file-pdf"></i> Mon CV</h1>
+                        <button class="btn btn-primary" onclick="document.getElementById('cvUpload').click()"><i class="fas fa-upload"></i> Uploader un CV</button>
+                    </div>
+
+                    <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px;">
+                        <div class="chart-card">
+                            <div style="display: flex; gap: 15px; align-items: center; margin-bottom: 15px;">
+                                <div style="width: 60px; height: 60px; background: var(--danger); color: white; border-radius: var(--radius); display: flex; align-items: center; justify-content: center; font-size: 1.5rem;"><i class="fas fa-file-pdf"></i></div>
+                                <div><h4 style="margin: 0;">CV_Jean_Dupont_2026.pdf</h4><p style="margin: 5px 0 0; font-size: 0.85rem; color: var(--gray);">245 KB • Ajouté le 01/09/2026</p></div>
+                            </div>
+                            <div style="display: flex; gap: 10px;">
+                                <button class="btn btn-primary" style="flex: 1;" onclick="showToast('success', 'Téléchargement lancé', 'Votre CV sera téléchargé')"><i class="fas fa-download"></i> Télécharger</button>
+                                <button class="btn btn-outline"><i class="fas fa-eye"></i></button>
+                                <button class="btn btn-outline" style="color: var(--danger); border-color: var(--danger);"><i class="fas fa-trash"></i></button>
+                            </div>
+                        </div>
+
+                        <div class="chart-card" style="border: 2px dashed var(--primary); background: var(--light); text-align: center; padding: 40px 20px;">
+                            <i class="fas fa-cloud-upload-alt" style="font-size: 3rem; color: var(--primary); margin-bottom: 15px;"></i>
+                            <h4 style="color: var(--primary); margin-bottom: 10px;">Ajouter une nouvelle version</h4>
+                            <p style="color: var(--gray); font-size: 0.9rem; margin-bottom: 20px;">PDF ou Word, max 5MB</p>
+                            <input type="file" id="cvUpload" accept=".pdf,.doc,.docx" style="display: none;" onchange="handleFileUpload(this, file => showToast('success', 'CV uploadé', file.name))">
+                            <button class="btn btn-primary" onclick="document.getElementById('cvUpload').click()"><i class="fas fa-upload"></i> Choisir un fichier</button>
+                        </div>
+                    </div>
+
+                    <div style="margin-top: 30px;">
+                        <h3 style="color: var(--primary); margin-bottom: 15px;"><i class="fas fa-magic"></i> CV Builder intégré</h3>
+                        <div class="chart-card">
+                            <p style="color: var(--gray); margin-bottom: 20px;">Créez un CV professionnel directement sur EmploiGabon à partir de votre profil.</p>
+                            <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                                <button class="btn btn-primary"><i class="fas fa-edit"></i> Éditer mon CV</button>
+                                <button class="btn btn-outline"><i class="fas fa-eye"></i> Aperçu</button>
+                                <button class="btn btn-success"><i class="fas fa-download"></i> Télécharger en PDF</button>
+                            </div>
+                        </div>
+                    </div>
+                </main>
+            </div>
+        </div>
+    </section>
+
+    <div class="toast-container" id="toastContainer"></div>
+    <script src="js/app.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/utils.js"></script>
+</body>
+</html>

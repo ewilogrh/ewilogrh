@@ -1,0 +1,54 @@
+
+---
+
+## 📄 FICHIER 6 : `validate-links.sh` (Script de validation post-correction)
+
+```bash
+#!/bin/bash
+
+# ============================================
+# EMPLOI GABON - VALIDATEUR DE LIENS
+# Vérifie qu'il ne reste plus de href="#"
+# Usage: ./validate-links.sh
+# ============================================
+
+PROJECT_DIR="$(cd "$(dirname "$0")" && pwd)"
+HTML_FILES=$(find "$PROJECT_DIR" -name "*.html" -not -path "*/node_modules/*" -not -path "*/backups/*")
+
+# Couleurs
+RED='\033[0;31m'
+GREEN='\033[0;32m'
+YELLOW='\033[1;33m'
+NC='\033[0m'
+
+echo "========================================"
+echo "  VALIDATEUR DE LIENS - EMPLOI GABON"
+echo "========================================"
+echo ""
+
+total_issues=0
+
+for file in $HTML_FILES; do
+    # Chercher les href="#" restants
+    issues=$(grep -n 'href="#"' "$file" 2>/dev/null)
+    
+    if [ -n "$issues" ]; then
+        count=$(echo "$issues" | wc -l)
+        echo -e "${RED}❌ $(basename "$file"): $count lien(s) href=\"#\" restant(s)${NC}"
+        echo "$issues" | while read -r line; do
+            echo "   $line"
+        done
+        echo ""
+        total_issues=$((total_issues + count))
+    fi
+done
+
+echo "========================================"
+if [ $total_issues -eq 0 ]; then
+    echo -e "${GREEN}✅ Tous les liens sont corrigés !${NC}"
+else
+    echo -e "${RED}❌ $total_issues lien(s) href=\"#\" restant(s) à corriger${NC}"
+fi
+echo "========================================"
+
+exit $total_issues

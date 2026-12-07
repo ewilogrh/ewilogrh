@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mes Candidatures - EmploiGabon</title>
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="header-top">
+                <div class="logo"><a href="index.html"><i class="fas fa-briefcase"></i><span>E<span class="highlight">wilo</span></span></a></div>
+                <nav class="nav-desktop"><ul><li><a href="offres.html">Offres</a></li><li><a href="barometre.html">Baromètre</a></li><li><a href="blog.html">Ressources</a></li><li><a href="contact.html">Contact</a></li></ul></nav>
+                <div class="header-actions">
+                    <a href="candidat-dashboard.html" class="btn btn-primary"><i class="fas fa-user"></i> Mon Espace</a>
+                    <button class="btn btn-outline" onclick="logout()"><i class="fas fa-sign-out-alt"></i></button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <section class="dashboard-section">
+        <div class="container">
+            <div class="dashboard-layout">
+                <aside class="dashboard-sidebar">
+                    <div class="dashboard-user">
+                        <div class="user-avatar"><i class="fas fa-user"></i></div>
+                        <div class="user-name">Jean Dupont</div>
+                        <div class="user-role">Candidat</div>
+                    </div>
+                    <ul class="dashboard-nav">
+                        <li class="nav-section">Navigation</li>
+                        <li><a href="candidat-dashboard.html"><i class="fas fa-tachometer-alt"></i> Tableau de bord</a></li>
+                        <li><a href="candidat-profil.html"><i class="fas fa-user-circle"></i> Mon profil</a></li>
+                        <li><a href="candidat-candidatures.html" class="active"><i class="fas fa-file-alt"></i> Mes candidatures <span style="margin-left: auto; background: var(--primary); color: white; padding: 2px 8px; border-radius: 10px; font-size: 0.75rem;">5</span></a></li>
+                        <li><a href="candidat-favoris.html"><i class="fas fa-bookmark"></i> Offres sauvegardées</a></li>
+                        <li><a href="candidat-alertes.html"><i class="fas fa-bell"></i> Mes alertes</a></li>
+                        <li class="nav-section">Outils</li>
+                        <li><a href="#"><i class="fas fa-file-pdf"></i> Mon CV</a></li>
+                        <li><a href="#"><i class="fas fa-comments"></i> Messagerie</a></li>
+                        <li><a href="#"><i class="fas fa-cog"></i> Paramètres</a></li>
+                        <li><a href="#" onclick="logout(); return false;"><i class="fas fa-sign-out-alt"></i> Déconnexion</a></li>
+                    </ul>
+                </aside>
+
+                <main class="dashboard-main">
+                    <div class="dashboard-header">
+                        <h1><i class="fas fa-file-alt"></i> Mes Candidatures</h1>
+                        <div style="display: flex; gap: 10px;">
+                            <button class="btn btn-outline" onclick="exportCandidatures()"><i class="fas fa-download"></i> Exporter</button>
+                            <button class="btn btn-primary" onclick="addCandidature()"><i class="fas fa-plus"></i> Ajouter manuellement</button>
+                        </div>
+                    </div>
+
+                    <!-- Vue toggle -->
+                    <div style="display: flex; gap: 10px; margin-bottom: 20px;">
+                        <button class="btn btn-primary view-btn active" data-view="kanban"><i class="fas fa-columns"></i> Vue Kanban</button>
+                        <button class="btn btn-outline view-btn" data-view="list"><i class="fas fa-list"></i> Vue Liste</button>
+                        <div style="margin-left: auto; display: flex; gap: 10px; align-items: center;">
+                            <label style="font-size: 0.9rem;">Filtrer:</label>
+                            <select class="form-control" style="width: auto; padding: 8px 15px;" id="filterStatus">
+                                <option value="">Tous les statuts</option>
+                                <option value="postulee">Postulée</option>
+                                <option value="etude">À l'étude</option>
+                                <option value="entretien">Entretien</option>
+                                <option value="offre">Offre reçue</option>
+                                <option value="acceptee">Acceptée</option>
+                                <option value="refusee">Refusée</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Vue Kanban -->
+                    <div id="kanbanView" class="kanban-board">
+                        <div class="kanban-column" data-status="postulee">
+                            <div class="kanban-column-header">
+                                <span class="kanban-column-title"><i class="fas fa-paper-plane"></i> Postulée</span>
+                                <span class="kanban-column-count">2</span>
+                            </div>
+                            <div class="kanban-cards">
+                                <div class="kanban-card" draggable="true">
+                                    <div class="kanban-card-title">Développeur Full Stack</div>
+                                    <div class="kanban-card-company">TechGabon SARL</div>
+                                    <div class="kanban-card-meta">
+                                        <span><i class="fas fa-calendar"></i> 06/09</span>
+                                        <span><i class="fas fa-map-marker-alt"></i> LBV</span>
+                                    </div>
+                                </div>
+                                <div class="kanban-card" draggable="true">
+                                    <div class="kanban-card-title">Analyste Data</div>
+                                    <div class="kanban-card-company">Moov Africa</div>
+                                    <div class="kanban-card-meta">
+                                        <span><i class="fas fa-calendar"></i> 05/09</span>
+                                        <span><i class="fas fa-map-marker-alt"></i> LBV</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="kanban-column" data-status="etude">
+                            <div class="kanban-column-header">
+                                <span class="kanban-column-title"><i class="fas fa-search"></i> À l'étude</span>
+                                <span class="kanban-column-count">1</span>
+                            </div>
+                            <div class="kanban-cards">
+                                <div class="kanban-card" draggable="true">
+                                    <div class="kanban-card-title">Comptable Senior</div>
+                                    <div class="kanban-card-company">BGFI Bank</div>
+                                    <div class="kanban-card-meta">
+                                        <span><i class="fas fa-calendar"></i> 04/09</span>
+                                        <span><i class="fas fa-map-marker-alt"></i> LBV</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="kanban-column" data-status="entretien">
+                            <div class="kanban-column-header">
+                                <span class="kanban-column-title"><i class="fas fa-comments"></i> Entretien</span>
+                                <span class="kanban-column-count">1</span>
+                            </div>
+                            <div class="kanban-cards">
+                                <div class="kanban-card" draggable="true">
+                                    <div class="kanban-card-title">Chef de projet IT</div>
+                                    <div class="kanban-card-company">Airtel Gabon</div>
+                                    <div class="kanban-card-meta">
+                                        <span><i class="fas fa-calendar"></i> 01/09</span>
+                                        <span><i class="fas fa-clock"></i> 15/09 10h</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="kanban-column" data-status="acceptee">
+                            <div class="kanban-column-header">
+                                <span class="kanban-column-title"><i class="fas fa-check-circle"></i> Acceptée</span>
+                                <span class="kanban-column-count">1</span>
+                            </div>
+                            <div class="kanban-cards">
+                                <div class="kanban-card" draggable="true" style="border-left-color: var(--secondary);">
+                                    <div class="kanban-card-title">Lead Developer</div>
+                                    <div class="kanban-card-company">Société Générale</div>
+                                    <div class="kanban-card-meta">
+                                        <span><i class="fas fa-calendar"></i> 28/08</span>
+                                        <span><i class="fas fa-money-bill"></i> 1.8M</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Vue Liste (cachée par défaut) -->
+                    <div id="listView" style="display: none;">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Poste</th>
+                                    <th>Entreprise</th>
+                                    <th>Date</th>
+                                    <th>Statut</th>
+                                    <th>Prochaine étape</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>Développeur Full Stack</strong></td>
+                                    <td>TechGabon SARL</td>
+                                    <td>06/09/2026</td>
+                                    <td><span class="status-badge status-study">À l'étude</span></td>
+                                    <td>-</td>
+                                    <td><div class="actions"><button class="btn btn-icon btn-outline"><i class="fas fa-eye"></i></button><button class="btn btn-icon btn-outline"><i class="fas fa-edit"></i></button><button class="btn btn-icon btn-outline"><i class="fas fa-trash"></i></button></div></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Comptable Senior</strong></td>
+                                    <td>BGFI Bank</td>
+                                    <td>04/09/2026</td>
+                                    <td><span class="status-badge status-interview">Entretien</span></td>
+                                    <td>15/09 à 10h</td>
+                                    <td><div class="actions"><button class="btn btn-icon btn-outline"><i class="fas fa-eye"></i></button><button class="btn btn-icon btn-outline"><i class="fas fa-edit"></i></button></div></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Chef de projet IT</strong></td>
+                                    <td>Airtel Gabon</td>
+                                    <td>01/09/2026</td>
+                                    <td><span class="status-badge status-accepted">Acceptée</span></td>
+                                    <td>Signature contrat</td>
+                                    <td><div class="actions"><button class="btn btn-icon btn-outline"><i class="fas fa-eye"></i></button></div></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- Statistiques -->
+                    <div style="margin-top: 40px;">
+                        <h3 style="color: var(--primary); margin-bottom: 20px;"><i class="fas fa-chart-bar"></i> Statistiques</h3>
+                        <div class="stats-grid" style="grid-template-columns: repeat(4, 1fr);">
+                            <div class="stat-card" style="background: linear-gradient(135deg, #1976d2, #1565c0);">
+                                <div class="stat-icon"><i class="fas fa-paper-plane"></i></div>
+                                <div class="stat-value">5</div>
+                                <div class="stat-label">Total candidatures</div>
+                            </div>
+                            <div class="stat-card" style="background: linear-gradient(135deg, #f57c00, #ef6c00);">
+                                <div class="stat-icon"><i class="fas fa-percentage"></i></div>
+                                <div class="stat-value">40%</div>
+                                <div class="stat-label">Taux de réponse</div>
+                            </div>
+                            <div class="stat-card" style="background: linear-gradient(135deg, #388e3c, #2e7d32);">
+                                <div class="stat-icon"><i class="fas fa-clock"></i></div>
+                                <div class="stat-value">7j</div>
+                                <div class="stat-label">Temps moyen réponse</div>
+                            </div>
+                            <div class="stat-card" style="background: linear-gradient(135deg, #7b1fa2, #6a1b9a);">
+                                <div class="stat-icon"><i class="fas fa-trophy"></i></div>
+                                <div class="stat-value">1</div>
+                                <div class="stat-label">Offres acceptées</div>
+                            </div>
+                        </div>
+                    </div>
+                </main>
+            </div>
+        </div>
+    </section>
+
+    <!-- Modal Ajouter candidature -->
+    <div class="modal-overlay" id="addCandidatureModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h2><i class="fas fa-plus"></i> Ajouter une candidature</h2>
+                <button class="modal-close" onclick="closeModal('addCandidatureModal')"><i class="fas fa-times"></i></button>
+            </div>
+            <form id="addCandidatureForm">
+                <div class="form-group"><label>Poste <span class="required">*</span></label><input type="text" class="form-control" required></div>
+                <div class="form-group"><label>Entreprise <span class="required">*</span></label><input type="text" class="form-control" required></div>
+                <div class="form-row">
+                    <div class="form-group"><label>Date de candidature</label><input type="date" class="form-control"></div>
+                    <div class="form-group"><label>Statut</label>
+                        <select class="form-control">
+                            <option>Postulée</option><option>À l'étude</option><option>Entretien</option><option>Offre reçue</option><option>Acceptée</option><option>Refusée</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group"><label>Notes personnelles</label><textarea class="form-control" rows="3"></textarea></div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;"><i class="fas fa-save"></i> Enregistrer</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="toast-container" id="toastContainer"></div>
+
+    <script src="js/app.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/candidat.js"></script>
+    <script>
+        // Toggle vues
+        document.querySelectorAll('.view-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                document.querySelectorAll('.view-btn').forEach(b => { b.classList.remove('btn-primary', 'active'); b.classList.add('btn-outline'); });
+                this.classList.remove('btn-outline'); this.classList.add('btn-primary', 'active');
+                
+                if (this.dataset.view === 'kanban') {
+                    document.getElementById('kanbanView').style.display = 'grid';
+                    document.getElementById('listView').style.display = 'none';
+                } else {
+                    document.getElementById('kanbanView').style.display = 'none';
+                    document.getElementById('listView').style.display = 'block';
+                }
+            });
+        });
+
+        // Drag & Drop Kanban
+        let draggedCard = null;
+        document.querySelectorAll('.kanban-card').forEach(card => {
+            card.addEventListener('dragstart', function() { draggedCard = this; this.style.opacity = '0.5'; });
+            card.addEventListener('dragend', function() { this.style.opacity = '1'; draggedCard = null; });
+        });
+        document.querySelectorAll('.kanban-column').forEach(col => {
+            col.addEventListener('dragover', e => e.preventDefault());
+            col.addEventListener('drop', function(e) {
+                e.preventDefault();
+                if (draggedCard) {
+                    this.querySelector('.kanban-cards').appendChild(draggedCard);
+                    updateColumnCounts();
+                    showToast('success', 'Statut mis à jour', 'La candidature a été déplacée');
+                }
+            });
+        });
+
+        function updateColumnCounts() {
+            document.querySelectorAll('.kanban-column').forEach(col => {
+                const count = col.querySelectorAll('.kanban-card').length;
+                col.querySelector('.kanban-column-count').textContent = count;
+            });
+        }
+
+        function addCandidature() { document.getElementById('addCandidatureModal').classList.add('active'); }
+        function closeModal(id) { document.getElementById(id).classList.remove('active'); }
+        
+        document.getElementById('addCandidatureForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            closeModal('addCandidatureModal');
+            showToast('success', 'Candidature ajoutée', 'Votre candidature a été enregistrée');
+        });
+
+        function exportCandidatures() { showToast('success', 'Export réussi', 'Vos candidatures ont été exportées en CSV'); }
+    </script>
+</body>
+</html>

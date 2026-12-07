@@ -1,0 +1,434 @@
+{
+    "metadata": {
+        "total": 15,
+        "lastUpdate": "2026-09-08T10:00:00Z",
+        "sources": 8
+    },
+    "offres": [
+        {
+            "id": "1",
+            "titre": "Développeur Full Stack Senior",
+            "entreprise": {
+                "nom": "TechGabon SARL",
+                "logo": "assets/images/entreprises/techgabon.png",
+                "secteur": "IT & Digital",
+                "taille": "50-100",
+                "site_web": "https://techgabon.ga"
+            },
+            "localisation": {
+                "province": "Estuaire",
+                "ville": "Libreville",
+                "adresse": "Quartier Louis",
+                "latitude": 0.3904,
+                "longitude": 9.4536,
+                "teletravail": "hybride"
+            },
+            "contrat": {
+                "type": "CDI",
+                "duree": null,
+                "temps_plein": true
+            },
+            "salaire": {
+                "min": 1000000,
+                "max": 1500000,
+                "periode": "mensuel",
+                "devise": "XAF"
+            },
+            "profil": {
+                "experience_min": 5,
+                "experience_max": 10,
+                "formation": "Bac+5 en informatique",
+                "competences": ["JavaScript", "React", "Node.js", "PostgreSQL", "Git", "Docker"],
+                "langues": ["Français", "Anglais"]
+            },
+            "description": "Nous recherchons un Développeur Full Stack Senior pour rejoindre notre équipe technique dynamique. Vous serez responsable du développement et de la maintenance de nos applications web et mobiles.",
+            "missions": [
+                "Développer et maintenir des applications web avec React, Node.js",
+                "Concevoir des APIs RESTful performantes",
+                "Mentorer les développeurs juniors",
+                "Assurer la qualité du code"
+            ],
+            "avantages": ["Mutuelle 100%", "Tickets restaurant", "Télétravail hybride", "13ème mois"],
+            "source": {
+                "id": "s1",
+                "nom": "TechGabon",
+                "url_origine": "https://techgabon.ga/carrieres/1",
+                "date_collecte": "2026-09-06T08:00:00Z"
+            },
+            "statut": "active",
+            "date_publication": "2026-09-06T08:00:00Z",
+            "date_expiration": "2026-09-30T23:59:59Z",
+            "badges": ["nouveau", "featured"],
+            "vues": 245,
+            "candidatures": 24
+        },
+        {
+            "id": "2",
+            "titre": "Comptable Senior",
+            "entreprise": {
+                "nom": "BGFI Bank Gabon",
+                "logo": "assets/images/entreprises/bgfi.png",
+                "secteur": "Finance & Banque",
+                "taille": "500+",
+                "site_web": "https://bgfibank.com"
+            },
+            "localisation": {
+                "province": "Estuaire",
+                "ville": "Libreville",
+                "adresse": "Boulevard de la Liberté",
+                "latitude": 0.3924,
+                "longitude": 9.4536,
+                "teletravail": "non"
+            },
+            "contrat": {
+                "type": "CDI",
+                "duree": null,
+                "temps_plein": true
+            },
+            "salaire": {
+                "min": 1200000,
+                "max": 1800000,
+                "periode": "mensuel",
+                "devise": "XAF"
+            },
+            "profil": {
+                "experience_min": 5,
+                "experience_max": 10,
+                "formation": "Bac+5 en Finance/Comptabilité",
+                "competences": ["Comptabilité générale", "IFRS", "SAP", "Excel avancé"],
+                "langues": ["Français", "Anglais"]
+            },
+            "description": "Poste de comptable senior pour gérer la comptabilité générale et analytique de la banque.",
+            "source": {
+                "id": "s2",
+                "nom": "BGFI Bank",
+                "url_origine": "https://bgfibank.com/carrieres",
+                "date_collecte": "2026-09-07T08:00:00Z"
+            },
+            "statut": "active",
+            "date_publication": "2026-09-07T08:00:00Z",
+            "date_expiration": "2026-10-07T23:59:59Z",
+            "badges": ["urgent"],
+            "vues": 189,
+            "candidatures": 42
+        },
+        {
+            "id": "3",
+            "titre": "Ingénieur Pétrolier",
+            "entreprise": {
+                "nom": "Total Energies Gabon",
+                "logo": "assets/images/entreprises/total.png",
+                "secteur": "Pétrole & Mines",
+                "taille": "500+",
+                "site_web": "https://totalenergies.ga"
+            },
+            "localisation": {
+                "province": "Ogooué-Maritime",
+                "ville": "Port-Gentil",
+                "adresse": "Zone industrielle",
+                "latitude": -0.7167,
+                "longitude": 8.7833,
+                "teletravail": "non"
+            },
+            "contrat": {
+                "type": "CDI",
+                "duree": null,
+                "temps_plein": true
+            },
+            "salaire": {
+                "min": 2500000,
+                "max": 3500000,
+                "periode": "mensuel",
+                "devise": "XAF"
+            },
+            "profil": {
+                "experience_min": 8,
+                "experience_max": 15,
+                "formation": "Ingénieur pétrolier",
+                "competences": ["Forage", "Production", "HSE", "Gestion de projet"],
+                "langues": ["Français", "Anglais"]
+            },
+            "description": "Ingénieur pétrolier expérimenté pour superviser les opérations d'extraction offshore.",
+            "source": {
+                "id": "s3",
+                "nom": "Total Energies",
+                "url_origine": "https://totalenergies.ga/carrieres",
+                "date_collecte": "2026-09-05T08:00:00Z"
+            },
+            "statut": "active",
+            "date_publication": "2026-09-05T08:00:00Z",
+            "date_expiration": "2026-10-05T23:59:59Z",
+            "badges": ["featured"],
+            "vues": 456,
+            "candidatures": 18
+        },
+        {
+            "id": "4",
+            "titre": "Responsable Ressources Humaines",
+            "entreprise": {
+                "nom": "Olam Gabon",
+                "logo": "assets/images/entreprises/olam.png",
+                "secteur": "Agro-industrie",
+                "taille": "500+",
+                "site_web": "https://olamgroup.com"
+            },
+            "localisation": {
+                "province": "Estuaire",
+                "ville": "Libreville",
+                "adresse": "Zone industrielle Owendo",
+                "latitude": 0.2500,
+                "longitude": 9.5000,
+                "teletravail": "hybride"
+            },
+            "contrat": {
+                "type": "CDI",
+                "duree": null,
+                "temps_plein": true
+            },
+            "salaire": {
+                "min": 1500000,
+                "max": 2200000,
+                "periode": "mensuel",
+                "devise": "XAF"
+            },
+            "profil": {
+                "experience_min": 7,
+                "experience_max": 12,
+                "formation": "Master en RH",
+                "competences": ["Gestion RH", "Recrutement", "Droit du travail", "SIRH"],
+                "langues": ["Français", "Anglais"]
+            },
+            "description": "Responsable des ressources humaines pour gérer le recrutement, la formation et la paie.",
+            "source": {
+                "id": "s4",
+                "nom": "Olam Gabon",
+                "url_origine": "https://olamgroup.com/carrieres",
+                "date_collecte": "2026-09-04T08:00:00Z"
+            },
+            "statut": "active",
+            "date_publication": "2026-09-04T08:00:00Z",
+            "date_expiration": "2026-10-04T23:59:59Z",
+            "badges": ["nouveau"],
+            "vues": 234,
+            "candidatures": 31
+        },
+        {
+            "id": "5",
+            "titre": "Infirmier(ère) Diplômé(e)",
+            "entreprise": {
+                "nom": "Clinique Sainte-Marie",
+                "logo": "assets/images/entreprises/clinique.png",
+                "secteur": "Santé",
+                "taille": "50-100",
+                "site_web": null
+            },
+            "localisation": {
+                "province": "Estuaire",
+                "ville": "Libreville",
+                "adresse": "Quartier Batterie IV",
+                "latitude": 0.4000,
+                "longitude": 9.4500,
+                "teletravail": "non"
+            },
+            "contrat": {
+                "type": "CDI",
+                "duree": null,
+                "temps_plein": true
+            },
+            "salaire": {
+                "min": 500000,
+                "max": 800000,
+                "periode": "mensuel",
+                "devise": "XAF"
+            },
+            "profil": {
+                "experience_min": 2,
+                "experience_max": 8,
+                "formation": "Diplôme d'État en soins infirmiers",
+                "competences": ["Soins infirmiers", "Urgences", "Relation patient"],
+                "langues": ["Français"]
+            },
+            "description": "Clinique privée recherche infirmier(ère) diplômé(e) pour son service de soins.",
+            "source": {
+                "id": "s5",
+                "nom": "Emploi.ga",
+                "url_origine": "https://emploi.ga/offre/5",
+                "date_collecte": "2026-09-03T08:00:00Z"
+            },
+            "statut": "active",
+            "date_publication": "2026-09-03T08:00:00Z",
+            "date_expiration": "2026-10-03T23:59:59Z",
+            "badges": [],
+            "vues": 567,
+            "candidatures": 89
+        },
+        {
+            "id": "6",
+            "titre": "Chef de Projet BTP",
+            "entreprise": {
+                "nom": "Construction Plus SARL",
+                "logo": null,
+                "secteur": "BTP & Construction",
+                "taille": "100-250",
+                "site_web": null
+            },
+            "localisation": {
+                "province": "Estuaire",
+                "ville": "Nkok",
+                "adresse": "Zone Économique Spéciale",
+                "latitude": 0.3500,
+                "longitude": 9.6500,
+                "teletravail": "non"
+            },
+            "contrat": {
+                "type": "CDD",
+                "duree": "24 mois",
+                "temps_plein": true
+            },
+            "salaire": {
+                "min": 1500000,
+                "max": 2000000,
+                "periode": "mensuel",
+                "devise": "XAF"
+            },
+            "profil": {
+                "experience_min": 5,
+                "experience_max": 10,
+                "formation": "Ingénieur BTP",
+                "competences": ["Gestion de projet", "AutoCAD", "MS Project", "HSE"],
+                "langues": ["Français"]
+            },
+            "description": "Pilotage de projets de construction industrielle dans la zone économique spéciale de Nkok.",
+            "source": {
+                "id": "s6",
+                "nom": "LinkedIn Gabon",
+                "url_origine": "https://linkedin.com/jobs/6",
+                "date_collecte": "2026-09-02T08:00:00Z"
+            },
+            "statut": "active",
+            "date_publication": "2026-09-02T08:00:00Z",
+            "date_expiration": "2026-10-02T23:59:59Z",
+            "badges": ["nouveau"],
+            "vues": 178,
+            "candidatures": 15
+        },
+        {
+            "id": "7",
+            "titre": "Développeur Mobile Flutter",
+            "entreprise": {
+                "nom": "Airtel Gabon",
+                "logo": "assets/images/entreprises/airtel.png",
+                "secteur": "Télécommunications",
+                "taille": "500+",
+                "site_web": "https://airtel.ga"
+            },
+            "localisation": {
+                "province": "Estuaire",
+                "ville": "Libreville",
+                "adresse": "Immeuble Airtel, Centre-ville",
+                "latitude": 0.3904,
+                "longitude": 9.4536,
+                "teletravail": "hybride"
+            },
+            "contrat": {
+                "type": "CDI",
+                "duree": null,
+                "temps_plein": true
+            },
+            "salaire": {
+                "min": 1200000,
+                "max": 1800000,
+                "periode": "mensuel",
+                "devise": "XAF"
+            },
+            "profil": {
+                "experience_min": 3,
+                "experience_max": 7,
+                "formation": "Bac+5 en informatique",
+                "competences": ["Flutter", "Dart", "Firebase", "REST API", "Git"],
+                "langues": ["Français", "Anglais"]
+            },
+            "description": "Développement d'applications mobiles pour nos services financiers (Airtel Money).",
+            "source": {
+                "id": "s7",
+                "nom": "Airtel Gabon",
+                "url_origine": "https://airtel.ga/carrieres",
+                "date_collecte": "2026-09-01T08:00:00Z"
+            },
+            "statut": "active",
+            "date_publication": "2026-09-01T08:00:00Z",
+            "date_expiration": "2026-10-01T23:59:59Z",
+            "badges": ["featured"],
+            "vues": 312,
+            "candidatures": 28
+        },
+        {
+            "id": "8",
+            "titre": "Analyste Data Scientist",
+            "entreprise": {
+                "nom": "Moov Africa Gabon",
+                "logo": "assets/images/entreprises/moov.png",
+                "secteur": "Télécommunications",
+                "taille": "500+",
+                "site_web": "https://moov.africa/ga"
+            },
+            "localisation": {
+                "province": "Estuaire",
+                "ville": "Libreville",
+                "adresse": "Siège Moov Africa",
+                "latitude": 0.3904,
+                "longitude": 9.4536,
+                "teletravail": "hybride"
+            },
+            "contrat": {
+                "type": "CDI",
+                "duree": null,
+                "temps_plein": true
+            },
+            "salaire": {
+                "min": 1300000,
+                "max": 2000000,
+                "periode": "mensuel",
+                "devise": "XAF"
+            },
+            "profil": {
+                "experience_min": 3,
+                "experience_max": 6,
+                "formation": "Master en Data Science / Statistiques",
+                "competences": ["Python", "R", "SQL", "Machine Learning", "Tableau", "Power BI"],
+                "langues": ["Français", "Anglais"]
+            },
+            "description": "Analyse des données clients et développement de modèles prédictifs pour Moov Money.",
+            "source": {
+                "id": "s8",
+                "nom": "Moov Africa",
+                "url_origine": "https://moov.africa/ga/carrieres",
+                "date_collecte": "2026-08-30T08:00:00Z"
+            },
+            "statut": "active",
+            "date_publication": "2026-08-30T08:00:00Z",
+            "date_expiration": "2026-09-30T23:59:59Z",
+            "badges": [],
+            "vues": 198,
+            "candidatures": 22
+        }
+    ],
+    "secteurs": [
+        { "id": "it", "nom": "IT & Digital", "icone": "fa-laptop-code", "offres": 134 },
+        { "id": "petrole", "nom": "Pétrole & Mines", "icone": "fa-oil-can", "offres": 245 },
+        { "id": "finance", "nom": "Finance & Banque", "icone": "fa-calculator", "offres": 189 },
+        { "id": "btp", "nom": "BTP & Construction", "icone": "fa-hard-hat", "offres": 312 },
+        { "id": "sante", "nom": "Santé", "icone": "fa-heartbeat", "offres": 98 },
+        { "id": "education", "nom": "Éducation", "icone": "fa-graduation-cap", "offres": 76 },
+        { "id": "commerce", "nom": "Commerce & Distribution", "icone": "fa-shopping-cart", "offres": 189 },
+        { "id": "rh", "nom": "Ressources Humaines", "icone": "fa-users", "offres": 67 }
+    ],
+    "villes": [
+        { "id": "libreville", "nom": "Libreville", "province": "Estuaire", "offres": 6500 },
+        { "id": "port-gentil", "nom": "Port-Gentil", "province": "Ogooué-Maritime", "offres": 1800 },
+        { "id": "franceville", "nom": "Franceville", "province": "Haut-Ogooué", "offres": 900 },
+        { "id": "oyem", "nom": "Oyem", "province": "Woleu-Ntem", "offres": 500 },
+        { "id": "moanda", "nom": "Moanda", "province": "Haut-Ogooué", "offres": 350 },
+        { "id": "nkok", "nom": "Nkok (GSEZ)", "province": "Estuaire", "offres": 450 }
+    ]
+}

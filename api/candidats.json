@@ -1,0 +1,428 @@
+{
+    "metadata": {
+        "total": 8,
+        "lastUpdate": "2026-09-08T10:00:00Z",
+        "note": "Données fictives pour démonstration"
+    },
+    "candidats": [
+        {
+            "id": "c1",
+            "email": "jean.dupont@email.com",
+            "password_hash": "hash_demo_123",
+            "nom": "Dupont",
+            "prenom": "Jean",
+            "telephone": "+241 077 12 34 56",
+            "whatsapp": "+241 077 12 34 56",
+            "ville": "Libreville",
+            "province": "Estuaire",
+            "photo": "assets/images/candidats/jean.jpg",
+            "linkedin": "https://linkedin.com/in/jean-dupont",
+            "cv": {
+                "url": "assets/cv/jean_dupont.pdf",
+                "versions": [
+                    {
+                        "id": "v1",
+                        "nom": "CV_Jean_Dupont_2026.pdf",
+                        "url": "assets/cv/jean_dupont.pdf",
+                        "date": "2026-09-01T10:00:00Z",
+                        "taille": 245000
+                    }
+                ],
+                "parsing_data": {
+                    "titre": "Développeur Full Stack Senior",
+                    "experience_annees": 7,
+                    "niveau_etudes": "Bac+5"
+                }
+            },
+            "experiences": [
+                {
+                    "poste": "Développeur Full Stack Senior",
+                    "entreprise": "TechCorp Gabon",
+                    "date_debut": "2022-01",
+                    "date_fin": null,
+                    "actuel": true,
+                    "description": "Développement d'applications web et mobiles avec React et Node.js"
+                },
+                {
+                    "poste": "Développeur Web",
+                    "entreprise": "Digital Solutions",
+                    "date_debut": "2019-06",
+                    "date_fin": "2021-12",
+                    "actuel": false,
+                    "description": "Développement de sites web pour clients locaux"
+                }
+            ],
+            "formations": [
+                {
+                    "diplome": "Master en Informatique",
+                    "etablissement": "Université Omar Bongo (UOB)",
+                    "annee": 2019,
+                    "niveau": "Bac+5"
+                }
+            ],
+            "competences": [
+                "JavaScript", "TypeScript", "React", "Node.js", 
+                "PostgreSQL", "Git", "Docker", "AWS", "Agile/Scrum"
+            ],
+            "langues": [
+                { "langue": "Français", "niveau": "Natif" },
+                { "langue": "Anglais", "niveau": "Courant" }
+            ],
+            "permis": ["B"],
+            "preferences": {
+                "types_poste": ["Développeur Full Stack", "Lead Developer", "Tech Lead"],
+                "secteurs": ["IT & Digital", "Finance", "Télécommunications"],
+                "localisations": ["Libreville", "Port-Gentil"],
+                "salaire_min": 1200000,
+                "type_contrat": ["CDI", "Freelance"],
+                "teletravail": true
+            },
+            "disponibilite": "1 mois",
+            "visibilite": {
+                "visible_recruteurs": true,
+                "visible_agences": true,
+                "anonyme": false
+            },
+            "statut": "actif",
+            "date_inscription": "2026-08-15T10:00:00Z",
+            "derniere_connexion": "2026-09-08T08:30:00Z",
+            "consentement_cnpd": true,
+            "stats": {
+                "vues_profil": 47,
+                "candidatures_envoyees": 12,
+                "offres_sauvegardees": 8,
+                "alertes_actives": 3
+            }
+        },
+        {
+            "id": "c2",
+            "email": "marie.ndong@email.com",
+            "nom": "Ndong",
+            "prenom": "Marie-Claire",
+            "telephone": "+241 077 23 45 67",
+            "whatsapp": "+241 077 23 45 67",
+            "ville": "Libreville",
+            "province": "Estuaire",
+            "photo": null,
+            "linkedin": "https://linkedin.com/in/marie-ndong",
+            "experiences": [
+                {
+                    "poste": "Directrice Financière",
+                    "entreprise": "BGFI Bank",
+                    "date_debut": "2020-03",
+                    "date_fin": null,
+                    "actuel": true,
+                    "description": "Pilotage de la stratégie financière et gestion d'équipe de 15 personnes"
+                }
+            ],
+            "formations": [
+                {
+                    "diplome": "MBA Finance",
+                    "etablissement": "HEC Paris",
+                    "annee": 2015,
+                    "niveau": "Bac+5"
+                }
+            ],
+            "competences": [
+                "Finance d'entreprise", "IFRS", "SAP", "Management", 
+                "Analyse financière", "Budget", "Audit"
+            ],
+            "langues": [
+                { "langue": "Français", "niveau": "Natif" },
+                { "langue": "Anglais", "niveau": "Courant" }
+            ],
+            "preferences": {
+                "types_poste": ["Directrice Financière", "CFO", "DAF"],
+                "secteurs": ["Finance & Banque", "Assurances"],
+                "localisations": ["Libreville"],
+                "salaire_min": 2500000,
+                "type_contrat": ["CDI"],
+                "teletravail": false
+            },
+            "disponibilite": "3 mois",
+            "statut": "actif",
+            "date_inscription": "2026-07-20T10:00:00Z",
+            "consentement_cnpd": true
+        },
+        {
+            "id": "c3",
+            "email": "pierre.kombila@email.com",
+            "nom": "Kombila",
+            "prenom": "Pierre",
+            "telephone": "+241 077 34 56 78",
+            "ville": "Port-Gentil",
+            "province": "Ogooué-Maritime",
+            "experiences": [
+                {
+                    "poste": "Ingénieur Pétrolier",
+                    "entreprise": "Total Energies",
+                    "date_debut": "2018-01",
+                    "date_fin": null,
+                    "actuel": true,
+                    "description": "Supervision des opérations d'extraction offshore"
+                }
+            ],
+            "formations": [
+                {
+                    "diplome": "Ingénieur Pétrolier",
+                    "etablissement": "IFP School",
+                    "annee": 2017,
+                    "niveau": "Bac+5"
+                }
+            ],
+            "competences": [
+                "Forage", "Production", "HSE", "Gestion de projet",
+                "Pétrole offshore", "Maintenance"
+            ],
+            "langues": [
+                { "langue": "Français", "niveau": "Natif" },
+                { "langue": "Anglais", "niveau": "Courant" }
+            ],
+            "preferences": {
+                "types_poste": ["Ingénieur Pétrolier", "Chef de projet"],
+                "secteurs": ["Pétrole & Mines"],
+                "localisations": ["Port-Gentil", "Libreville"],
+                "salaire_min": 3000000,
+                "type_contrat": ["CDI"],
+                "teletravail": false
+            },
+            "disponibilite": "Immédiate",
+            "statut": "actif",
+            "date_inscription": "2026-06-10T10:00:00Z",
+            "consentement_cnpd": true
+        },
+        {
+            "id": "c4",
+            "email": "sophie.mba@email.com",
+            "nom": "Mba",
+            "prenom": "Sophie",
+            "telephone": "+241 077 45 67 89",
+            "ville": "Libreville",
+            "province": "Estuaire",
+            "experiences": [
+                {
+                    "poste": "Infirmière Diplômée",
+                    "entreprise": "Clinique Sainte-Marie",
+                    "date_debut": "2021-09",
+                    "date_fin": null,
+                    "actuel": true,
+                    "description": "Soins infirmiers aux patients, service de médecine générale"
+                }
+            ],
+            "formations": [
+                {
+                    "diplome": "Diplôme d'État en Soins Infirmiers",
+                    "etablissement": "École de Santé de Libreville",
+                    "annee": 2021,
+                    "niveau": "Bac+3"
+                }
+            ],
+            "competences": [
+                "Soins infirmiers", "Urgences", "Relation patient",
+                "Administration médicaments", "Premiers secours"
+            ],
+            "langues": [
+                { "langue": "Français", "niveau": "Natif" }
+            ],
+            "preferences": {
+                "types_poste": ["Infirmier(ère)", "Aide-soignant(e)"],
+                "secteurs": ["Santé"],
+                "localisations": ["Libreville", "Franceville"],
+                "salaire_min": 500000,
+                "type_contrat": ["CDI", "CDD"],
+                "teletravail": false
+            },
+            "disponibilite": "Immédiate",
+            "statut": "actif",
+            "date_inscription": "2026-08-01T10:00:00Z",
+            "consentement_cnpd": true
+        },
+        {
+            "id": "c5",
+            "email": "lucas.toure@email.com",
+            "nom": "Touré",
+            "prenom": "Lucas",
+            "telephone": "+241 077 56 78 90",
+            "ville": "Libreville",
+            "province": "Estuaire",
+            "experiences": [
+                {
+                    "poste": "Chef de Projet BTP",
+                    "entreprise": "Construction Plus SARL",
+                    "date_debut": "2019-03",
+                    "date_fin": null,
+                    "actuel": true,
+                    "description": "Pilotage de projets de construction industrielle"
+                }
+            ],
+            "formations": [
+                {
+                    "diplome": "Ingénieur BTP",
+                    "etablissement": "École Nationale d'Ingénieurs",
+                    "annee": 2018,
+                    "niveau": "Bac+5"
+                }
+            ],
+            "competences": [
+                "Gestion de projet", "AutoCAD", "MS Project", "HSE",
+                "Béton armé", "Métré", "Devis"
+            ],
+            "langues": [
+                { "langue": "Français", "niveau": "Natif" },
+                { "langue": "Anglais", "niveau": "Intermédiaire" }
+            ],
+            "preferences": {
+                "types_poste": ["Chef de projet BTP", "Directeur de travaux"],
+                "secteurs": ["BTP & Construction"],
+                "localisations": ["Libreville", "Nkok", "Port-Gentil"],
+                "salaire_min": 1800000,
+                "type_contrat": ["CDI", "CDD"],
+                "teletravail": false
+            },
+            "disponibilite": "2 mois",
+            "statut": "actif",
+            "date_inscription": "2026-07-15T10:00:00Z",
+            "consentement_cnpd": true
+        },
+        {
+            "id": "c6",
+            "email": "anne.bekale@email.com",
+            "nom": "Bekale",
+            "prenom": "Anne",
+            "telephone": "+241 077 67 89 01",
+            "ville": "Libreville",
+            "province": "Estuaire",
+            "experiences": [
+                {
+                    "poste": "Responsable Ressources Humaines",
+                    "entreprise": "Olam Gabon",
+                    "date_debut": "2020-06",
+                    "date_fin": null,
+                    "actuel": true,
+                    "description": "Gestion du recrutement, formation et paie pour 200+ employés"
+                }
+            ],
+            "formations": [
+                {
+                    "diplome": "Master en Ressources Humaines",
+                    "etablissement": "Université de Paris",
+                    "annee": 2019,
+                    "niveau": "Bac+5"
+                }
+            ],
+            "competences": [
+                "Recrutement", "Gestion de la paie", "Droit du travail",
+                "SIRH", "Formation", "Relations sociales"
+            ],
+            "langues": [
+                { "langue": "Français", "niveau": "Natif" },
+                { "langue": "Anglais", "niveau": "Courant" }
+            ],
+            "preferences": {
+                "types_poste": ["Responsable RH", "DRH", "Chef du personnel"],
+                "secteurs": ["Ressources Humaines", "Agro-industrie"],
+                "localisations": ["Libreville"],
+                "salaire_min": 1500000,
+                "type_contrat": ["CDI"],
+                "teletravail": true
+            },
+            "disponibilite": "3 mois",
+            "statut": "actif",
+            "date_inscription": "2026-08-20T10:00:00Z",
+            "consentement_cnpd": true
+        },
+        {
+            "id": "c7",
+            "email": "marc.doumbia@email.com",
+            "nom": "Doumbia",
+            "prenom": "Marc",
+            "telephone": "+241 077 78 90 12",
+            "ville": "Franceville",
+            "province": "Haut-Ogooué",
+            "experiences": [
+                {
+                    "poste": "Comptable",
+                    "entreprise": "Cabinet d'audit KPMG Gabon",
+                    "date_debut": "2021-01",
+                    "date_fin": null,
+                    "actuel": true,
+                    "description": "Tenue de comptabilité générale et analytique"
+                }
+            ],
+            "formations": [
+                {
+                    "diplome": "DSCG (Diplôme Supérieur de Comptabilité)",
+                    "etablissement": "Université Omar Bongo",
+                    "annee": 2020,
+                    "niveau": "Bac+5"
+                }
+            ],
+            "competences": [
+                "Comptabilité générale", "IFRS", "SAP", "Excel avancé",
+                "Fiscalité", "Audit"
+            ],
+            "langues": [
+                { "langue": "Français", "niveau": "Natif" }
+            ],
+            "preferences": {
+                "types_poste": ["Comptable", "Chef comptable", "Auditeur"],
+                "secteurs": ["Finance & Banque", "Audit"],
+                "localisations": ["Franceville", "Libreville"],
+                "salaire_min": 800000,
+                "type_contrat": ["CDI"],
+                "teletravail": false
+            },
+            "disponibilite": "1 mois",
+            "statut": "actif",
+            "date_inscription": "2026-09-01T10:00:00Z",
+            "consentement_cnpd": true
+        },
+        {
+            "id": "c8",
+            "email": "paul.kengue@email.com",
+            "nom": "Kengue",
+            "prenom": "Paul",
+            "telephone": "+241 077 89 01 23",
+            "ville": "Libreville",
+            "province": "Estuaire",
+            "experiences": [
+                {
+                    "poste": "Développeur Mobile",
+                    "entreprise": "Startup Tech",
+                    "date_debut": "2022-06",
+                    "date_fin": null,
+                    "actuel": true,
+                    "description": "Développement d'applications mobiles Flutter et React Native"
+                }
+            ],
+            "formations": [
+                {
+                    "diplome": "Licence en Informatique",
+                    "etablissement": "USTM (Université des Sciences et Techniques de Masuku)",
+                    "annee": 2022,
+                    "niveau": "Bac+3"
+                }
+            ],
+            "competences": [
+                "Flutter", "Dart", "React Native", "Firebase",
+                "REST API", "Git", "JavaScript"
+            ],
+            "langues": [
+                { "langue": "Français", "niveau": "Natif" },
+                { "langue": "Anglais", "niveau": "Intermédiaire" }
+            ],
+            "preferences": {
+                "types_poste": ["Développeur Mobile", "Développeur Flutter"],
+                "secteurs": ["IT & Digital", "Télécommunications"],
+                "localisations": ["Libreville"],
+                "salaire_min": 900000,
+                "type_contrat": ["CDI", "Freelance"],
+                "teletravail": true
+            },
+            "disponibilite": "Immédiate",
+            "statut": "actif",
+            "date_inscription": "2026-09-05T10:00:00Z",
+            "consentement_cnpd": true
+        }
+    ]
+}

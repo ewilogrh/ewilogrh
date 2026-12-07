@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Paramètres Agence - EmploiGabon</title>
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="header-top">
+                <div class="logo"><a href="index.html"><i class="fas fa-briefcase"></i><span>E<span class="highlight">wilo</span></span></a></div>
+                <nav class="nav-desktop"><ul><li><a href="offres.html">Offres</a></li><li><a href="barometre.html">Baromètre</a></li><li><a href="blog.html">Ressources</a></li><li><a href="contact.html">Contact</a></li></ul></nav>
+                <div class="header-actions"><a href="agence-dashboard.html" class="btn btn-primary"><i class="fas fa-building"></i> Espace Agence</a><button class="btn btn-outline" onclick="logout()"><i class="fas fa-sign-out-alt"></i></button></div>
+            </div>
+        </div>
+    </header>
+
+    <section class="dashboard-section">
+        <div class="container">
+            <div class="dashboard-layout">
+                <aside class="dashboard-sidebar">
+                    <div class="dashboard-user"><div class="user-avatar" style="background: linear-gradient(135deg, var(--secondary), #218838);"><i class="fas fa-building"></i></div><div class="user-name">Cabinet Recrut+</div><div class="user-role">Plan Pro</div></div>
+                    <ul class="dashboard-nav">
+                        <li class="nav-section">Principal</li>
+                        <li><a href="agence-dashboard.html"><i class="fas fa-tachometer-alt"></i> Tableau de bord</a></li>
+                        <li><a href="agence-offres.html"><i class="fas fa-briefcase"></i> Mes offres</a></li>
+                        <li><a href="agence-candidatures.html"><i class="fas fa-users"></i> Candidatures</a></li>
+                        <li class="nav-section">Gestion</li>
+                        <li><a href="#"><i class="fas fa-building"></i> Mes clients</a></li>
+                        <li><a href="#"><i class="fas fa-user-tie"></i> Mon équipe</a></li>
+                        <li><a href="#"><i class="fas fa-calendar"></i> Planning</a></li>
+                        <li><a href="#"><i class="fas fa-file-invoice"></i> Facturation</a></li>
+                        <li class="nav-section">Paramètres</li>
+                        <li><a href="agence-parametres.html" class="active"><i class="fas fa-cog"></i> Configuration</a></li>
+                        <li><a href="#"><i class="fas fa-eye"></i> Ma landing page</a></li>
+                        <li><a href="#" onclick="logout(); return false;"><i class="fas fa-sign-out-alt"></i> Déconnexion</a></li>
+                    </ul>
+                </aside>
+
+                <main class="dashboard-main">
+                    <div class="dashboard-header">
+                        <h1><i class="fas fa-cog"></i> Paramètres de l'Agence</h1>
+                    </div>
+
+                    <!-- Tabs -->
+                    <div style="display: flex; gap: 10px; margin-bottom: 30px; border-bottom: 2px solid var(--light); padding-bottom: 15px;">
+                        <button class="btn btn-primary tab-btn active" data-tab="profil">Profil agence</button>
+                        <button class="btn btn-outline tab-btn" data-tab="landing">Landing page</button>
+                        <button class="btn btn-outline tab-btn" data-tab="equipe">Équipe</button>
+                        <button class="btn btn-outline tab-btn" data-tab="abonnement">Abonnement</button>
+                        <button class="btn btn-outline tab-btn" data-tab="integrations">Intégrations</button>
+                        <button class="btn btn-outline tab-btn" data-tab="securite">Sécurité</button>
+                        <button class="btn btn-outline tab-btn" data-tab="cnpd">CNPD & RGPD</button>
+                    </div>
+
+                    <!-- Tab: Profil agence -->
+                    <div class="tab-content active" id="tab-profil">
+                        <div class="form-section">
+                            <h3 style="color: var(--primary); margin-bottom: 20px;"><i class="fas fa-id-card"></i> Informations générales</h3>
+                            <div class="form-row">
+                                <div class="form-group"><label>Nom de l'agence <span class="required">*</span></label><input type="text" class="form-control" value="Cabinet Recrut+"></div>
+                                <div class="form-group"><label>Slug URL (landing page)</label><input type="text" class="form-control" value="recrutplus" readonly><span class="form-hint">ewilo.ga/agence/recrutplus</span></div>
+                            </div>
+                            <div class="form-group"><label>Slogan / Tagline</label><input type="text" class="form-control" value="Votre partenaire recrutement de confiance au Gabon"></div>
+                            <div class="form-group"><label>Description complète</label><textarea class="form-control" rows="4">Cabinet de recrutement fondé en 2011, spécialisé dans le placement de cadres et profils qualifiés au Gabon...</textarea></div>
+                            <div class="form-row">
+                                <div class="form-group"><label>Secteur principal</label><select class="form-control"><option>Généraliste</option><option selected>IT & Digital</option><option>Finance</option></select></div>
+                                <div class="form-group"><label>Année de création</label><input type="number" class="form-control" value="2011"></div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group"><label>N° Registre Commerce (RCCM)</label><input type="text" class="form-control" value="RCCM/LBV/2011/B/1234"></div>
+                                <div class="form-group"><label>NIF (Numéro d'Identification Fiscale)</label><input type="text" class="form-control" value="NIF-2011-123456"></div>
+                            </div>
+                        </div>
+
+                        <div class="form-section" style="margin-top: 20px;">
+                            <h3 style="color: var(--primary); margin-bottom: 20px;"><i class="fas fa-map-marker-alt"></i> Coordonnées</h3>
+                            <div class="form-group"><label>Adresse physique</label><input type="text" class="form-control" value="Boulevard Triomphal, Quartier Louis"></div>
+                            <div class="form-row">
+                                <div class="form-group"><label>Ville</label><select class="form-control"><option selected>Libreville</option><option>Port-Gentil</option><option>Franceville</option></select></div>
+                                <div class="form-group"><label>Province</label><select class="form-control"><option selected>Estuaire</option></select></div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group"><label>Téléphone fixe</label><input type="tel" class="form-control" value="+241 01 72 00 00"></div>
+                                <div class="form-group"><label>Téléphone mobile</label><input type="tel" class="form-control" value="+241 077 00 00 00"></div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group"><label>Email professionnel</label><input type="email" class="form-control" value="contact@cabinet-recrutplus.ga"></div>
+                                <div class="form-group"><label>WhatsApp Business</label><input type="tel" class="form-control" value="+241 077 00 00 00"></div>
+                            </div>
+                            <div class="form-group"><label>Site web</label><input type="url" class="form-control" value="https://cabinet-recrutplus.ga"></div>
+                        </div>
+
+                        <div class="form-section" style="margin-top: 20px;">
+                            <h3 style="color: var(--primary); margin-bottom: 20px;"><i class="fas fa-share-alt"></i> Réseaux sociaux</h3>
+                            <div class="form-row">
+                                <div class="form-group"><label><i class="fab fa-linkedin"></i> LinkedIn</label><input type="url" class="form-control" value="https://linkedin.com/company/recrutplus"></div>
+                                <div class="form-group"><label><i class="fab fa-facebook"></i> Facebook</label><input type="url" class="form-control" value="https://facebook.com/recrutplus"></div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group"><label><i class="fab fa-twitter"></i> Twitter/X</label><input type="url" class="form-control" value=""></div>
+                                <div class="form-group"><label><i class="fab fa-instagram"></i> Instagram</label><input type="url" class="form-control" value=""></div>
+                            </div>
+                        </div>
+
+                        <div style="display: flex; gap: 10px; justify-content: flex-end; margin-top: 20px;">
+                            <button class="btn btn-outline">Annuler</button>
+                            <button class="btn btn-primary" onclick="showToast('success', 'Paramètres sauvegardés', 'Vos informations ont été mises à jour')"><i class="fas fa-save"></i> Enregistrer</button>
+                        </div>
+                    </div>
+
+                    <!-- Tab: Landing page -->
+                    <div class="tab-content" id="tab-landing" style="display: none;">
+                        <div class="form-section">
+                            <h3 style="color: var(--primary); margin-bottom: 20px;"><i class="fas fa-palette"></i> Personnalisation de la landing page</h3>
+                            <div class="form-row">
+                                <div class="form-group"><label>Couleur principale</label><input type="color" class="form-control" value="#1e3c72" style="height: 50px;"></div>
+                                <div class="form-group"><label>Couleur secondaire</label><input type="color" class="form-control" value="#28a745" style="height: 50px;"></div>
+                            </div>
+                            <div class="form-group"><label>Logo de l'agence</label>
+                                <div class="file-upload">
+                                    <i class="fas fa-cloud-upload-alt"></i>
+                                    <p><strong>Glissez-déposez votre logo</strong></p>
+                                    <p class="file-types">PNG, JPG, SVG (max 2MB, recommandé 500x200px)</p>
+                                    <input type="file" accept="image/*" style="display: none;">
+                                </div>
+                            </div>
+                            <div class="form-group"><label>Sections à afficher</label>
+                                <div style="display: flex; flex-direction: column; gap: 10px;">
+                                    <label class="form-checkbox"><input type="checkbox" checked> <span>Secteurs d'expertise</span></label>
+                                    <label class="form-checkbox"><input type="checkbox" checked> <span>Offres d'emploi actives</span></label>
+                                    <label class="form-checkbox"><input type="checkbox" checked> <span>Méthodologie</span></label>
+                                    <label class="form-checkbox"><input type="checkbox" checked> <span>Équipe</span></label>
+                                    <label class="form-checkbox"><input type="checkbox" checked> <span>Témoignages</span></label>
+                                    <label class="form-checkbox"><input type="checkbox"> <span>Blog / Actualités</span></label>
+                                    <label class="form-checkbox"><input type="checkbox" checked> <span>Formulaire de contact</span></label>
+                                </div>
+                            </div>
+                            <div class="form-group"><label>Texte d'accueil (Hero)</label><textarea class="form-control" rows="2">Votre partenaire recrutement de confiance au Gabon</textarea></div>
+                            <div class="form-group"><label>URL personnalisée</label><input type="text" class="form-control" value="https://ewilo.ga/agence/recrutplus" readonly></div>
+                        </div>
+                        <div style="display: flex; gap: 10px; justify-content: flex-end; margin-top: 20px;">
+                            <button class="btn btn-outline"><i class="fas fa-eye"></i> Prévisualiser</button>
+                            <button class="btn btn-primary" onclick="showToast('success', 'Landing page mise à jour', 'Vos modifications sont en ligne')"><i class="fas fa-save"></i> Publier</button>
+                        </div>
+                    </div>
+
+                    <!-- Tab: Équipe -->
+                    <div class="tab-content" id="tab-equipe" style="display: none;">
+                        <div class="form-section">
+                            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                                <h3 style="color: var(--primary); margin: 0;"><i class="fas fa-users"></i> Membres de l'équipe</h3>
+                                <button class="btn btn-primary"><i class="fas fa-plus"></i> Inviter un membre</button>
+                            </div>
+                            <table class="data-table">
+                                <thead><tr><th>Membre</th><th>Email</th><th>Rôle</th><th>Statut</th><th>Actions</th></tr></thead>
+                                <tbody>
+                                    <tr><td><strong>Marie-Claire O.</strong><br><small>Directrice Générale</small></td><td>marie@recrutplus.ga</td><td><span class="badge badge-primary">Admin</span></td><td><span class="status-badge status-active">Actif</span></td><td><div class="actions"><button class="btn btn-icon btn-outline"><i class="fas fa-edit"></i></button></div></td></tr>
+                                    <tr><td><strong>Patrick N.</strong><br><small>Consultant Senior IT</small></td><td>patrick@recrutplus.ga</td><td><span class="badge badge-info">Consultant</span></td><td><span class="status-badge status-active">Actif</span></td><td><div class="actions"><button class="btn btn-icon btn-outline"><i class="fas fa-edit"></i></button><button class="btn btn-icon btn-outline" style="color: var(--danger);"><i class="fas fa-trash"></i></button></div></td></tr>
+                                    <tr><td><strong>Sophie M.</strong><br><small>Consultante Finance</small></td><td>sophie@recrutplus.ga</td><td><span class="badge badge-info">Consultant</span></td><td><span class="status-badge status-active">Actif</span></td><td><div class="actions"><button class="btn btn-icon btn-outline"><i class="fas fa-edit"></i></button><button class="btn btn-icon btn-outline" style="color: var(--danger);"><i class="fas fa-trash"></i></button></div></td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Tab: Abonnement -->
+                    <div class="tab-content" id="tab-abonnement" style="display: none;">
+                        <div class="form-section">
+                            <h3 style="color: var(--primary); margin-bottom: 20px;"><i class="fas fa-credit-card"></i> Abonnement actuel</h3>
+                            <div class="alert-card" style="background: linear-gradient(135deg, var(--primary), var(--primary-light)); color: white; border: none;">
+                                <div class="alert-info">
+                                    <div class="alert-title" style="color: white; font-size: 1.2rem;"><i class="fas fa-crown"></i> Plan Pro</div>
+                                    <div class="alert-meta" style="color: rgba(255,255,255,0.9);">Actif jusqu'au 30/09/2026 • Renouvellement automatique</div>
+                                </div>
+                            </div>
+                            <div style="margin-top: 20px;">
+                                <h4 style="margin-bottom: 15px;">Caractéristiques de votre plan :</h4>
+                                <ul style="list-style: none; padding: 0;">
+                                    <li style="padding: 8px 0; border-bottom: 1px solid var(--light);"><i class="fas fa-check" style="color: var(--secondary); margin-right: 10px;"></i> Offres illimitées</li>
+                                    <li style="padding: 8px 0; border-bottom: 1px solid var(--light);"><i class="fas fa-check" style="color: var(--secondary); margin-right: 10px;"></i> Candidatures illimitées</li>
+                                    <li style="padding: 8px 0; border-bottom: 1px solid var(--light);"><i class="fas fa-check" style="color: var(--secondary); margin-right: 10px;"></i> 10 consultants</li>
+                                    <li style="padding: 8px 0; border-bottom: 1px solid var(--light);"><i class="fas fa-check" style="color: var(--secondary); margin-right: 10px;"></i> Planning & entretiens</li>
+                                    <li style="padding: 8px 0; border-bottom: 1px solid var(--light);"><i class="fas fa-check" style="color: var(--secondary); margin-right: 10px;"></i> Statistiques avancées</li>
+                                    <li style="padding: 8px 0;"><i class="fas fa-check" style="color: var(--secondary); margin-right: 10px;"></i> Support prioritaire</li>
+                                </ul>
+                            </div>
+                            <div style="margin-top: 20px; padding: 20px; background: var(--light); border-radius: var(--radius);">
+                                <h4 style="margin-bottom: 10px;">Méthode de paiement</h4>
+                                <p style="margin: 0; color: var(--gray);"><i class="fas fa-mobile-alt"></i> Airtel Money - +241 077 00 00 00</p>
+                                <button class="btn btn-outline" style="margin-top: 10px;"><i class="fas fa-edit"></i> Modifier</button>
+                            </div>
+                            <div style="margin-top: 20px; display: flex; gap: 10px;">
+                                <button class="btn btn-primary"><i class="fas fa-arrow-up"></i> Passer au plan Enterprise</button>
+                                <button class="btn btn-outline" style="color: var(--danger); border-color: var(--danger);"><i class="fas fa-times"></i> Annuler l'abonnement</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Tab: Intégrations -->
+                    <div class="tab-content" id="tab-integrations" style="display: none;">
+                        <div class="form-section">
+                            <h3 style="color: var(--primary); margin-bottom: 20px;"><i class="fas fa-plug"></i> Intégrations disponibles</h3>
+                            <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 15px;">
+                                <div class="alert-card"><div class="alert-info"><div class="alert-title"><i class="fab fa-whatsapp" style="color: #25D366;"></i> WhatsApp Business API</div><div class="alert-meta">Envoyez des notifications WhatsApp aux candidats</div></div><label class="toggle-switch"><input type="checkbox" checked><span class="toggle-slider"></span></label></div>
+                                <div class="alert-card"><div class="alert-info"><div class="alert-title"><i class="fas fa-envelope" style="color: var(--primary);"></i> Email (SendGrid)</div><div class="alert-meta">Notifications par email</div></div><label class="toggle-switch"><input type="checkbox" checked><span class="toggle-slider"></span></label></div>
+                                <div class="alert-card"><div class="alert-info"><div class="alert-title"><i class="fab fa-google"></i> Google Calendar</div><div class="alert-meta">Synchronisation des entretiens</div></div><label class="toggle-switch"><input type="checkbox"><span class="toggle-slider"></span></label></div>
+                                <div class="alert-card"><div class="alert-info"><div class="alert-title"><i class="fab fa-microsoft"></i> Outlook Calendar</div><div class="alert-meta">Synchronisation des entretiens</div></div><label class="toggle-switch"><input type="checkbox"><span class="toggle-slider"></span></label></div>
+                                <div class="alert-card"><div class="alert-info"><div class="alert-title"><i class="fas fa-code"></i> API REST</div><div class="alert-meta">Clé API : emp_gab_abc123xyz</div></div><button class="btn btn-outline" style="padding: 5px 10px; font-size: 0.85rem;"><i class="fas fa-copy"></i> Copier</button></div>
+                                <div class="alert-card"><div class="alert-info"><div class="alert-title"><i class="fas fa-bell"></i> Webhooks</div><div class="alert-meta">Notifications temps réel</div></div><button class="btn btn-outline" style="padding: 5px 10px; font-size: 0.85rem;">Configurer</button></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Tab: Sécurité -->
+                    <div class="tab-content" id="tab-securite" style="display: none;">
+                        <div class="form-section">
+                            <h3 style="color: var(--primary); margin-bottom: 20px;"><i class="fas fa-shield-alt"></i> Sécurité du compte</h3>
+                            <div class="form-group"><label>Mot de passe actuel</label><input type="password" class="form-control"></div>
+                            <div class="form-row">
+                                <div class="form-group"><label>Nouveau mot de passe</label><input type="password" class="form-control"></div>
+                                <div class="form-group"><label>Confirmer le mot de passe</label><input type="password" class="form-control"></div>
+                            </div>
+                            <button class="btn btn-primary"><i class="fas fa-key"></i> Changer le mot de passe</button>
+                            
+                            <div style="margin-top: 30px; padding-top: 20px; border-top: 2px solid var(--light);">
+                                <h4 style="margin-bottom: 15px;"><i class="fas fa-mobile-alt"></i> Authentification à deux facteurs (2FA)</h4>
+                                <div class="alert-card"><div class="alert-info"><div class="alert-title">2FA via WhatsApp</div><div class="alert-meta">Recevez un code de validation sur WhatsApp à chaque connexion</div></div><label class="toggle-switch"><input type="checkbox" checked><span class="toggle-slider"></span></label></div>
+                            </div>
+
+                            <div style="margin-top: 30px; padding-top: 20px; border-top: 2px solid var(--light);">
+                                <h4 style="margin-bottom: 15px; color: var(--danger);"><i class="fas fa-exclamation-triangle"></i> Zone dangereuse</h4>
+                                <button class="btn btn-outline" style="color: var(--danger); border-color: var(--danger);"><i class="fas fa-trash"></i> Supprimer définitivement le compte</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Tab: CNPD & RGPD -->
+                    <div class="tab-content" id="tab-cnpd" style="display: none;">
+                        <div class="form-section">
+                            <h3 style="color: var(--primary); margin-bottom: 20px;"><i class="fas fa-user-shield"></i> Conformité CNPD / RGPD</h3>
+                            <div class="alert-card" style="background: #e3f2fd; border-left: 4px solid var(--primary);">
+                                <div class="alert-info">
+                                    <div class="alert-title"><i class="fas fa-info-circle"></i> Protection des données personnelles</div>
+                                    <div class="alert-meta">En tant qu'agence de recrutement, vous traitez des données personnelles de candidats. Vous devez respecter la loi gabonaise sur la protection des données (CNPD).</div>
+                                </div>
+                            </div>
+                            <div style="margin-top: 20px;">
+                                <h4 style="margin-bottom: 15px;">Vos obligations :</h4>
+                                <ul style="list-style: none; padding: 0;">
+                                    <li style="padding: 10px 0; border-bottom: 1px solid var(--light);"><i class="fas fa-check-circle" style="color: var(--secondary); margin-right: 10px;"></i> Obtenir le consentement explicite des candidats</li>
+                                    <li style="padding: 10px 0; border-bottom: 1px solid var(--light);"><i class="fas fa-check-circle" style="color: var(--secondary); margin-right: 10px;"></i> Permettre l'export des données personnelles</li>
+                                    <li style="padding: 10px 0; border-bottom: 1px solid var(--light);"><i class="fas fa-check-circle" style="color: var(--secondary); margin-right: 10px;"></i> Permettre la suppression des données (droit à l'oubli)</li>
+                                    <li style="padding: 10px 0;"><i class="fas fa-check-circle" style="color: var(--secondary); margin-right: 10px;"></i> Sécuriser les données (cryptage, accès restreint)</li>
+                                </ul>
+                            </div>
+                            <div style="margin-top: 20px;">
+                                <button class="btn btn-primary"><i class="fas fa-file-export"></i> Exporter toutes les données candidats</button>
+                                <button class="btn btn-outline" style="margin-left: 10px;"><i class="fas fa-file-contract"></i> Télécharger notre politique de confidentialité type</button>
+                            </div>
+                        </div>
+                    </div>
+                </main>
+            </div>
+        </div>
+    </section>
+
+    <div class="toast-container" id="toastContainer"></div>
+    <script src="js/app.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/agence.js"></script>
+    <script>
+        document.querySelectorAll('.tab-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                document.querySelectorAll('.tab-btn').forEach(b => { b.classList.remove('btn-primary', 'active'); b.classList.add('btn-outline'); });
+                this.classList.remove('btn-outline'); this.classList.add('btn-primary', 'active');
+                document.querySelectorAll('.tab-content').forEach(c => c.style.display = 'none');
+                document.getElementById('tab-' + this.dataset.tab).style.display = 'block';
+            });
+        });
+    </script>
+</body>
+</html>

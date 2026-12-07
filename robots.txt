@@ -1,0 +1,98 @@
+# ============================================
+# EMPLOI GABON - ROBOTS.TXT
+# Instructions pour les crawlers
+# ============================================
+
+User-agent: *
+Allow: /
+
+# Pages publiques à indexer
+Allow: /index.html
+Allow: /offres.html
+Allow: /offre-detail.html
+Allow: /barometre.html
+Allow: /blog.html
+Allow: /guides.html
+Allow: /about.html
+Allow: /contact.html
+Allow: /pricing.html
+
+# Pages à ne PAS indexer (espaces privés)
+Disallow: /candidat-dashboard.html
+Disallow: /candidat-profil.html
+Disallow: /candidat-candidatures.html
+Disallow: /candidat-favoris.html
+Disallow: /candidat-alertes.html
+Disallow: /agence-dashboard.html
+Disallow: /agence-offres.html
+Disallow: /agence-candidatures.html
+Disallow: /agence-parametres.html
+Disallow: /login.html
+Disallow: /register.html
+
+# API et données JSON
+Disallow: /api/
+
+# Assets
+Allow: /assets/
+Allow: /css/
+Allow: /js/
+
+# Components (fragments HTML)
+Disallow: /components/
+
+# Fichiers sensibles
+Disallow: /manifest.json
+Disallow: /service-worker.js
+
+# Paramètres d'URL à ignorer
+Disallow: /*?sort=
+Disallow: /*?page=
+Disallow: /*?session=
+Disallow: /*?token=
+
+# Sitemaps
+Sitemap: https://ewilo.ga/sitemap.xml
+
+# ============================================
+# Instructions spécifiques par crawler
+# ============================================
+
+# Google
+User-agent: Googlebot
+Allow: /
+Crawl-delay: 1
+
+# Google Images
+User-agent: Googlebot-Image
+Allow: /assets/images/
+
+# Bing
+User-agent: Bingbot
+Allow: /
+Crawl-delay: 1
+
+# Facebook
+User-agent: facebookexternalhit
+Allow: /
+Allow: /offre-detail.html
+
+# LinkedIn
+User-agent: LinkedInBot
+Allow: /
+Allow: /offre-detail.html
+
+# Twitter
+User-agent: Twitterbot
+Allow: /
+Allow: /offre-detail.html
+
+# WhatsApp (pour les aperçus de liens partagés)
+User-agent: WhatsApp
+Allow: /
+Allow: /offre-detail.html
+
+# ============================================
+# Host
+# ============================================
+Host: https://ewilo.ga

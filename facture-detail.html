@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Facture FAC-2026-0042 - EmploiGabon</title>
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="header-top">
+                <div class="logo"><a href="index.html"><i class="fas fa-briefcase"></i><span>E<span class="highlight">wilo</span></span></a></div>
+                <nav class="nav-desktop"><ul><li><a href="offres.html">Offres</a></li><li><a href="barometre.html">Baromètre</a></li><li><a href="blog.html">Ressources</a></li><li><a href="contact.html">Contact</a></li></ul></nav>
+                <div class="header-actions"><a href="agence-dashboard.html" class="btn btn-primary"><i class="fas fa-building"></i> Espace Agence</a><button class="btn btn-outline" onclick="logout()"><i class="fas fa-sign-out-alt"></i></button></div>
+            </div>
+        </div>
+    </header>
+
+    <div style="background: var(--light); padding: 15px 0;">
+        <div class="container">
+            <nav style="font-size: 0.9rem;">
+                <a href="agence-dashboard.html" style="color: var(--gray);">Dashboard</a>
+                <span style="color: var(--gray); margin: 0 10px;">/</span>
+                <a href="agence-facturation.html" style="color: var(--gray);">Facturation</a>
+                <span style="color: var(--gray); margin: 0 10px;">/</span>
+                <span style="color: var(--primary);">FAC-2026-0042</span>
+            </nav>
+        </div>
+    </div>
+
+    <section style="padding: 40px 0; background: var(--white);">
+        <div class="container" style="max-width: 900px;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px; flex-wrap: wrap; gap: 15px;">
+                <div>
+                    <h1 style="font-size: 2rem; color: var(--primary); margin-bottom: 5px;">Facture FAC-2026-0042</h1>
+                    <p style="color: var(--gray);"><i class="fas fa-calendar"></i> Émise le 01/09/2026 • <i class="fas fa-clock"></i> Échéance : 30/09/2026</p>
+                </div>
+                <div style="display: flex; gap: 10px;">
+                    <button class="btn btn-outline"><i class="fas fa-edit"></i> Modifier</button>
+                    <button class="btn btn-outline"><i class="fas fa-file-pdf"></i> PDF</button>
+                    <button class="btn btn-primary"><i class="fas fa-paper-plane"></i> Envoyer rappel</button>
+                </div>
+            </div>
+
+            <div style="background: var(--white); border: 1px solid var(--light); border-radius: var(--radius-lg); padding: 40px; margin-bottom: 30px;">
+                <div style="display: flex; justify-content: space-between; margin-bottom: 40px; flex-wrap: wrap; gap: 20px;">
+                    <div>
+                        <h3 style="color: var(--primary); margin-bottom: 10px;">Émetteur</h3>
+                        <p style="margin: 5px 0;"><strong>Cabinet Recrut+</strong></p>
+                        <p style="margin: 5px 0; color: var(--gray);">Boulevard Triomphal, Quartier Louis</p>
+                        <p style="margin: 5px 0; color: var(--gray);">Libreville, Gabon</p>
+                        <p style="margin: 5px 0; color: var(--gray);">+241 01 72 00 00</p>
+                        <p style="margin: 5px 0; color: var(--gray);">contact@cabinet-recrutplus.ga</p>
+                    </div>
+                    <div>
+                        <h3 style="color: var(--primary); margin-bottom: 10px;">Client</h3>
+                        <p style="margin: 5px 0;"><strong>TechGabon SARL</strong></p>
+                        <p style="margin: 5px 0; color: var(--gray);">Zone industrielle d'Akanda</p>
+                        <p style="margin: 5px 0; color: var(--gray);">Libreville, Gabon</p>
+                        <p style="margin: 5px 0; color: var(--gray);">+241 077 11 22 33</p>
+                        <p style="margin: 5px 0; color: var(--gray);">rh@techgabon.ga</p>
+                    </div>
+                </div>
+
+                <table style="width: 100%; border-collapse: collapse; margin-bottom: 30px;">
+                    <thead>
+                        <tr style="background: var(--primary); color: white;">
+                            <th style="padding: 12px; text-align: left;">Description</th>
+                            <th style="padding: 12px; text-align: center;">Qté</th>
+                            <th style="padding: 12px; text-align: right;">Prix unitaire</th>
+                            <th style="padding: 12px; text-align: right;">Total</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr style="border-bottom: 1px solid var(--light);">
+                            <td style="padding: 15px;"><strong>Placement Développeur Full Stack Senior</strong><br><small style="color: var(--gray);">Candidat : Jean Dupont • CDI</small></td>
+                            <td style="padding: 15px; text-align: center;">1</td>
+                            <td style="padding: 15px; text-align: right;">1 500 000 FCFA</td>
+                            <td style="padding: 15px; text-align: right;"><strong>1 500 000 FCFA</strong></td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div style="display: flex; justify-content: flex-end;">
+                    <div style="width: 300px;">
+                        <div style="display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid var(--light);"><span>Sous-total HT:</span><strong>1 500 000 FCFA</strong></div>
+                        <div style="display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid var(--light);"><span>TVA (18%):</span><strong>270 000 FCFA</strong></div>
+                        <div style="display: flex; justify-content: space-between; padding: 15px 0; font-size: 1.2rem; border-top: 2px solid var(--primary); margin-top: 10px;"><span><strong>Total TTC:</strong></span><strong style="color: var(--primary);">1 770 000 FCFA</strong></div>
+                    </div>
+                </div>
+
+                <div style="margin-top: 40px; padding: 20px; background: var(--light); border-radius: var(--radius);">
+                    <h4 style="margin-bottom: 10px; color: var(--primary);">Conditions de paiement</h4>
+                    <p style="margin: 5px 0; font-size: 0.9rem;"><strong>Mode :</strong> Virement bancaire ou Mobile Money (Airtel/Moov)</p>
+                    <p style="margin: 5px 0; font-size: 0.9rem;"><strong>RIB :</strong> BGFI Bank - 00000 00000 00000</p>
+                    <p style="margin: 5px 0; font-size: 0.9rem;"><strong>Échéance :</strong> 30 jours date de facture</p>
+                    <p style="margin: 5px 0; font-size: 0.9rem;"><strong>Pénalités de retard :</strong> 2% par mois</p>
+                </div>
+            </div>
+
+            <div style="background: var(--light); padding: 20px; border-radius: var(--radius); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 15px;">
+                <div>
+                    <span class="status-badge status-active" style="font-size: 1rem; padding: 8px 15px;">✓ Payée</span>
+                    <p style="margin: 10px 0 0; color: var(--gray); font-size: 0.9rem;">Payée le 15/09/2026 via Airtel Money</p>
+                </div>
+                <div style="display: flex; gap: 10px;">
+                    <button class="btn btn-outline"><i class="fas fa-print"></i> Imprimer</button>
+                    <button class="btn btn-outline"><i class="fas fa-download"></i> Télécharger PDF</button>
+                    <button class="btn btn-primary"><i class="fas fa-arrow-left"></i> Retour aux factures</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom"><p>&copy; 2026 EmploiGabon. Tous droits réservés.</p><div class="footer-links"><a href="mentions.html">Mentions légales</a><a href="cgu.html">CGU</a><a href="confidentialite.html">Confidentialité</a></div></div>
+        </div>
+    </footer>
+    <script src="js/app.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/utils.js"></script>
+</body>
+</html>

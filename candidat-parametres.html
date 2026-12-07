@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Paramètres - EmploiGabon</title>
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="header-top">
+                <div class="logo"><a href="index.html"><i class="fas fa-briefcase"></i><span>E<span class="highlight">wilo</span></span></a></div>
+                <nav class="nav-desktop"><ul><li><a href="offres.html">Offres</a></li><li><a href="barometre.html">Baromètre</a></li><li><a href="blog.html">Ressources</a></li><li><a href="contact.html">Contact</a></li></ul></nav>
+                <div class="header-actions"><a href="candidat-dashboard.html" class="btn btn-primary"><i class="fas fa-user"></i> Mon Espace</a><button class="btn btn-outline" onclick="logout()"><i class="fas fa-sign-out-alt"></i></button></div>
+            </div>
+        </div>
+    </header>
+
+    <section class="dashboard-section">
+        <div class="container">
+            <div class="dashboard-layout">
+                <aside class="dashboard-sidebar">
+                    <div class="dashboard-user"><div class="user-avatar"><i class="fas fa-user"></i></div><div class="user-name">Jean Dupont</div><div class="user-role">Candidat</div></div>
+                    <ul class="dashboard-nav">
+                        <li class="nav-section">Navigation</li>
+                        <li><a href="candidat-dashboard.html"><i class="fas fa-tachometer-alt"></i> Tableau de bord</a></li>
+                        <li><a href="candidat-profil.html"><i class="fas fa-user-circle"></i> Mon profil</a></li>
+                        <li><a href="candidat-candidatures.html"><i class="fas fa-file-alt"></i> Mes candidatures</a></li>
+                        <li><a href="candidat-favoris.html"><i class="fas fa-bookmark"></i> Offres sauvegardées</a></li>
+                        <li><a href="candidat-alertes.html"><i class="fas fa-bell"></i> Mes alertes</a></li>
+                        <li><a href="candidat-messagerie.html"><i class="fas fa-comments"></i> Messagerie</a></li>
+                        <li class="nav-section">Paramètres</li>
+                        <li><a href="candidat-parametres.html" class="active"><i class="fas fa-cog"></i> Configuration</a></li>
+                        <li><a href="#" onclick="logout(); return false;"><i class="fas fa-sign-out-alt"></i> Déconnexion</a></li>
+                    </ul>
+                </aside>
+
+                <main class="dashboard-main">
+                    <div class="dashboard-header">
+                        <h1><i class="fas fa-cog"></i> Paramètres du compte</h1>
+                    </div>
+
+                    <!-- Tabs -->
+                    <div style="display: flex; gap: 10px; margin-bottom: 30px; border-bottom: 2px solid var(--light); padding-bottom: 15px; flex-wrap: wrap;">
+                        <button class="btn btn-primary tab-btn active" data-tab="compte">Compte</button>
+                        <button class="btn btn-outline tab-btn" data-tab="notifications">Notifications</button>
+                        <button class="btn btn-outline tab-btn" data-tab="confidentialite">Confidentialité</button>
+                        <button class="btn btn-outline tab-btn" data-tab="donnees">Mes données</button>
+                        <button class="btn btn-outline tab-btn" data-tab="securite">Sécurité</button>
+                        <button class="btn btn-outline tab-btn" data-tab="abonnement">Abonnement</button>
+                    </div>
+
+                    <!-- Tab: Compte -->
+                    <div class="tab-content active" id="tab-compte">
+                        <div class="form-section">
+                            <h3 style="color: var(--primary); margin-bottom: 20px;"><i class="fas fa-user"></i> Informations du compte</h3>
+                            <div class="form-row">
+                                <div class="form-group"><label>Email <span class="required">*</span></label><input type="email" class="form-control" value="jean.dupont@email.com"></div>
+                                <div class="form-group"><label>Téléphone <span class="required">*</span></label><input type="tel" class="form-control" value="+241 077 12 34 56"></div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group"><label>WhatsApp</label><input type="tel" class="form-control" value="+241 077 12 34 56"><span class="form-hint">Pour recevoir les alertes</span></div>
+                                <div class="form-group"><label>Langue</label><select class="form-control"><option selected>Français</option><option>English</option></select></div>
+                            </div>
+                            <div style="display: flex; gap: 10px; justify-content: flex-end; margin-top: 20px;">
+                                <button class="btn btn-outline">Annuler</button>
+                                <button class="btn btn-primary" onclick="showToast('success', 'Paramètres sauvegardés', 'Vos informations ont été mises à jour')"><i class="fas fa-save"></i> Enregistrer</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Tab: Notifications -->
+                    <div class="tab-content" id="tab-notifications" style="display: none;">
+                        <div class="form-section">
+                            <h3 style="color: var(--primary); margin-bottom: 20px;"><i class="fas fa-bell"></i> Préférences de notification</h3>
+                            <div style="display: flex; flex-direction: column; gap: 15px;">
+                                <div style="display: flex; justify-content: space-between; align-items: center; padding: 15px; background: var(--light); border-radius: var(--radius);">
+                                    <div><strong>Nouvelles offres correspondant à mes critères</strong><p style="margin: 5px 0 0; font-size: 0.85rem; color: var(--gray);">Recevoir une notification quand une nouvelle offre matche mon profil</p></div>
+                                    <label class="toggle-switch"><input type="checkbox" checked><span class="toggle-slider"></span></label>
+                                </div>
+                                <div style="display: flex; justify-content: space-between; align-items: center; padding: 15px; background: var(--light); border-radius: var(--radius);">
+                                    <div><strong>Mise à jour de mes candidatures</strong><p style="margin: 5px 0 0; font-size: 0.85rem; color: var(--gray);">Quand un recruteur change le statut de ma candidature</p></div>
+                                    <label class="toggle-switch"><input type="checkbox" checked><span class="toggle-slider"></span></label>
+                                </div>
+                                <div style="display: flex; justify-content: space-between; align-items: center; padding: 15px; background: var(--light); border-radius: var(--radius);">
+                                    <div><strong>Messages des recruteurs</strong><p style="margin: 5px 0 0; font-size: 0.85rem; color: var(--gray);">Nouveaux messages dans ma messagerie</p></div>
+                                    <label class="toggle-switch"><input type="checkbox" checked><span class="toggle-slider"></span></label>
+                                </div>
+                                <div style="display: flex; justify-content: space-between; align-items: center; padding: 15px; background: var(--light); border-radius: var(--radius);">
+                                    <div><strong>Newsletter hebdomadaire</strong><p style="margin: 5px 0 0; font-size: 0.85rem; color: var(--gray);">Résumé des meilleures offres de la semaine</p></div>
+                                    <label class="toggle-switch"><input type="checkbox"><span class="toggle-slider"></span></label>
+                                </div>
+                                <div style="display: flex; justify-content: space-between; align-items: center; padding: 15px; background: var(--light); border-radius: var(--radius);">
+                                    <div><strong>Conseils carrière</strong><p style="margin: 5px 0 0; font-size: 0.85rem; color: var(--gray);">Articles et guides pour booster ma carrière</p></div>
+                                    <label class="toggle-switch"><input type="checkbox" checked><span class="toggle-slider"></span></label>
+                                </div>
+                            </div>
+                            <div style="display: flex; gap: 10px; justify-content: flex-end; margin-top: 20px;">
+                                <button class="btn btn-primary" onclick="showToast('success', 'Préférences sauvegardées', 'Vos notifications ont été mises à jour')"><i class="fas fa-save"></i> Enregistrer</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Tab: Confidentialité -->
+                    <div class="tab-content" id="tab-confidentialite" style="display: none;">
+                        <div class="form-section">
+                            <h3 style="color: var(--primary); margin-bottom: 20px;"><i class="fas fa-user-shield"></i> Confidentialité du profil</h3>
+                            <div style="display: flex; flex-direction: column; gap: 15px;">
+                                <div style="display: flex; justify-content: space-between; align-items: center; padding: 15px; background: var(--light); border-radius: var(--radius);">
+                                    <div><strong>Profil visible par les recruteurs</strong><p style="margin: 5px 0 0; font-size: 0.85rem; color: var(--gray);">Les entreprises peuvent trouver et consulter mon profil</p></div>
+                                    <label class="toggle-switch"><input type="checkbox" checked><span class="toggle-slider"></span></label>
+                                </div>
+                                <div style="display: flex; justify-content: space-between; align-items: center; padding: 15px; background: var(--light); border-radius: var(--radius);">
+                                    <div><strong>Mode anonyme</strong><p style="margin: 5px 0 0; font-size: 0.85rem; color: var(--gray);">Mon nom est masqué, seul mon profil est visible</p></div>
+                                    <label class="toggle-switch"><input type="checkbox"><span class="toggle-slider"></span></label>
+                                </div>
+                                <div style="display: flex; justify-content: space-between; align-items: center; padding: 15px; background: var(--light); border-radius: var(--radius);">
+                                    <div><strong>Recevoir des offres recommandées</strong><p style="margin: 5px 0 0; font-size: 0.85rem; color: var(--gray);">Basées sur mon profil et mes préférences</p></div>
+                                    <label class="toggle-switch"><input type="checkbox" checked><span class="toggle-slider"></span></label>
+                                </div>
+                            </div>
+                            <div style="display: flex; gap: 10px; justify-content: flex-end; margin-top: 20px;">
+                                <button class="btn btn-primary" onclick="showToast('success', 'Confidentialité mise à jour', 'Vos paramètres de confidentialité ont été sauvegardés')"><i class="fas fa-save"></i> Enregistrer</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Tab: Mes données (RGPD/CNPD) -->
+                    <div class="tab-content" id="tab-donnees" style="display: none;">
+                        <div class="form-section">
+                            <h3 style="color: var(--primary); margin-bottom: 20px;"><i class="fas fa-database"></i> Gestion de mes données</h3>
+                            <div class="alert-card" style="background: #e3f2fd; border-left: 4px solid var(--primary);">
+                                <div class="alert-info">
+                                    <div class="alert-title"><i class="fas fa-info-circle"></i> Conformité CNPD</div>
+                                    <div class="alert-meta">Conformément à la loi gabonaise sur la protection des données, vous pouvez exporter ou supprimer vos données à tout moment.</div>
+                                </div>
+                            </div>
+                            <div style="margin-top: 20px; display: flex; flex-direction: column; gap: 15px;">
+                                <div style="padding: 20px; background: var(--light); border-radius: var(--radius); display: flex; justify-content: space-between; align-items: center;">
+                                    <div><strong><i class="fas fa-download"></i> Exporter mes données</strong><p style="margin: 5px 0 0; font-size: 0.85rem; color: var(--gray);">Télécharger toutes mes données personnelles (JSON)</p></div>
+                                    <button class="btn btn-primary" onclick="exportCandidatData()"><i class="fas fa-download"></i> Exporter</button>
+                                </div>
+                                <div style="padding: 20px; background: var(--light); border-radius: var(--radius); display: flex; justify-content: space-between; align-items: center;">
+                                    <div><strong><i class="fas fa-file-pdf"></i> Télécharger mon CV</strong><p style="margin: 5px 0 0; font-size: 0.85rem; color: var(--gray);">Récupérer mon CV au format PDF</p></div>
+                                    <button class="btn btn-outline"><i class="fas fa-download"></i> Télécharger</button>
+                                </div>
+                                <div style="padding: 20px; background: #ffebee; border-radius: var(--radius); border: 1px solid var(--danger); display: flex; justify-content: space-between; align-items: center;">
+                                    <div><strong style="color: var(--danger);"><i class="fas fa-trash"></i> Supprimer mon compte</strong><p style="margin: 5px 0 0; font-size: 0.85rem; color: var(--gray);">Cette action est irréversible. Toutes vos données seront supprimées.</p></div>
+                                    <button class="btn btn-outline" style="color: var(--danger); border-color: var(--danger);" onclick="if(confirm('Êtes-vous sûr de vouloir supprimer votre compte ? Cette action est irréversible.')) showToast('success', 'Compte supprimé', 'Votre compte a été supprimé avec succès')"><i class="fas fa-trash"></i> Supprimer</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Tab: Sécurité -->
+                    <div class="tab-content" id="tab-securite" style="display: none;">
+                        <div class="form-section">
+                            <h3 style="color: var(--primary); margin-bottom: 20px;"><i class="fas fa-shield-alt"></i> Sécurité</h3>
+                            <div class="form-group"><label>Mot de passe actuel</label><input type="password" class="form-control"></div>
+                            <div class="form-row">
+                                <div class="form-group"><label>Nouveau mot de passe</label><input type="password" class="form-control"></div>
+                                <div class="form-group"><label>Confirmer le mot de passe</label><input type="password" class="form-control"></div>
+                            </div>
+                            <button class="btn btn-primary" onclick="showToast('success', 'Mot de passe changé', 'Votre mot de passe a été mis à jour')"><i class="fas fa-key"></i> Changer le mot de passe</button>
+                            
+                            <div style="margin-top: 30px; padding-top: 20px; border-top: 2px solid var(--light);">
+                                <h4 style="margin-bottom: 15px;"><i class="fas fa-mobile-alt"></i> Authentification à deux facteurs (2FA)</h4>
+                                <div class="alert-card"><div class="alert-info"><div class="alert-title">2FA via WhatsApp</div><div class="alert-meta">Recevez un code de validation sur WhatsApp à chaque connexion</div></div><label class="toggle-switch"><input type="checkbox" checked><span class="toggle-slider"></span></label></div>
+                            </div>
+
+                            <div style="margin-top: 30px; padding-top: 20px; border-top: 2px solid var(--light);">
+                                <h4 style="margin-bottom: 15px;"><i class="fas fa-history"></i> Sessions actives</h4>
+                                <div style="display: flex; flex-direction: column; gap: 10px;">
+                                    <div style="padding: 15px; background: var(--light); border-radius: var(--radius); display: flex; justify-content: space-between; align-items: center;">
+                                        <div><i class="fas fa-desktop" style="color: var(--primary);"></i> <strong>Chrome sur Windows</strong><p style="margin: 5px 0 0; font-size: 0.85rem; color: var(--gray);">Libreville, Gabon • Actif maintenant</p></div>
+                                        <span class="status-badge status-active">Actuelle</span>
+                                    </div>
+                                    <div style="padding: 15px; background: var(--light); border-radius: var(--radius); display: flex; justify-content: space-between; align-items: center;">
+                                        <div><i class="fas fa-mobile-alt" style="color: var(--primary);"></i> <strong>Safari sur iPhone</strong><p style="margin: 5px 0 0; font-size: 0.85rem; color: var(--gray);">Libreville, Gabon • Il y a 2 heures</p></div>
+                                        <button class="btn btn-outline" style="padding: 5px 10px; font-size: 0.85rem;" onclick="showToast('success', 'Session révoquée', 'La session a été fermée')"><i class="fas fa-sign-out-alt"></i> Révoquer</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Tab: Abonnement -->
+                    <div class="tab-content" id="tab-abonnement" style="display: none;">
+                        <div class="form-section">
+                            <h3 style="color: var(--primary); margin-bottom: 20px;"><i class="fas fa-crown"></i> Mon abonnement</h3>
+                            <div class="alert-card" style="background: linear-gradient(135deg, var(--primary), var(--primary-light)); color: white; border: none;">
+                                <div class="alert-info">
+                                    <div class="alert-title" style="color: white; font-size: 1.2rem;"><i class="fas fa-crown"></i> Plan Gratuit</div>
+                                    <div class="alert-meta" style="color: rgba(255,255,255,0.9);">Passez à Premium pour débloquer toutes les fonctionnalités</div>
+                                </div>
+                            </div>
+                            <div style="margin-top: 20px;">
+                                <h4 style="margin-bottom: 15px;">Fonctionnalités incluses :</h4>
+                                <ul style="list-style: none; padding: 0;">
+                                    <li style="padding: 8px 0; border-bottom: 1px solid var(--light);"><i class="fas fa-check" style="color: var(--secondary); margin-right: 10px;"></i> Recherche d'emploi illimitée</li>
+                                    <li style="padding: 8px 0; border-bottom: 1px solid var(--light);"><i class="fas fa-check" style="color: var(--secondary); margin-right: 10px;"></i> 50 offres sauvegardées</li>
+                                    <li style="padding: 8px 0; border-bottom: 1px solid var(--light);"><i class="fas fa-check" style="color: var(--secondary); margin-right: 10px;"></i> 20 candidatures suivies</li>
+                                    <li style="padding: 8px 0;"><i class="fas fa-check" style="color: var(--secondary); margin-right: 10px;"></i> 3 alertes emploi</li>
+                                </ul>
+                            </div>
+                            <div style="margin-top: 20px; padding: 20px; background: var(--light); border-radius: var(--radius);">
+                                <h4 style="margin-bottom: 10px;">Passer à Premium</h4>
+                                <p style="color: var(--gray); margin-bottom: 15px;">Débloquez toutes les fonctionnalités pour seulement 9 900 FCFA/mois</p>
+                                <a href="pricing.html" class="btn btn-primary"><i class="fas fa-crown"></i> Voir les offres Premium</a>
+                            </div>
+                        </div>
+                    </div>
+                </main>
+            </div>
+        </div>
+    </section>
+
+    <div class="toast-container" id="toastContainer"></div>
+    <script src="js/app.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/utils.js"></script>
+    <script>
+        document.querySelectorAll('.tab-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                document.querySelectorAll('.tab-btn').forEach(b => { b.classList.remove('btn-primary', 'active'); b.classList.add('btn-outline'); });
+                this.classList.remove('btn-outline'); this.classList.add('btn-primary', 'active');
+                document.querySelectorAll('.tab-content').forEach(c => c.style.display = 'none');
+                document.getElementById('tab-' + this.dataset.tab).style.display = 'block';
+            });
+        });
+    </script>
+</body>
+</html>

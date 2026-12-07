@@ -1,0 +1,143 @@
+ewilogrh/
+│
+├── 📄 index.html                                    (19.33 KB) ⭐ Page d'accueil
+├── 📄 offres.html                                   (14.74 KB) ⭐ Liste des offres
+├── 📄 offre-detail.html                             (21.01 KB) ⭐ Détail offre
+├── 📄 offre-apply.html                               (8.08 KB)    Postuler
+│
+├── 👤 ESPACE CANDIDAT
+│   ├── 📄 candidat-dashboard.html                   (17.47 KB)
+│   ├── 📄 candidat-profil.html                      (36.44 KB) ⭐ Le plus gros
+│   ├── 📄 candidat-candidatures.html                (19.02 KB)
+│   ├── 📄 candidat-favoris.html                     (15.30 KB)
+│   ├── 📄 candidat-alertes.html                     (11.94 KB)
+│   ├── 📄 candidat-messagerie.html                  (21.27 KB)
+│   ├── 📄 candidat-cv.html                           (6.81 KB)
+│   ├── 📄 candidat-parametres.html                  (21.86 KB)
+│   ├── 📄 candidat-statistiques.html                (13.75 KB)
+│   └── 📄 candidat-detail.html                       (8.50 KB)
+│
+├── 🏢 ESPACE AGENCE
+│   ├── 📄 agence-landing.html                       (19.43 KB)
+│   ├── 📄 agence-dashboard.html                     (12.89 KB)
+│   ├── 📄 agence-offres.html                        (16.73 KB)
+│   ├── 📄 agence-candidatures.html                  (15.50 KB)
+│   ├── 📄 agence-clients.html                       (21.20 KB)
+│   ├── 📄 agence-equipe.html                        (12.99 KB)
+│   ├── 📄 agence-planning.html                      (26.08 KB)
+│   ├── 📄 agence-facturation.html                   (24.28 KB)
+│   ├── 📄 agence-messagerie.html                    (19.29 KB)
+│   ├── 📄 agence-statistiques.html                  (14.60 KB)
+│   └── 📄 agence-parametres.html                    (26.94 KB)
+│
+├── 🏭 ESPACE ENTREPRISE
+│   ├── 📄 entreprise-dashboard.html                 (12.24 KB)
+│   ├── 📄 entreprise-offres.html                    (25.07 KB)
+│   ├── 📄 entreprise-candidatures.html              (17.44 KB)
+│   ├── 📄 entreprise-profil.html                    (20.34 KB)
+│   ├── 📄 entreprise-detail.html                    (12.09 KB)
+│   └── 📄 client-detail.html                        (10.31 KB)
+│
+├── 📚 CONTENU & PAGES PUBLIQUES
+│   ├── 📄 barometre.html                            (19.76 KB)
+│   ├── 📄 blog.html                                 (11.73 KB)
+│   ├── 📄 blog-article.html                         (12.00 KB)
+│   ├── 📄 guides.html                               (12.80 KB)
+│   ├── 📄 guide-detail.html                          (9.17 KB)
+│   ├── 📄 pricing.html                              (16.15 KB)
+│   ├── 📄 about.html                                 (8.51 KB)
+│   ├── 📄 contact.html                              (10.86 KB)
+│   └── 📄 demo.html                                 (38.72 KB) ⭐ Démo interactive
+│
+├── 🔐 AUTHENTIFICATION
+│   ├── 📄 login.html                                (25.97 KB)
+│   └── 📄 register.html                             (10.19 KB)
+│
+├── ⚖️ PAGES LÉGALES
+│   ├── 📄 mentions.html                              (6.41 KB)
+│   ├── 📄 cgu.html                                   (8.78 KB)
+│   ├── 📄 confidentialite.html                      (10.79 KB)
+│   ├── 📄 cookies.html                               (0.00 KB)
+│   ├── 📄 404.html                                   (0.00 KB)
+│   └── 📄 500.html                                   (0.00 KB)
+│
+├── 📦 COMPOSANTS RÉUTILISABLES (components/)
+│   ├── 📄 header.html                                (6.98 KB)
+│   ├── 📄 footer.html                                (8.03 KB)
+│   └── 📄 search-bar.html                            (9.60 KB)
+│
+├── 🎨 STYLES (css/)
+│   ├── 📄 main.css                                  (15.57 KB) ⭐ Principal
+│   ├── 📄 components.css                            (28.20 KB) ⭐ Composants
+│   ├── 📄 responsive.css                             (4.93 KB)
+│   ├── 📄 animations.css                            (10.64 KB)
+│   └── 📄 print.css                                 (11.21 KB)
+│
+├── ⚙️ JAVASCRIPT (js/)
+│   ├── 📄 app.js                                    (12.03 KB) ⭐ App principale
+│   ├── 📄 utils.js                                  (14.20 KB) ⭐ Utilitaires
+│   ├── 📄 utils0.js                                 (17.94 KB) ⚠️ Doublon
+│   ├── 📄 search.js                                 (12.21 KB)
+│   ├── 📄 auth.js                                   (13.77 KB)
+│   ├── 📄 candidat.js                                (0.00 KB)
+│   ├── 📄 agence.js                                  (9.25 KB)
+│   ├── 📄 whatsapp.js                                (7.00 KB)
+│   ├── 📄 mobile-money.js                            (0.00 KB)
+│   ├── 📄 config.js                                 (18.21 KB)
+│   ├── 📄 config-validator.js                        (4.55 KB)
+│   ├── 📄 pwa.js                                    (10.59 KB)
+│   └── 📄 service-worker.js                          (8.18 KB)
+│
+├── 📊 API & DONNÉES (api/)
+│   ├── 📄 offres.json                               (16.44 KB)
+│   ├── 📄 entreprises.json                          (19.62 KB)
+│   ├── 📄 candidats.json                            (15.97 KB)
+│   ├── 📄 provinces.json                             (4.42 KB)
+│   └── 📄 secteurs.json                              (9.47 KB)
+│
+├── 📱 PWA
+│   ├── 📄 manifest.json                              (2.77 KB)
+│   └── 📄 service-worker.js                          (8.18 KB)
+│
+├── 📝 DOCUMENTATION (assets/doc/)
+│   ├── 📄 ARBORESCENCE COMPLÈTE DU PROJET.txt        (1.96 KB)
+│   ├── 📄 Plateforme d_Emploi Gabon - Architecture Complète1.html (86.10 KB)
+│   └── 📄 Stratégie de Recrutement et Lancement.html (32.34 KB)
+│
+├── 🗂️ ASSETS (assets/)
+│   ├── 📁 images/
+│   │   ├── 📁 entreprises/ (logos : total.png, bgfi.png, comilog.png, etc.)
+│   │   ├── 📁 candidats/
+│   │   ├── 📁 agences/
+│   │   └── 📄 hero-bg.jpg
+│   ├── 📁 icons/
+│   │   ├── 📄 icon-72x72.png
+│   │   ├── 📄 icon-96x96.png
+│   │   ├── 📄 icon-128x128.png
+│   │   ├── 📄 icon-144x144.png
+│   │   ├── 📄 icon-192x192.png
+│   │   ├── 📄 icon-256x256.png
+│   │   └── 📄 icon-512x512.png
+│   ├── 📁 screenshots/
+│   │   ├── 📄 home.png
+│   │   └── 📄 offres.png
+│   └── 📁 fonts/
+│
+├── 🔧 SCRIPTS & CONFIGURATION
+│   ├── 📄 .env.example.sh                            (3.95 KB)
+│   ├── 📄 .gitignore                                 (0.86 KB)
+│   ├── 📄 robots.txt                                 (1.89 KB)
+│   ├── 📄 sitemap.xml                                (5.69 KB)
+│   ├── 📄 README.md                                  (1.49 KB)
+│   ├── 📄 GUIDE-CONFIGURATION.md                     (0.32 KB)
+│   ├── 📄 GUIDE-FIX-LINKS.md                         (0.85 KB)
+│   ├── 📄 fix-links.bat                              (3.65 KB)
+│   ├── 📄 fix-links.ps1                              (6.73 KB)
+│   ├── 📄 fix-links.sh                               (0.00 KB)
+│   ├── 📄 rename-ewilogrh.sh                         (0.00 KB)
+│   ├── 📄 rename-ewilogrh.ps1                        (0.00 KB)
+│   └── 📄 validate-links.sh.txt                      (1.43 KB)
+│
+└── 📁 backups/ (généré automatiquement)
+
+│   ├── 📄 agence-equipe1.html                       (25.62 KB) ⚠️ Doublon

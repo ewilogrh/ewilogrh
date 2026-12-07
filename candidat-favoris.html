@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Offres Sauvegardées - EmploiGabon</title>
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="header-top">
+                <div class="logo"><a href="index.html"><i class="fas fa-briefcase"></i><span>E<span class="highlight">wilo</span></span></a></div>
+                <nav class="nav-desktop"><ul><li><a href="offres.html">Offres</a></li><li><a href="barometre.html">Baromètre</a></li><li><a href="blog.html">Ressources</a></li><li><a href="contact.html">Contact</a></li></ul></nav>
+                <div class="header-actions"><a href="candidat-dashboard.html" class="btn btn-primary"><i class="fas fa-user"></i> Mon Espace</a><button class="btn btn-outline" onclick="logout()"><i class="fas fa-sign-out-alt"></i></button></div>
+            </div>
+        </div>
+    </header>
+
+    <section class="dashboard-section">
+        <div class="container">
+            <div class="dashboard-layout">
+                <aside class="dashboard-sidebar">
+                    <div class="dashboard-user"><div class="user-avatar"><i class="fas fa-user"></i></div><div class="user-name">Jean Dupont</div><div class="user-role">Candidat</div></div>
+                    <ul class="dashboard-nav">
+                        <li class="nav-section">Navigation</li>
+                        <li><a href="candidat-dashboard.html"><i class="fas fa-tachometer-alt"></i> Tableau de bord</a></li>
+                        <li><a href="candidat-profil.html"><i class="fas fa-user-circle"></i> Mon profil</a></li>
+                        <li><a href="candidat-candidatures.html"><i class="fas fa-file-alt"></i> Mes candidatures</a></li>
+                        <li><a href="candidat-favoris.html" class="active"><i class="fas fa-bookmark"></i> Offres sauvegardées <span style="margin-left: auto; background: var(--primary); color: white; padding: 2px 8px; border-radius: 10px; font-size: 0.75rem;">12</span></a></li>
+                        <li><a href="candidat-alertes.html"><i class="fas fa-bell"></i> Mes alertes</a></li>
+                        <li class="nav-section">Outils</li>
+                        <li><a href="#"><i class="fas fa-file-pdf"></i> Mon CV</a></li>
+                        <li><a href="#"><i class="fas fa-comments"></i> Messagerie</a></li>
+                        <li><a href="#"><i class="fas fa-cog"></i> Paramètres</a></li>
+                        <li><a href="#" onclick="logout(); return false;"><i class="fas fa-sign-out-alt"></i> Déconnexion</a></li>
+                    </ul>
+                </aside>
+
+                <main class="dashboard-main">
+                    <div class="dashboard-header">
+                        <h1><i class="fas fa-bookmark"></i> Offres Sauvegardées</h1>
+                        <div style="display: flex; gap: 10px;">
+                            <button class="btn btn-outline" onclick="createFolder()"><i class="fas fa-folder-plus"></i> Nouveau dossier</button>
+                            <button class="btn btn-primary" onclick="applyToAll()"><i class="fas fa-paper-plane"></i> Postuler à tout</button>
+                        </div>
+                    </div>
+
+                    <!-- Dossiers -->
+                    <div style="margin-bottom: 30px;">
+                        <h3 style="color: var(--primary); margin-bottom: 15px;"><i class="fas fa-folder-open"></i> Mes dossiers</h3>
+                        <div style="display: flex; gap: 15px; flex-wrap: wrap;">
+                            <div class="folder-card" style="background: var(--light); padding: 20px; border-radius: var(--radius); cursor: pointer; border: 2px solid var(--primary); min-width: 150px; text-align: center;">
+                                <i class="fas fa-folder" style="font-size: 2rem; color: var(--primary);"></i>
+                                <p style="margin: 10px 0 0; font-weight: 600;">Toutes</p>
+                                <span style="font-size: 0.85rem; color: var(--gray);">12 offres</span>
+                            </div>
+                            <div class="folder-card" style="background: var(--white); padding: 20px; border-radius: var(--radius); cursor: pointer; border: 2px solid var(--light); min-width: 150px; text-align: center;">
+                                <i class="fas fa-folder" style="font-size: 2rem; color: var(--accent);"></i>
+                                <p style="margin: 10px 0 0; font-weight: 600;">IT & Tech</p>
+                                <span style="font-size: 0.85rem; color: var(--gray);">5 offres</span>
+                            </div>
+                            <div class="folder-card" style="background: var(--white); padding: 20px; border-radius: var(--radius); cursor: pointer; border: 2px solid var(--light); min-width: 150px; text-align: center;">
+                                <i class="fas fa-folder" style="font-size: 2rem; color: var(--secondary);"></i>
+                                <p style="margin: 10px 0 0; font-weight: 600;">Finance</p>
+                                <span style="font-size: 0.85rem; color: var(--gray);">3 offres</span>
+                            </div>
+                            <div class="folder-card" style="background: var(--white); padding: 20px; border-radius: var(--radius); cursor: pointer; border: 2px solid var(--light); min-width: 150px; text-align: center;">
+                                <i class="fas fa-folder" style="font-size: 2rem; color: var(--info);"></i>
+                                <p style="margin: 10px 0 0; font-weight: 600;">À postuler</p>
+                                <span style="font-size: 0.85rem; color: var(--gray);">4 offres</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Filtres -->
+                    <div style="display: flex; gap: 15px; margin-bottom: 20px; flex-wrap: wrap;">
+                        <select class="form-control" style="width: auto; padding: 8px 15px;">
+                            <option>Tous les dossiers</option><option>IT & Tech</option><option>Finance</option><option>À postuler</option>
+                        </select>
+                        <select class="form-control" style="width: auto; padding: 8px 15px;">
+                            <option>Trier par: Date</option><option>Entreprise</option><option>Salaire</option><option>Localisation</option>
+                        </select>
+                        <input type="text" class="form-control" placeholder="Rechercher dans mes favoris..." style="width: auto; padding: 8px 15px; flex: 1; min-width: 200px;">
+                    </div>
+
+                    <!-- Offres sauvegardées -->
+                    <div class="jobs-list" id="favoritesList">
+                        <div class="job-card">
+                            <div class="job-card-header">
+                                <div><h3 class="job-title">Ingénieur Pétrolier Senior</h3><p class="job-company"><i class="fas fa-building"></i> Total Energies Gabon</p></div>
+                                <div class="job-badges"><span class="badge badge-urgent">Urgent</span><span class="badge badge-new">Sauvegardé il y a 2j</span></div>
+                            </div>
+                            <div class="job-details">
+                                <div class="job-detail"><i class="fas fa-map-marker-alt"></i> Port-Gentil</div>
+                                <div class="job-detail"><i class="fas fa-briefcase"></i> CDI</div>
+                                <div class="job-detail"><i class="fas fa-money-bill-wave"></i> 2 500 000 FCFA</div>
+                            </div>
+                            <p class="job-description">Nous recherchons un ingénieur pétrolier expérimenté pour superviser les opérations d'extraction...</p>
+                            <div style="margin-top: 15px; display: flex; gap: 10px; flex-wrap: wrap;">
+                                <a href="offre-detail.html" class="btn btn-primary" style="flex: 1;"><i class="fas fa-eye"></i> Voir l'offre</a>
+                                <button class="btn btn-success" onclick="applyToJob(1)"><i class="fas fa-paper-plane"></i> Postuler</button>
+                                <button class="btn btn-outline" onclick="moveToFavorites(1)"><i class="fas fa-folder"></i> Déplacer</button>
+                                <button class="btn btn-outline" style="color: var(--danger); border-color: var(--danger);" onclick="removeFavorite(1)"><i class="fas fa-trash"></i></button>
+                            </div>
+                            <div style="margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--light);">
+                                <input type="text" class="form-control" placeholder="Ajouter une note personnelle..." style="padding: 8px 12px; font-size: 0.9rem;">
+                            </div>
+                        </div>
+
+                        <div class="job-card">
+                            <div class="job-card-header">
+                                <div><h3 class="job-title">Responsable RH</h3><p class="job-company"><i class="fas fa-building"></i> Olam Gabon</p></div>
+                                <div class="job-badges"><span class="badge badge-new">Nouveau</span></div>
+                            </div>
+                            <div class="job-details">
+                                <div class="job-detail"><i class="fas fa-map-marker-alt"></i> Libreville</div>
+                                <div class="job-detail"><i class="fas fa-briefcase"></i> CDI</div>
+                                <div class="job-detail"><i class="fas fa-money-bill-wave"></i> 1 500 000 FCFA</div>
+                            </div>
+                            <p class="job-description">Poste de responsable RH pour gérer le recrutement et la formation des employés...</p>
+                            <div style="margin-top: 15px; display: flex; gap: 10px; flex-wrap: wrap;">
+                                <a href="offre-detail.html" class="btn btn-primary" style="flex: 1;"><i class="fas fa-eye"></i> Voir l'offre</a>
+                                <button class="btn btn-success" onclick="applyToJob(2)"><i class="fas fa-paper-plane"></i> Postuler</button>
+                                <button class="btn btn-outline" onclick="moveToFavorites(2)"><i class="fas fa-folder"></i> Déplacer</button>
+                                <button class="btn btn-outline" style="color: var(--danger); border-color: var(--danger);" onclick="removeFavorite(2)"><i class="fas fa-trash"></i></button>
+                            </div>
+                        </div>
+
+                        <div class="job-card">
+                            <div class="job-card-header">
+                                <div><h3 class="job-title">Développeur Mobile Flutter</h3><p class="job-company"><i class="fas fa-building"></i> Airtel Gabon</p></div>
+                                <div class="job-badges"><span class="badge badge-featured">À la une</span></div>
+                            </div>
+                            <div class="job-details">
+                                <div class="job-detail"><i class="fas fa-map-marker-alt"></i> Libreville (Hybride)</div>
+                                <div class="job-detail"><i class="fas fa-briefcase"></i> CDI</div>
+                                <div class="job-detail"><i class="fas fa-money-bill-wave"></i> 1 200 000 FCFA</div>
+                            </div>
+                            <p class="job-description">Développement d'applications mobiles pour nos services financiers...</p>
+                            <div style="margin-top: 15px; display: flex; gap: 10px; flex-wrap: wrap;">
+                                <a href="offre-detail.html" class="btn btn-primary" style="flex: 1;"><i class="fas fa-eye"></i> Voir l'offre</a>
+                                <button class="btn btn-success" onclick="applyToJob(3)"><i class="fas fa-paper-plane"></i> Postuler</button>
+                                <button class="btn btn-outline" onclick="moveToFavorites(3)"><i class="fas fa-folder"></i> Déplacer</button>
+                                <button class="btn btn-outline" style="color: var(--danger); border-color: var(--danger);" onclick="removeFavorite(3)"><i class="fas fa-trash"></i></button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Rappels -->
+                    <div style="margin-top: 40px;">
+                        <h3 style="color: var(--primary); margin-bottom: 15px;"><i class="fas fa-bell"></i> Rappels de candidature</h3>
+                        <div class="alert-card">
+                            <div class="alert-info">
+                                <div class="alert-title"><i class="fas fa-clock" style="color: var(--accent);"></i> Postuler avant le 15/09</div>
+                                <div class="alert-meta">Ingénieur Pétrolier - Total Energies</div>
+                            </div>
+                            <div class="alert-actions">
+                                <button class="btn btn-primary" style="padding: 8px 15px; font-size: 0.9rem;"><i class="fas fa-paper-plane"></i> Postuler</button>
+                            </div>
+                        </div>
+                        <div class="alert-card">
+                            <div class="alert-info">
+                                <div class="alert-title"><i class="fas fa-clock" style="color: var(--accent);"></i> Relancer dans 3 jours</div>
+                                <div class="alert-meta">Comptable Senior - BGFI Bank</div>
+                            </div>
+                            <div class="alert-actions">
+                                <button class="btn btn-outline" style="padding: 8px 15px; font-size: 0.9rem;"><i class="fas fa-edit"></i> Modifier</button>
+                            </div>
+                        </div>
+                    </div>
+                </main>
+            </div>
+        </div>
+    </section>
+
+    <div class="toast-container" id="toastContainer"></div>
+
+    <script src="js/app.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/candidat.js"></script>
+    <script>
+        function removeFavorite(id) {
+            if (confirm('Retirer cette offre de vos favoris ?')) {
+                showToast('success', 'Offre retirée', 'L\'offre a été retirée de vos favoris');
+            }
+        }
+        function moveToFavorites(id) { showToast('info', 'Déplacement', 'Sélectionnez un dossier de destination'); }
+        function applyToJob(id) { showToast('success', 'Candidature envoyée', 'Votre candidature a été transmise'); }
+        function applyToAll() { showToast('success', 'Candidatures envoyées', 'Vous avez postulé à toutes les offres sélectionnées'); }
+        function createFolder() {
+            const name = prompt('Nom du dossier:');
+            if (name) showToast('success', 'Dossier créé', 'Le dossier "' + name + '" a été créé');
+        }
+    </script>
+</body>
+</html>

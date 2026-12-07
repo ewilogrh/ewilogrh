@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mes Offres - Espace Entreprise - Ewilo</title>
+<link rel="stylesheet" href="css/main.css">
+<link rel="stylesheet" href="css/components.css">
+<link rel="stylesheet" href="css/responsive.css">
+<link rel="stylesheet" href="css/animations.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+<header class="header">
+<div class="container">
+<div class="header-top">
+<div class="logo"><a href="index.html"><i class="fas fa-briefcase"></i><span>E<span class="highlight">wilo</span></span></a></div>
+<nav class="nav-desktop">
+<ul>
+<li><a href="offres.html">Offres</a></li>
+<li><a href="barometre.html">Baromètre</a></li>
+<li><a href="blog.html">Ressources</a></li>
+<li><a href="contact.html">Contact</a></li>
+</ul>
+</nav>
+<div class="header-actions">
+<a href="entreprise-dashboard.html" class="btn btn-primary"><i class="fas fa-building"></i> Espace Entreprise</a>
+<button class="btn btn-outline" onclick="logout()"><i class="fas fa-sign-out-alt"></i></button>
+</div>
+</div>
+</div>
+</header>
+
+<section class="dashboard-section">
+<div class="container">
+<div class="dashboard-layout">
+<aside class="dashboard-sidebar">
+<div class="dashboard-user">
+<div class="user-avatar" style="background: linear-gradient(135deg, #28a745, #1e7e34);"><i class="fas fa-building"></i></div>
+<div class="user-name" id="entrepriseName">TechGabon SARL</div>
+<div class="user-role">Entreprise cliente</div>
+</div>
+<ul class="dashboard-nav">
+<li class="nav-section">Principal</li>
+<li><a href="entreprise-dashboard.html"><i class="fas fa-tachometer-alt"></i> Tableau de bord</a></li>
+<li><a href="entreprise-offres.html" class="active"><i class="fas fa-briefcase"></i> Mes offres <span style="margin-left: auto; background: var(--primary); color: white; padding: 2px 8px; border-radius: 10px; font-size: 0.75rem;">8</span></a></li>
+<li><a href="entreprise-candidatures.html"><i class="fas fa-users"></i> Candidatures <span style="margin-left: auto; background: var(--danger); color: white; padding: 2px 8px; border-radius: 10px; font-size: 0.75rem;">62</span></a></li>
+<li class="nav-section">Gestion</li>
+<li><a href="#"><i class="fas fa-calendar"></i> Entretiens</a></li>
+<li><a href="#"><i class="fas fa-chart-bar"></i> Statistiques</a></li>
+<li><a href="#"><i class="fas fa-file-invoice"></i> Facturation</a></li>
+<li class="nav-section">Paramètres</li>
+<li><a href="entreprise-profil.html"><i class="fas fa-cog"></i> Profil entreprise</a></li>
+<li><a href="#" onclick="logout(); return false;"><i class="fas fa-sign-out-alt"></i> Déconnexion</a></li>
+</ul>
+</aside>
+
+<main class="dashboard-main">
+<div class="dashboard-header">
+<h1><i class="fas fa-briefcase"></i> Gestion des Offres</h1>
+<div style="display: flex; gap: 10px;">
+<button class="btn btn-outline" onclick="exportOffres()"><i class="fas fa-download"></i> Exporter</button>
+<button class="btn btn-primary" onclick="openNewOffreModal()"><i class="fas fa-plus"></i> Nouvelle offre</button>
+</div>
+</div>
+
+<!-- Stats rapides -->
+<div class="stats-grid" style="grid-template-columns: repeat(4, 1fr); margin-bottom: 30px;">
+<div class="stat-card" style="background: linear-gradient(135deg, #28a745, #1e7e34);">
+<div class="stat-icon"><i class="fas fa-check-circle"></i></div>
+<div class="stat-value">5</div>
+<div class="stat-label">Offres actives</div>
+</div>
+<div class="stat-card" style="background: linear-gradient(135deg, #ffc107, #e0a800); color: var(--dark);">
+<div class="stat-icon"><i class="fas fa-pause-circle"></i></div>
+<div class="stat-value">2</div>
+<div class="stat-label">En pause</div>
+</div>
+<div class="stat-card" style="background: linear-gradient(135deg, #17a2b8, #138496);">
+<div class="stat-icon"><i class="fas fa-eye"></i></div>
+<div class="stat-value">2.4K</div>
+<div class="stat-label">Vues totales</div>
+</div>
+<div class="stat-card" style="background: linear-gradient(135deg, #7b1fa2, #6a1b9a);">
+<div class="stat-icon"><i class="fas fa-users"></i></div>
+<div class="stat-value">62</div>
+<div class="stat-label">Candidatures</div>
+</div>
+</div>
+
+<!-- Filtres -->
+<div style="display: flex; gap: 15px; margin-bottom: 20px; flex-wrap: wrap;">
+<select class="form-control" style="width: auto; padding: 8px 15px;" id="filterStatut">
+<option value="">Tous les statuts</option>
+<option>Actives</option>
+<option>En pause</option>
+<option>Pourvues</option>
+<option>Expirées</option>
+<option>Brouillons</option>
+</select>
+<select class="form-control" style="width: auto; padding: 8px 15px;">
+<option>Tous les départements</option>
+<option>IT & Digital</option>
+<option>Finance</option>
+<option>RH</option>
+<option>Commercial</option>
+</select>
+<input type="text" class="form-control" placeholder="Rechercher une offre..." style="width: auto; padding: 8px 15px; flex: 1; min-width: 200px;" id="searchOffre">
+</div>
+
+<!-- Liste offres -->
+<div class="content-section">
+<table class="data-table">
+<thead>
+<tr>
+<th>Titre</th>
+<th>Département</th>
+<th>Statut</th>
+<th>Candidatures</th>
+<th>Vues</th>
+<th>Publication</th>
+<th>Expiration</th>
+<th>Actions</th>
+</tr>
+</thead>
+<tbody id="offresTableBody">
+<tr data-id="1">
+<td><strong>Développeur Full Stack Senior</strong><br><small style="color: var(--gray);">REF: TECH-2026-001</small></td>
+<td><span class="badge" style="background: #6f42c1; color: white;">IT & Digital</span></td>
+<td><span class="status-badge status-active">Active</span></td>
+<td><strong>24</strong></td>
+<td>456</td>
+<td>01/09/2026</td>
+<td>30/09/2026</td>
+<td>
+<div class="actions">
+<button class="btn btn-icon btn-outline" title="Voir" onclick="viewOffre(1)"><i class="fas fa-eye"></i></button>
+<button class="btn btn-icon btn-outline" title="Modifier" onclick="editOffre(1)"><i class="fas fa-edit"></i></button>
+<button class="btn btn-icon btn-outline" title="Statistiques" onclick="showStats(1)"><i class="fas fa-chart-bar"></i></button>
+<button class="btn btn-icon btn-outline" title="Mettre en pause" onclick="pauseOffre(1)"><i class="fas fa-pause"></i></button>
+<button class="btn btn-icon btn-outline" style="color: var(--danger);" title="Supprimer" onclick="deleteOffre(1)"><i class="fas fa-trash"></i></button>
+</div>
+</td>
+</tr>
+<tr data-id="2">
+<td><strong>DevOps Engineer</strong><br><small style="color: var(--gray);">REF: TECH-2026-002</small></td>
+<td><span class="badge" style="background: #6f42c1; color: white;">IT & Digital</span></td>
+<td><span class="status-badge status-active">Active</span></td>
+<td><strong>18</strong></td>
+<td>312</td>
+<td>03/09/2026</td>
+<td>03/10/2026</td>
+<td>
+<div class="actions">
+<button class="btn btn-icon btn-outline" title="Voir"><i class="fas fa-eye"></i></button>
+<button class="btn btn-icon btn-outline" title="Modifier"><i class="fas fa-edit"></i></button>
+<button class="btn btn-icon btn-outline" title="Statistiques"><i class="fas fa-chart-bar"></i></button>
+<button class="btn btn-icon btn-outline" title="Mettre en pause"><i class="fas fa-pause"></i></button>
+<button class="btn btn-icon btn-outline" style="color: var(--danger);" title="Supprimer"><i class="fas fa-trash"></i></button>
+</div>
+</td>
+</tr>
+<tr data-id="3">
+<td><strong>Product Manager</strong><br><small style="color: var(--gray);">REF: TECH-2026-003</small></td>
+<td><span class="badge" style="background: #6f42c1; color: white;">IT & Digital</span></td>
+<td><span class="status-badge status-active">Active</span></td>
+<td><strong>12</strong></td>
+<td>245</td>
+<td>05/09/2026</td>
+<td>05/10/2026</td>
+<td>
+<div class="actions">
+<button class="btn btn-icon btn-outline" title="Voir"><i class="fas fa-eye"></i></button>
+<button class="btn btn-icon btn-outline" title="Modifier"><i class="fas fa-edit"></i></button>
+<button class="btn btn-icon btn-outline" title="Statistiques"><i class="fas fa-chart-bar"></i></button>
+<button class="btn btn-icon btn-outline" title="Mettre en pause"><i class="fas fa-pause"></i></button>
+<button class="btn btn-icon btn-outline" style="color: var(--danger);" title="Supprimer"><i class="fas fa-trash"></i></button>
+</div>
+</td>
+</tr>
+<tr data-id="4">
+<td><strong>Comptable Senior</strong><br><small style="color: var(--gray);">REF: FIN-2026-001</small></td>
+<td><span class="badge" style="background: #00695c; color: white;">Finance</span></td>
+<td><span class="status-badge status-paused">En pause</span></td>
+<td><strong>38</strong></td>
+<td>523</td>
+<td>15/08/2026</td>
+<td>15/09/2026</td>
+<td>
+<div class="actions">
+<button class="btn btn-icon btn-outline" title="Voir"><i class="fas fa-eye"></i></button>
+<button class="btn btn-icon btn-outline" title="Modifier"><i class="fas fa-edit"></i></button>
+<button class="btn btn-icon btn-outline" title="Statistiques"><i class="fas fa-chart-bar"></i></button>
+<button class="btn btn-icon btn-outline" style="color: var(--secondary);" title="Réactiver" onclick="reactivateOffre(4)"><i class="fas fa-play"></i></button>
+<button class="btn btn-icon btn-outline" style="color: var(--danger);" title="Supprimer"><i class="fas fa-trash"></i></button>
+</div>
+</td>
+</tr>
+<tr data-id="5">
+<td><strong>UX Designer</strong><br><small style="color: var(--gray);">REF: TECH-2026-004</small></td>
+<td><span class="badge" style="background: #6f42c1; color: white;">IT & Digital</span></td>
+<td><span class="status-badge status-paused">En pause</span></td>
+<td><strong>8</strong></td>
+<td>145</td>
+<td>28/08/2026</td>
+<td>28/09/2026</td>
+<td>
+<div class="actions">
+<button class="btn btn-icon btn-outline" title="Voir"><i class="fas fa-eye"></i></button>
+<button class="btn btn-icon btn-outline" title="Modifier"><i class="fas fa-edit"></i></button>
+<button class="btn btn-icon btn-outline" title="Statistiques"><i class="fas fa-chart-bar"></i></button>
+<button class="btn btn-icon btn-outline" style="color: var(--secondary);" title="Réactiver"><i class="fas fa-play"></i></button>
+<button class="btn btn-icon btn-outline" style="color: var(--danger);" title="Supprimer"><i class="fas fa-trash"></i></button>
+</div>
+</td>
+</tr>
+<tr data-id="6">
+<td><strong>Responsable RH</strong><br><small style="color: var(--gray);">REF: RH-2026-001</small></td>
+<td><span class="badge" style="background: #e83e8c; color: white;">RH</span></td>
+<td><span class="status-badge status-closed">Pourvue</span></td>
+<td><strong>45</strong></td>
+<td>678</td>
+<td>01/08/2026</td>
+<td>01/09/2026</td>
+<td>
+<div class="actions">
+<button class="btn btn-icon btn-outline" title="Voir"><i class="fas fa-eye"></i></button>
+<button class="btn btn-icon btn-outline" title="Dupliquer"><i class="fas fa-copy"></i></button>
+<button class="btn btn-icon btn-outline" title="Statistiques"><i class="fas fa-chart-bar"></i></button>
+<button class="btn btn-icon btn-outline" style="color: var(--danger);" title="Supprimer"><i class="fas fa-trash"></i></button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<!-- Performance globale -->
+<div style="margin-top: 40px;">
+<h3 style="color: var(--primary); margin-bottom: 20px;"><i class="fas fa-chart-line"></i> Performance globale</h3>
+<div class="charts-grid">
+<div class="chart-card">
+<h3><i class="fas fa-chart-bar"></i> Candidatures par offre</h3>
+<div class="chart-placeholder" style="background: var(--light);">
+<div style="width: 100%; padding: 20px;">
+<div style="margin-bottom: 12px;"><div style="display: flex; justify-content: space-between; margin-bottom: 5px;"><span>Dév. Full Stack</span><strong>24</strong></div><div style="height: 20px; background: white; border-radius: 4px;"><div style="width: 80%; height: 100%; background: var(--primary); border-radius: 4px;"></div></div></div>
+<div style="margin-bottom: 12px;"><div style="display: flex; justify-content: space-between; margin-bottom: 5px;"><span>DevOps</span><strong>18</strong></div><div style="height: 20px; background: white; border-radius: 4px;"><div style="width: 60%; height: 100%; background: var(--secondary); border-radius: 4px;"></div></div></div>
+<div style="margin-bottom: 12px;"><div style="display: flex; justify-content: space-between; margin-bottom: 5px;"><span>Product Manager</span><strong>12</strong></div><div style="height: 20px; background: white; border-radius: 4px;"><div style="width: 40%; height: 100%; background: var(--accent); border-radius: 4px;"></div></div></div>
+<div style="margin-bottom: 12px;"><div style="display: flex; justify-content: space-between; margin-bottom: 5px;"><span>Comptable</span><strong>38</strong></div><div style="height: 20px; background: white; border-radius: 4px;"><div style="width: 100%; height: 100%; background: var(--info); border-radius: 4px;"></div></div></div>
+<div><div style="display: flex; justify-content: space-between; margin-bottom: 5px;"><span>UX Designer</span><strong>8</strong></div><div style="height: 20px; background: white; border-radius: 4px;"><div style="width: 27%; height: 100%; background: #7b1fa2; border-radius: 4px;"></div></div></div>
+</div>
+</div>
+</div>
+<div class="chart-card">
+<h3><i class="fas fa-clock"></i> Délai moyen de recrutement</h3>
+<div class="chart-placeholder" style="display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 20px;">
+<div style="text-align: center;">
+<div style="font-size: 3.5rem; font-weight: bold; color: var(--primary);">18</div>
+<div style="color: var(--gray); font-size: 1rem;">jours en moyenne</div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 15px; width: 100%; padding: 0 30px;">
+<div style="text-align: center; padding: 15px; background: var(--light); border-radius: var(--radius);">
+<div style="font-size: 1.5rem; font-weight: bold; color: var(--secondary);">12j</div>
+<div style="font-size: 0.8rem; color: var(--gray);">IT & Digital</div>
+</div>
+<div style="text-align: center; padding: 15px; background: var(--light); border-radius: var(--radius);">
+<div style="font-size: 1.5rem; font-weight: bold; color: var(--accent);">25j</div>
+<div style="font-size: 0.8rem; color: var(--gray);">Finance</div>
+</div>
+<div style="text-align: center; padding: 15px; background: var(--light); border-radius: var(--radius);">
+<div style="font-size: 1.5rem; font-weight: bold; color: var(--info);">20j</div>
+<div style="font-size: 0.8rem; color: var(--gray);">RH</div>
+</div>
+<div style="text-align: center; padding: 15px; background: var(--light); border-radius: var(--radius);">
+<div style="font-size: 1.5rem; font-weight: bold; color: #7b1fa2;">15j</div>
+<div style="font-size: 0.8rem; color: var(--gray);">Commercial</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+</div>
+</section>
+
+<!-- Modal Nouvelle Offre -->
+<div class="modal-overlay" id="newOffreModal">
+<div class="modal" style="max-width: 900px;">
+<div class="modal-header">
+<h2><i class="fas fa-plus-circle"></i> <span id="modalTitle">Nouvelle offre d'emploi</span></h2>
+<button class="modal-close" onclick="closeModal('newOffreModal')"><i class="fas fa-times"></i></button>
+</div>
+<form id="offreForm">
+<div class="form-row">
+<div class="form-group">
+<label>Titre du poste <span class="required">*</span></label>
+<input type="text" class="form-control" id="titreOffre" required placeholder="Ex: Développeur Full Stack Senior">
+</div>
+<div class="form-group">
+<label>Référence interne</label>
+<input type="text" class="form-control" id="referenceOffre" placeholder="TECH-2026-XXX">
+</div>
+</div>
+<div class="form-row">
+<div class="form-group">
+<label>Département <span class="required">*</span></label>
+<select class="form-control" id="departementOffre" required>
+<option value="">Sélectionnez...</option>
+<option>IT & Digital</option>
+<option>Finance & Comptabilité</option>
+<option>Ressources Humaines</option>
+<option>Commercial & Marketing</option>
+<option>Production & Opérations</option>
+<option>Direction Générale</option>
+</select>
+</div>
+<div class="form-group">
+<label>Niveau d'expérience <span class="required">*</span></label>
+<select class="form-control" id="niveauOffre" required>
+<option value="">Sélectionnez...</option>
+<option>Débutant (0-2 ans)</option>
+<option>Confirmé (2-5 ans)</option>
+<option selected>Senior (5-10 ans)</option>
+<option>Expert (10+ ans)</option>
+<option>Cadre dirigeant</option>
+</select>
+</div>
+</div>
+<div class="form-row">
+<div class="form-group">
+<label>Type de contrat <span class="required">*</span></label>
+<select class="form-control" id="contratOffre" required>
+<option>CDI</option>
+<option>CDD</option>
+<option>Intérim</option>
+<option>Stage</option>
+<option>Freelance</option>
+</select>
+</div>
+<div class="form-group">
+<label>Localisation <span class="required">*</span></label>
+<select class="form-control" id="localisationOffre" required>
+<option>Libreville</option>
+<option>Port-Gentil</option>
+<option>Franceville</option>
+<option>Oyem</option>
+<option>Nkok (GSEZ)</option>
+<option>Télétravail complet</option>
+</select>
+</div>
+</div>
+<div class="form-row">
+<div class="form-group">
+<label>Salaire minimum (FCFA/mois)</label>
+<input type="number" class="form-control" id="salaireMin" placeholder="1000000">
+</div>
+<div class="form-group">
+<label>Salaire maximum (FCFA/mois)</label>
+<input type="number" class="form-control" id="salaireMax" placeholder="1500000">
+</div>
+</div>
+<div class="form-group">
+<label>Description du poste <span class="required">*</span></label>
+<textarea class="form-control" id="descriptionOffre" rows="4" required placeholder="Décrivez le poste, les responsabilités..."></textarea>
+</div>
+<div class="form-group">
+<label>Profil recherché</label>
+<textarea class="form-control" id="profilOffre" rows="3" placeholder="Compétences, diplômes, expériences requises..."></textarea>
+</div>
+<div class="form-group">
+<label>Compétences clés (séparées par des virgules)</label>
+<input type="text" class="form-control" id="competencesOffre" placeholder="JavaScript, React, Node.js, PostgreSQL">
+</div>
+<div class="form-row">
+<div class="form-group">
+<label>Date de publication</label>
+<input type="date" class="form-control" id="datePublication" value="">
+</div>
+<div class="form-group">
+<label>Date d'expiration <span class="required">*</span></label>
+<input type="date" class="form-control" id="dateExpiration" required>
+</div>
+</div>
+<div class="form-group">
+<label>Options de diffusion</label>
+<div style="display: flex; flex-direction: column; gap: 8px; margin-top: 8px;">
+<label class="form-checkbox"><input type="checkbox" checked> <span>Publier sur Ewilo (agrégateur national)</span></label>
+<label class="form-checkbox"><input type="checkbox" checked> <span>Diffuser sur LinkedIn</span></label>
+<label class="form-checkbox"><input type="checkbox"> <span>Diffuser sur Facebook Jobs (+5 000 FCFA)</span></label>
+<label class="form-checkbox"><input type="checkbox"> <span>Mise en avant "À la une" (+25 000 FCFA/semaine)</span></label>
+<label class="form-checkbox"><input type="checkbox"> <span>Offre confidentielle (anonyme)</span></label>
+</div>
+</div>
+<div style="display: flex; gap: 10px; justify-content: flex-end; margin-top: 20px; padding-top: 20px; border-top: 2px solid var(--light);">
+<button type="button" class="btn btn-outline" onclick="closeModal('newOffreModal')">Annuler</button>
+<button type="button" class="btn btn-outline"><i class="fas fa-save"></i> Enregistrer brouillon</button>
+<button type="submit" class="btn btn-primary"><i class="fas fa-paper-plane"></i> Publier l'offre</button>
+</div>
+</form>
+</div>
+</div>
+
+<!-- Modal Statistiques Offre -->
+<div class="modal-overlay" id="statsModal">
+<div class="modal" style="max-width: 700px;">
+<div class="modal-header">
+<h2><i class="fas fa-chart-bar"></i> Statistiques de l'offre</h2>
+<button class="modal-close" onclick="closeModal('statsModal')"><i class="fas fa-times"></i></button>
+</div>
+<div style="padding: 20px 0;">
+<h3 style="color: var(--primary); margin-bottom: 15px;">Développeur Full Stack Senior</h3>
+<div class="stats-grid" style="grid-template-columns: repeat(4, 1fr); margin-bottom: 20px;">
+<div style="text-align: center; padding: 15px; background: var(--light); border-radius: var(--radius);">
+<div style="font-size: 1.8rem; font-weight: bold; color: var(--primary);">456</div>
+<div style="font-size: 0.8rem; color: var(--gray);">Vues</div>
+</div>
+<div style="text-align: center; padding: 15px; background: var(--light); border-radius: var(--radius);">
+<div style="font-size: 1.8rem; font-weight: bold; color: var(--secondary);">24</div>
+<div style="font-size: 0.8rem; color: var(--gray);">Candidatures</div>
+</div>
+<div style="text-align: center; padding: 15px; background: var(--light); border-radius: var(--radius);">
+<div style="font-size: 1.8rem; font-weight: bold; color: var(--accent);">5.3%</div>
+<div style="font-size: 0.8rem; color: var(--gray);">Taux conversion</div>
+</div>
+<div style="text-align: center; padding: 15px; background: var(--light); border-radius: var(--radius);">
+<div style="font-size: 1.8rem; font-weight: bold; color: var(--info);">8j</div>
+<div style="font-size: 0.8rem; color: var(--gray);">Délai moyen</div>
+</div>
+</div>
+<h4 style="color: var(--primary); margin: 20px 0 10px;">Sources des candidatures</h4>
+<div style="display: flex; flex-direction: column; gap: 8px;">
+<div style="display: flex; justify-content: space-between; padding: 10px; background: var(--light); border-radius: var(--radius);">
+<span><i class="fas fa-globe" style="color: var(--primary);"></i> Ewilo (agrégateur)</span>
+<strong>14 candidatures (58%)</strong>
+</div>
+<div style="display: flex; justify-content: space-between; padding: 10px; background: var(--light); border-radius: var(--radius);">
+<span><i class="fab fa-linkedin" style="color: #0077b5;"></i> LinkedIn</span>
+<strong>6 candidatures (25%)</strong>
+</div>
+<div style="display: flex; justify-content: space-between; padding: 10px; background: var(--light); border-radius: var(--radius);">
+<span><i class="fas fa-envelope" style="color: var(--secondary);"></i> Email direct</span>
+<strong>4 candidatures (17%)</strong>
+</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="toast-container" id="toastContainer"></div>
+
+<footer class="footer">
+<div class="container">
+<div class="footer-bottom">
+<p>&copy; 2026 Ewilo. Tous droits réservés.</p>
+<div class="footer-links">
+<a href="mentions.html">Mentions légales</a>
+<a href="cgu.html">CGU</a>
+<a href="confidentialite.html">Confidentialité</a>
+</div>
+</div>
+</div>
+</footer>
+
+<script src="js/app.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/utils.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+const user = JSON.parse(localStorage.getItem('currentUser') || 'null');
+if (user && user.type === 'entreprise') {
+document.getElementById('entrepriseName').textContent = user.nom || 'Entreprise';
+}
+const today = new Date().toISOString().split('T')[0];
+document.getElementById('datePublication').value = today;
+const expiration = new Date();
+expiration.setDate(expiration.getDate() + 30);
+document.getElementById('dateExpiration').value = expiration.toISOString().split('T')[0];
+});
+
+function openNewOffreModal() {
+document.getElementById('modalTitle').textContent = 'Nouvelle offre d\'emploi';
+document.getElementById('offreForm').reset();
+document.getElementById('newOffreModal').classList.add('active');
+}
+
+function closeModal(id) {
+document.getElementById(id).classList.remove('active');
+}
+
+function editOffre(id) {
+document.getElementById('modalTitle').textContent = 'Modifier l\'offre';
+showToast('info', 'Mode édition', 'Chargement de l\'offre #' + id);
+document.getElementById('newOffreModal').classList.add('active');
+}
+
+function viewOffre(id) {
+showToast('info', 'Aperçu', 'Ouverture de l\'aperçu de l\'offre #' + id);
+window.open('offre-detail.html?id=' + id, '_blank');
+}
+
+function showStats(id) {
+document.getElementById('statsModal').classList.add('active');
+}
+
+function pauseOffre(id) {
+if (confirm('Mettre cette offre en pause ?')) {
+showToast('success', 'Offre mise en pause', 'L\'offre n\'est plus visible par les candidats');
+}
+}
+
+function reactivateOffre(id) {
+if (confirm('Réactiver cette offre ?')) {
+showToast('success', 'Offre réactivée', 'L\'offre est de nouveau visible');
+}
+}
+
+function deleteOffre(id) {
+if (confirm('Êtes-vous sûr de vouloir supprimer cette offre ? Cette action est irréversible.')) {
+showToast('success', 'Offre supprimée', 'L\'offre a été supprimée définitivement');
+}
+}
+
+function exportOffres() {
+showToast('success', 'Export réussi', 'Vos offres ont été exportées en CSV');
+}
+
+document.getElementById('offreForm').addEventListener('submit', function(e) {
+e.preventDefault();
+closeModal('newOffreModal');
+showToast('success', 'Offre publiée', 'Votre offre est maintenant en ligne');
+});
+
+document.getElementById('searchOffre').addEventListener('input', function() {
+const search = this.value.toLowerCase();
+document.querySelectorAll('#offresTableBody tr').forEach(row => {
+const text = row.textContent.toLowerCase();
+row.style.display = text.includes(search) ? '' : 'none';
+});
+});
+
+document.getElementById('filterStatut').addEventListener('change', function() {
+const statut = this.value;
+document.querySelectorAll('#offresTableBody tr').forEach(row => {
+if (!statut) { row.style.display = ''; return; }
+const text = row.textContent.toLowerCase();
+const match = (statut === 'Actives' && text.includes('active')) ||
+(statut === 'En pause' && text.includes('pause')) ||
+(statut === 'Pourvues' && text.includes('pourvue'));
+row.style.display = match ? '' : 'none';
+});
+});
+</script>
+</body>
+</html>

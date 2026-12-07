@@ -1,0 +1,873 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Démo Interactive - EmploiGabon</title>
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        .demo-hero {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 60px 0;
+            text-align: center;
+        }
+        .demo-hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+        }
+        .demo-hero p {
+            font-size: 1.2rem;
+            opacity: 0.95;
+        }
+        .demo-badge {
+            display: inline-block;
+            background: rgba(255,255,255,0.2);
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            margin-top: 15px;
+            backdrop-filter: blur(10px);
+        }
+        .demo-section {
+            padding: 60px 0;
+            background: var(--light);
+        }
+        .demo-cards {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            margin-top: 40px;
+        }
+        .demo-card {
+            background: white;
+            border-radius: var(--radius-lg);
+            padding: 30px;
+            box-shadow: var(--shadow-lg);
+            transition: var(--transition);
+            border-top: 5px solid var(--primary);
+            position: relative;
+            overflow: hidden;
+        }
+        .demo-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+        .demo-card.candidat { border-top-color: #1976d2; }
+        .demo-card.entreprise { border-top-color: #28a745; }
+        .demo-card.agence { border-top-color: #7b1fa2; }
+        .demo-icon {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            color: white;
+            margin: 0 auto 20px;
+        }
+        .demo-card.candidat .demo-icon { background: linear-gradient(135deg, #1976d2, #1565c0); }
+        .demo-card.entreprise .demo-icon { background: linear-gradient(135deg, #28a745, #1e7e34); }
+        .demo-card.agence .demo-icon { background: linear-gradient(135deg, #7b1fa2, #6a1b9a); }
+        .demo-card h3 {
+            text-align: center;
+            color: var(--primary);
+            margin-bottom: 10px;
+            font-size: 1.5rem;
+        }
+        .demo-card .demo-role {
+            text-align: center;
+            color: var(--gray);
+            font-size: 0.95rem;
+            margin-bottom: 25px;
+        }
+        .demo-credentials {
+            background: var(--light);
+            padding: 20px;
+            border-radius: var(--radius);
+            margin-bottom: 20px;
+        }
+        .demo-credentials h4 {
+            color: var(--primary);
+            margin-bottom: 15px;
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .credential-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 0;
+            border-bottom: 1px solid #e0e0e0;
+            font-size: 0.9rem;
+        }
+        .credential-item:last-child { border-bottom: none; }
+        .credential-label {
+            color: var(--gray);
+            font-weight: 500;
+        }
+        .credential-value {
+            font-family: 'Courier New', monospace;
+            background: white;
+            padding: 4px 10px;
+            border-radius: 4px;
+            font-size: 0.85rem;
+            color: var(--dark);
+            border: 1px solid #e0e0e0;
+        }
+        .demo-features {
+            margin-bottom: 25px;
+        }
+        .demo-features h4 {
+            color: var(--primary);
+            margin-bottom: 12px;
+            font-size: 1rem;
+        }
+        .demo-features ul {
+            list-style: none;
+            padding: 0;
+        }
+        .demo-features li {
+            padding: 6px 0;
+            font-size: 0.9rem;
+            color: var(--dark);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .demo-features li i {
+            color: var(--secondary);
+            font-size: 0.8rem;
+        }
+        .btn-demo {
+            width: 100%;
+            padding: 15px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border: none;
+            border-radius: var(--radius);
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            color: white;
+        }
+        .demo-card.candidat .btn-demo { background: linear-gradient(135deg, #1976d2, #1565c0); }
+        .demo-card.entreprise .btn-demo { background: linear-gradient(135deg, #28a745, #1e7e34); }
+        .demo-card.agence .btn-demo { background: linear-gradient(135deg, #7b1fa2, #6a1b9a); }
+        .btn-demo:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        .btn-demo:active {
+            transform: translateY(0);
+        }
+        .demo-instructions {
+            background: white;
+            padding: 40px;
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow);
+            margin-top: 40px;
+        }
+        .demo-instructions h2 {
+            color: var(--primary);
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        .instruction-steps {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            margin-top: 30px;
+        }
+        .instruction-step {
+            text-align: center;
+            padding: 20px;
+            background: var(--light);
+            border-radius: var(--radius);
+            position: relative;
+        }
+        .step-number {
+            width: 40px;
+            height: 40px;
+            background: var(--primary);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.2rem;
+            margin: 0 auto 15px;
+        }
+        .instruction-step h4 {
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+        .instruction-step p {
+            font-size: 0.9rem;
+            color: var(--gray);
+            margin: 0;
+        }
+        .demo-warning {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 20px;
+            border-radius: var(--radius);
+            margin-top: 30px;
+            display: flex;
+            align-items: start;
+            gap: 15px;
+        }
+        .demo-warning i {
+            font-size: 1.5rem;
+            color: #856404;
+            margin-top: 3px;
+        }
+        .demo-warning-content h4 {
+            color: #856404;
+            margin: 0 0 5px 0;
+        }
+        .demo-warning-content p {
+            color: #856404;
+            margin: 0;
+            font-size: 0.9rem;
+        }
+        .demo-footer {
+            background: var(--dark);
+            color: white;
+            padding: 30px 0;
+            text-align: center;
+        }
+        .demo-footer p {
+            margin: 5px 0;
+            opacity: 0.9;
+        }
+        .demo-footer a {
+            color: white;
+            text-decoration: underline;
+        }
+        @media (max-width: 768px) {
+            .demo-cards {
+                grid-template-columns: 1fr;
+            }
+            .instruction-steps {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Hero Section -->
+    <section class="demo-hero">
+        <div class="container">
+            <h1><i class="fas fa-rocket"></i> Démo Interactive</h1>
+            <p>Testez tous les espaces d'EmploiGabon en un clic</p>
+            <div class="demo-badge">
+                <i class="fas fa-clock"></i> Session de démonstration • Aucune inscription requise
+            </div>
+        </div>
+    </section>
+
+    <!-- Demo Cards Section -->
+    <section class="demo-section">
+        <div class="container">
+            <div style="text-align: center; margin-bottom: 20px;">
+                <h2 style="color: var(--primary); font-size: 2rem; margin-bottom: 10px;">Choisissez votre espace de démonstration</h2>
+                <p style="color: var(--gray); font-size: 1.1rem;">Cliquez sur un bouton pour vous connecter instantanément</p>
+            </div>
+
+            <div class="demo-cards">
+                <!-- Candidat Demo -->
+                <div class="demo-card candidat">
+                    <div class="demo-icon">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <h3>Candidat</h3>
+                    <p class="demo-role">Jean Dupont - Développeur Full Stack</p>
+                    
+                    <div class="demo-credentials">
+                        <h4><i class="fas fa-key"></i> Identifiants de connexion</h4>
+                        <div class="credential-item">
+                            <span class="credential-label">Email:</span>
+                            <span class="credential-value">jean.dupont@demo.ga</span>
+                        </div>
+                        <div class="credential-item">
+                            <span class="credential-label">Mot de passe:</span>
+                            <span class="credential-value">Demo2026!</span>
+                        </div>
+                        <div class="credential-item">
+                            <span class="credential-label">Téléphone:</span>
+                            <span class="credential-value">+241 077 12 34 56</span>
+                        </div>
+                    </div>
+
+                    <div class="demo-features">
+                        <h4><i class="fas fa-star"></i> Fonctionnalités accessibles</h4>
+                        <ul>
+                            <li><i class="fas fa-check"></i> Tableau de bord candidat</li>
+                            <li><i class="fas fa-check"></i> Gestion du profil et CV</li>
+                            <li><i class="fas fa-check"></i> Suivi des candidatures (Kanban)</li>
+                            <li><i class="fas fa-check"></i> Offres sauvegardées (12 favoris)</li>
+                            <li><i class="fas fa-check"></i> Alertes emploi WhatsApp</li>
+                            <li><i class="fas fa-check"></i> Messagerie avec recruteurs</li>
+                        </ul>
+                    </div>
+
+                    <button class="btn-demo" onclick="loginDemo('candidat')">
+                        <i class="fas fa-sign-in-alt"></i> Se connecter en tant que Candidat
+                    </button>
+                </div>
+
+                <!-- Entreprise Demo -->
+                <div class="demo-card entreprise">
+                    <div class="demo-icon">
+                        <i class="fas fa-building"></i>
+                    </div>
+                    <h3>Entreprise</h3>
+                    <p class="demo-role">TechGabon SARL - Recruteur</p>
+                    
+                    <div class="demo-credentials">
+                        <h4><i class="fas fa-key"></i> Identifiants de connexion</h4>
+                        <div class="credential-item">
+                            <span class="credential-label">Email:</span>
+                            <span class="credential-value">rh@techgabon.demo.ga</span>
+                        </div>
+                        <div class="credential-item">
+                            <span class="credential-label">Mot de passe:</span>
+                            <span class="credential-value">Demo2026!</span>
+                        </div>
+                        <div class="credential-item">
+                            <span class="credential-label">Type:</span>
+                            <span class="credential-value">Entreprise cliente</span>
+                        </div>
+                    </div>
+
+                    <div class="demo-features">
+                        <h4><i class="fas fa-star"></i> Fonctionnalités accessibles</h4>
+                        <ul>
+                            <li><i class="fas fa-check"></i> Publication d'offres d'emploi</li>
+                            <li><i class="fas fa-check"></i> Réception de candidatures</li>
+                            <li><i class="fas fa-check"></i> Gestion du pipeline de recrutement</li>
+                            <li><i class="fas fa-check"></i> Planification d'entretiens</li>
+                            <li><i class="fas fa-check"></i> Statistiques de recrutement</li>
+                            <li><i class="fas fa-check"></i> Facturation et paiements</li>
+                        </ul>
+                    </div>
+
+                    <button class="btn-demo" onclick="loginDemo('entreprise')">
+                        <i class="fas fa-sign-in-alt"></i> Se connecter en tant qu'Entreprise
+                    </button>
+                </div>
+
+                <!-- Agence Demo -->
+                <div class="demo-card agence">
+                    <div class="demo-icon">
+                        <i class="fas fa-user-tie"></i>
+                    </div>
+                    <h3>Agence de Recrutement</h3>
+                    <p class="demo-role">Cabinet Recrut+ - Plan Pro</p>
+                    
+                    <div class="demo-credentials">
+                        <h4><i class="fas fa-key"></i> Identifiants de connexion</h4>
+                        <div class="credential-item">
+                            <span class="credential-label">Email:</span>
+                            <span class="credential-value">admin@recrutplus.demo.ga</span>
+                        </div>
+                        <div class="credential-item">
+                            <span class="credential-label">Mot de passe:</span>
+                            <span class="credential-value">Demo2026!</span>
+                        </div>
+                        <div class="credential-item">
+                            <span class="credential-label">Code agence:</span>
+                            <span class="credential-value">AG-2026-001</span>
+                        </div>
+                    </div>
+
+                    <div class="demo-features">
+                        <h4><i class="fas fa-star"></i> Fonctionnalités accessibles</h4>
+                        <ul>
+                            <li><i class="fas fa-check"></i> Landing page personnalisée</li>
+                            <li><i class="fas fa-check"></i> Backend complet de gestion</li>
+                            <li><i class="fas fa-check"></i> Gestion multi-consultants (6 membres)</li>
+                            <li><i class="fas fa-check"></i> Pipeline Kanban avancé</li>
+                            <li><i class="fas fa-check"></i> Gestion clients (12 clients)</li>
+                            <li><i class="fas fa-check"></i> Facturation Mobile Money</li>
+                        </ul>
+                    </div>
+
+                    <button class="btn-demo" onclick="loginDemo('agence')">
+                        <i class="fas fa-sign-in-alt"></i> Se connecter en tant qu'Agence
+                    </button>
+                </div>
+            </div>
+
+            <!-- Instructions -->
+            <div class="demo-instructions">
+                <h2><i class="fas fa-info-circle"></i> Comment utiliser cette démo</h2>
+                <div class="instruction-steps">
+                    <div class="instruction-step">
+                        <div class="step-number">1</div>
+                        <h4>Choisir un espace</h4>
+                        <p>Sélectionnez le type de compte que vous souhaitez tester</p>
+                    </div>
+                    <div class="instruction-step">
+                        <div class="step-number">2</div>
+                        <h4>Cliquer sur le bouton</h4>
+                        <p>La connexion se fait automatiquement en 1 clic</p>
+                    </div>
+                    <div class="instruction-step">
+                        <div class="step-number">3</div>
+                        <h4>Explorer l'espace</h4>
+                        <p>Testez toutes les fonctionnalités disponibles</p>
+                    </div>
+                    <div class="instruction-step">
+                        <div class="step-number">4</div>
+                        <h4>Se déconnecter</h4>
+                        <p>Revenez ici pour tester un autre espace</p>
+                    </div>
+                </div>
+
+                <div class="demo-warning">
+                    <i class="fas fa-exclamation-triangle"></i>
+                    <div class="demo-warning-content">
+                        <h4>Mode Démonstration</h4>
+                        <p>Cette démo utilise des données fictives stockées localement dans votre navigateur. Aucune donnée n'est envoyée à un serveur. Pour une expérience complète, utilisez les fonctionnalités en mode local.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="demo-footer">
+        <div class="container">
+            <p><strong>EmploiGabon</strong> - Plateforme d'emploi au Gabon</p>
+            <p>Démo interactive v1.0 • Septembre 2026</p>
+            <p style="margin-top: 15px;">
+                <a href="index.html">Retour à l'accueil</a> • 
+                <a href="contact.html">Nous contacter</a> • 
+                <a href="about.html">À propos</a>
+            </p>
+        </div>
+    </footer>
+
+    <!-- Toast Container -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <script src="js/utils.js"></script>
+    <script>
+        // ============================================
+        // DONNÉES DE DÉMONSTRATION
+        // ============================================
+        
+        const DEMO_ACCOUNTS = {
+            candidat: {
+                id: 'USR_DEMO_001',
+                type: 'candidat',
+                prenom: 'Jean',
+                nom: 'Dupont',
+                email: 'jean.dupont@demo.ga',
+                telephone: '+241 077 12 34 56',
+                whatsapp: '+241 077 12 34 56',
+                ville: 'Libreville',
+                province: 'Estuaire',
+                photo: null,
+                linkedin: 'https://linkedin.com/in/jean-dupont-demo',
+                cv: {
+                    url: 'assets/cv/jean_dupont_demo.pdf',
+                    versions: [
+                        {
+                            id: 'v1',
+                            nom: 'CV_Jean_Dupont_2026.pdf',
+                            url: 'assets/cv/jean_dupont_demo.pdf',
+                            date: '2026-09-01T10:00:00Z',
+                            taille: 245000
+                        }
+                    ]
+                },
+                experiences: [
+                    {
+                        poste: 'Développeur Full Stack Senior',
+                        entreprise: 'TechCorp Gabon',
+                        date_debut: '2022-01',
+                        date_fin: null,
+                        actuel: true,
+                        description: 'Développement d\'applications web et mobiles avec React et Node.js. Encadrement d\'une équipe de 3 développeurs juniors.'
+                    },
+                    {
+                        poste: 'Développeur Web',
+                        entreprise: 'Digital Solutions',
+                        date_debut: '2019-06',
+                        date_fin: '2021-12',
+                        actuel: false,
+                        description: 'Développement de sites web pour clients locaux. Technologies : PHP, Laravel, MySQL.'
+                    }
+                ],
+                formations: [
+                    {
+                        diplome: 'Master en Informatique',
+                        etablissement: 'Université Omar Bongo (UOB)',
+                        annee: 2019,
+                        niveau: 'Bac+5'
+                    }
+                ],
+                competences: ['JavaScript', 'TypeScript', 'React', 'Node.js', 'PostgreSQL', 'Git', 'Docker', 'AWS', 'Agile/Scrum'],
+                langues: [
+                    { langue: 'Français', niveau: 'Natif' },
+                    { langue: 'Anglais', niveau: 'Courant' }
+                ],
+                preferences: {
+                    types_poste: ['Développeur Full Stack', 'Lead Developer', 'Tech Lead'],
+                    secteurs: ['IT & Digital', 'Finance', 'Télécommunications'],
+                    localisations: ['Libreville', 'Port-Gentil'],
+                    salaire_min: 1200000,
+                    type_contrat: ['CDI', 'Freelance'],
+                    teletravail: true
+                },
+                disponibilite: '1 mois',
+                visibilite: {
+                    visible_recruteurs: true,
+                    visible_agences: true,
+                    anonyme: false
+                },
+                statut: 'actif',
+                date_inscription: '2026-08-15T10:00:00Z',
+                derniere_connexion: new Date().toISOString(),
+                consentement_cnpd: true,
+                stats: {
+                    vues_profil: 47,
+                    candidatures_envoyees: 12,
+                    offres_sauvegardees: 12,
+                    alertes_actives: 3
+                },
+                // Données spécifiques à la démo
+                candidatures: [
+                    { id: 'C1', jobId: '1', jobTitle: 'Développeur Full Stack', entreprise: 'TechGabon SARL', date: '2026-09-06', statut: 'etude' },
+                    { id: 'C2', jobId: '2', jobTitle: 'Comptable Senior', entreprise: 'BGFI Bank', date: '2026-09-04', statut: 'entretien' },
+                    { id: 'C3', jobId: '3', jobTitle: 'Chef de projet IT', entreprise: 'Airtel Gabon', date: '2026-09-01', statut: 'acceptee' },
+                    { id: 'C4', jobId: '4', jobTitle: 'Analyste financier', entreprise: 'Société Générale', date: '2026-08-28', statut: 'refusee' },
+                    { id: 'C5', jobId: '5', jobTitle: 'Développeur Mobile', entreprise: 'Moov Africa', date: '2026-09-07', statut: 'postulee' }
+                ],
+                favoris: [1, 2, 3, 5, 7, 8, 10, 12, 15, 18, 20, 22],
+                alertes: [
+                    { id: 'A1', criteres: { mots_cles: ['Développeur', 'React'], localisation: 'Libreville' }, frequence: 'quotidienne', canal: 'whatsapp', active: true },
+                    { id: 'A2', criteres: { mots_cles: ['Full Stack'], localisation: 'Port-Gentil' }, frequence: 'hebdomadaire', canal: 'email', active: true },
+                    { id: 'A3', criteres: { mots_cles: ['Tech Lead'], localisation: '' }, frequence: 'immediate', canal: 'push', active: true }
+                ]
+            },
+
+            entreprise: {
+                id: 'ENT_DEMO_001',
+                type: 'entreprise',
+                nom: 'TechGabon SARL',
+                slug: 'techgabon',
+                logo: 'assets/images/entreprises/techgabon.png',
+                secteur: 'IT & Digital',
+                taille: '50-100',
+                type_entreprise: 'SARL',
+                description: 'Entreprise technologique spécialisée dans le développement de solutions digitales pour le marché gabonais.',
+                site_web: 'https://techgabon.ga',
+                email: 'rh@techgabon.demo.ga',
+                telephone: '+241 077 11 22 33',
+                whatsapp: '+241 077 11 22 33',
+                localisation: {
+                    adresse: 'Zone industrielle d\'Akanda',
+                    ville: 'Libreville',
+                    province: 'Estuaire',
+                    pays: 'Gabon'
+                },
+                contact: {
+                    nom: 'M. Ndong',
+                    fonction: 'Directeur RH',
+                    email: 'rh@techgabon.demo.ga',
+                    telephone: '+241 077 11 22 33'
+                },
+                reseaux_sociaux: {
+                    linkedin: 'https://linkedin.com/company/techgabon',
+                    facebook: 'https://facebook.com/techgabon'
+                },
+                avantages: ['Mutuelle santé', 'Télétravail hybride', '13ème mois', 'Formation continue'],
+                valeurs: ['Innovation', 'Excellence', 'Collaboration'],
+                offres_actives: 8,
+                offres_totales: 45,
+                note: 4.5,
+                avis_count: 127,
+                date_creation: '2015-01-01',
+                statut: 'actif',
+                date_inscription: '2024-03-15T10:00:00Z',
+                derniere_connexion: new Date().toISOString(),
+                // Données spécifiques à la démo
+                offres: [
+                    { id: 'O1', titre: 'Développeur Full Stack Senior', statut: 'active', candidatures: 24, date: '2026-09-01' },
+                    { id: 'O2', titre: 'DevOps Engineer', statut: 'active', candidatures: 18, date: '2026-09-03' },
+                    { id: 'O3', titre: 'Product Manager', statut: 'active', candidatures: 12, date: '2026-09-05' },
+                    { id: 'O4', titre: 'UX Designer', statut: 'pause', candidatures: 8, date: '2026-08-28' }
+                ],
+                candidatures_recues: 62,
+                entretiens_planifies: 5,
+                placements_reussis: 23
+            },
+
+            agence: {
+                id: 'AGC_DEMO_001',
+                type: 'agence',
+                nom: 'Cabinet Recrut+',
+                slug: 'recrutplus',
+                logo: 'assets/images/agences/recrutplus.png',
+                code_agence: 'AG-2026-001',
+                slogan: 'Votre partenaire recrutement de confiance au Gabon',
+                description: 'Cabinet de recrutement fondé en 2011, spécialisé dans le placement de cadres et profils qualifiés au Gabon.',
+                secteur_principal: 'Généraliste',
+                annee_creation: 2011,
+                rccm: 'RCCM/LBV/2011/B/1234',
+                nif: 'NIF-2011-123456',
+                email: 'admin@recrutplus.demo.ga',
+                telephone: '+241 01 72 00 00',
+                whatsapp: '+241 077 00 00 00',
+                localisation: {
+                    adresse: 'Boulevard Triomphal, Quartier Louis',
+                    ville: 'Libreville',
+                    province: 'Estuaire',
+                    pays: 'Gabon'
+                },
+                reseaux_sociaux: {
+                    linkedin: 'https://linkedin.com/company/recrutplus',
+                    facebook: 'https://facebook.com/recrutplus'
+                },
+                chiffres_cles: {
+                    annees_experience: 15,
+                    recrutements_reussis: 500,
+                    secteurs_couverts: 8,
+                    clients_satisfaits: 98
+                },
+                abonnement: {
+                    plan: 'pro',
+                    date_debut: '2026-01-01',
+                    date_fin: '2026-12-31',
+                    statut: 'actif',
+                    mode_paiement: 'airtel_money'
+                },
+                statut: 'actif',
+                date_creation: '2024-01-15T10:00:00Z',
+                derniere_connexion: new Date().toISOString(),
+                // Données spécifiques à la démo
+                equipe: [
+                    { id: 'E1', nom: 'Marie-Claire O.', role: 'Admin', specialisation: 'Généraliste', offres: 12, placements: 45, taux_succes: 92 },
+                    { id: 'E2', nom: 'Patrick N.', role: 'Consultant', specialisation: 'IT & Digital', offres: 18, placements: 56, taux_succes: 88 },
+                    { id: 'E3', nom: 'Sophie M.', role: 'Consultant', specialisation: 'Finance', offres: 15, placements: 27, taux_succes: 85 },
+                    { id: 'E4', nom: 'Jean D.', role: 'Consultant', specialisation: 'BTP', offres: 10, placements: 18, taux_succes: 80 },
+                    { id: 'E5', nom: 'Alice K.', role: 'Commercial', specialisation: 'Développement', offres: 0, placements: 0, taux_succes: 95 },
+                    { id: 'E6', nom: 'Invitation en attente', role: 'Consultant', specialisation: 'Santé', offres: 0, placements: 0, taux_succes: 0 }
+                ],
+                clients: [
+                    { id: 'C1', nom: 'TechGabon SARL', secteur: 'IT', offres_actives: 8, placements: 23, ca: '1.2M' },
+                    { id: 'C2', nom: 'BGFI Bank', secteur: 'Finance', offres_actives: 5, placements: 34, ca: '1.8M' },
+                    { id: 'C3', nom: 'Total Energies', secteur: 'Pétrole', offres_actives: 12, placements: 45, ca: '2.5M' },
+                    { id: 'C4', nom: 'Olam Gabon', secteur: 'Agro', offres_actives: 0, placements: 18, ca: '900K' }
+                ],
+                offres: [
+                    { id: 'OFF1', reference: 'REC-2026-001', titre: 'Développeur Full Stack Senior', client: 'TechGabon SARL', statut: 'active', candidatures: 24, date_creation: '2026-09-01' },
+                    { id: 'OFF2', reference: 'REC-2026-002', titre: 'Directeur Financier (CFO)', client: 'Groupe industriel', statut: 'active', candidatures: 18, date_creation: '2026-08-28' },
+                    { id: 'OFF3', reference: 'REC-2026-003', titre: 'Infirmier(ère) Diplômé(e)', client: 'Clinique privée', statut: 'active', candidatures: 42, date_creation: '2026-08-25' },
+                    { id: 'OFF4', reference: 'REC-2026-004', titre: 'Chef de Projet BTP', client: 'Entreprise construction', statut: 'pause', candidatures: 15, date_creation: '2026-08-20' },
+                    { id: 'OFF5', reference: 'REC-2026-005', titre: 'Comptable Senior', client: 'Cabinet d\'audit', statut: 'pourvue', candidatures: 38, date_creation: '2026-08-15' }
+                ],
+                candidatures: [
+                    { id: 'CAG1', candidat: 'Jean Dupont', offre: 'Développeur Full Stack', consultant: 'Patrick N.', statut: 'nouvelle', date: '2026-09-08' },
+                    { id: 'CAG2', candidat: 'Marie N.', offre: 'CFO', consultant: 'Sophie M.', statut: 'etudier', date: '2026-09-07' },
+                    { id: 'CAG3', candidat: 'Pierre A.', offre: 'Développeur Full Stack', consultant: 'Patrick N.', statut: 'entretien', date: '2026-09-05' },
+                    { id: 'CAG4', candidat: 'Anne B.', offre: 'CFO', consultant: 'Sophie M.', statut: 'client', date: '2026-09-04' },
+                    { id: 'CAG5', candidat: 'Marc D.', offre: 'Infirmier', consultant: 'Jean D.', statut: 'place', date: '2026-09-01' }
+                ],
+                factures: [
+                    { id: 'FAC1', numero: 'FAC-2026-0042', client: 'TechGabon SARL', montant: 1500000, statut: 'payee', date: '2026-09-01' },
+                    { id: 'FAC2', numero: 'FAC-2026-0041', client: 'BGFI Bank', montant: 2500000, statut: 'attente', date: '2026-08-28' },
+                    { id: 'FAC3', numero: 'FAC-2026-0040', client: 'Total Energies', montant: 3500000, statut: 'attente', date: '2026-08-25' },
+                    { id: 'FAC4', numero: 'FAC-2026-0039', client: 'Olam Gabon', montant: 1800000, statut: 'retard', date: '2026-08-20' }
+                ]
+            }
+        };
+
+        // ============================================
+        // FONCTION DE CONNEXION DÉMO
+        // ============================================
+
+        function loginDemo(type) {
+            const account = DEMO_ACCOUNTS[type];
+            
+            if (!account) {
+                showToast('error', 'Erreur', 'Compte de démonstration non trouvé');
+                return;
+            }
+
+            // Simuler un chargement
+            showLoading('Connexion en cours...');
+
+            setTimeout(() => {
+                // Stocker les données de connexion dans localStorage
+                localStorage.setItem('isLoggedIn', 'true');
+                localStorage.setItem('userType', type);
+                localStorage.setItem('currentUser', JSON.stringify(account));
+                localStorage.setItem('demoMode', 'true');
+                localStorage.setItem('demoLoginTime', new Date().toISOString());
+
+                // Stocker les données spécifiques selon le type
+                if (type === 'candidat') {
+                    localStorage.setItem('candidatures', JSON.stringify(account.candidatures));
+                    localStorage.setItem('favorites', JSON.stringify(account.favoris));
+                    localStorage.setItem('alertes', JSON.stringify(account.alertes));
+                } else if (type === 'entreprise') {
+                    localStorage.setItem('entrepriseOffres', JSON.stringify(account.offres));
+                } else if (type === 'agence') {
+                    localStorage.setItem('agenceOffres', JSON.stringify(account.offres));
+                    localStorage.setItem('agenceCandidatures', JSON.stringify(account.candidatures));
+                    localStorage.setItem('agenceClients', JSON.stringify(account.clients));
+                    localStorage.setItem('agenceEquipe', JSON.stringify(account.equipe));
+                    localStorage.setItem('agenceFactures', JSON.stringify(account.factures));
+                }
+
+                hideLoading();
+
+                // Afficher un message de succès
+                showToast('success', 'Connexion réussie !', `Bienvenue ${account.prenom || account.nom} en mode démo`);
+
+                // Rediriger vers le bon espace après 1.5 secondes
+                setTimeout(() => {
+                    let redirectUrl;
+                    
+                    switch(type) {
+                        case 'candidat':
+                            redirectUrl = 'candidat-dashboard.html';
+                            break;
+                        case 'entreprise':
+                            redirectUrl = 'entreprise-dashboard.html';
+                            break;
+                        case 'agence':
+                            redirectUrl = 'agence-dashboard.html';
+                            break;
+                        default:
+                            redirectUrl = 'index.html';
+                    }
+
+                    window.location.href = redirectUrl;
+                }, 1500);
+
+            }, 1000);
+        }
+
+        // ============================================
+        // FONCTIONS UTILITAIRES
+        // ============================================
+
+        function showLoading(message) {
+            const overlay = document.createElement('div');
+            overlay.className = 'loading-overlay';
+            overlay.id = 'demoLoading';
+            overlay.innerHTML = `
+                <div class="loading-spinner"></div>
+                <p>${message}</p>
+            `;
+            document.body.appendChild(overlay);
+        }
+
+        function hideLoading() {
+            const overlay = document.getElementById('demoLoading');
+            if (overlay) overlay.remove();
+        }
+
+        function showToast(type, title, message) {
+            const container = document.getElementById('toastContainer');
+            if (!container) return;
+
+            const icons = {
+                success: 'fa-check-circle',
+                error: 'fa-exclamation-circle',
+                warning: 'fa-exclamation-triangle',
+                info: 'fa-info-circle'
+            };
+
+            const toast = document.createElement('div');
+            toast.className = `toast ${type}`;
+            toast.innerHTML = `
+                <i class="fas ${icons[type]}"></i>
+                <div class="toast-content">
+                    <div class="toast-title">${title}</div>
+                    <div class="toast-message">${message}</div>
+                </div>
+            `;
+
+            container.appendChild(toast);
+
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transform = 'translateX(100%)';
+                setTimeout(() => toast.remove(), 300);
+            }, 4000);
+        }
+
+        // ============================================
+        // VÉRIFICATION AU CHARGEMENT
+        // ============================================
+
+        document.addEventListener('DOMContentLoaded', function() {
+            // Vérifier si l'utilisateur est déjà connecté en mode démo
+            const isLoggedIn = localStorage.getItem('isLoggedIn');
+            const demoMode = localStorage.getItem('demoMode');
+            const userType = localStorage.getItem('userType');
+
+            if (isLoggedIn === 'true' && demoMode === 'true') {
+                // Afficher une barre de notification
+                const demoBar = document.createElement('div');
+                demoBar.style.cssText = 'position: fixed; top: 0; left: 0; right: 0; background: #ffc107; color: #000; padding: 10px 20px; text-align: center; z-index: 9999; font-weight: 600; box-shadow: 0 2px 10px rgba(0,0,0,0.1);';
+                demoBar.innerHTML = `
+                    <i class="fas fa-flask"></i> Mode Démonstration actif - 
+                    Connecté en tant que <strong>${userType}</strong> - 
+                    <a href="demo.html" style="color: #000; text-decoration: underline;">Changer de compte</a> | 
+                    <a href="#" onclick="logoutDemo(); return false;" style="color: #000; text-decoration: underline;">Se déconnecter</a>
+                `;
+                document.body.insertBefore(demoBar, document.body.firstChild);
+
+                // Ajuster le padding du body
+                document.body.style.paddingTop = '40px';
+            }
+        });
+
+        function logoutDemo() {
+            if (confirm('Voulez-vous vous déconnecter du mode démonstration ?')) {
+                localStorage.removeItem('isLoggedIn');
+                localStorage.removeItem('userType');
+                localStorage.removeItem('currentUser');
+                localStorage.removeItem('demoMode');
+                localStorage.removeItem('demoLoginTime');
+                
+                // Nettoyer les données de démo
+                localStorage.removeItem('candidatures');
+                localStorage.removeItem('favorites');
+                localStorage.removeItem('alertes');
+                localStorage.removeItem('entrepriseOffres');
+                localStorage.removeItem('agenceOffres');
+                localStorage.removeItem('agenceCandidatures');
+                localStorage.removeItem('agenceClients');
+                localStorage.removeItem('agenceEquipe');
+                localStorage.removeItem('agenceFactures');
+
+                showToast('success', 'Déconnexion réussie', 'Vous avez été déconnecté du mode démo');
+                
+                setTimeout(() => {
+                    window.location.href = 'demo.html';
+                }, 1000);
+            }
+        }
+    </script>
+</body>
+</html>

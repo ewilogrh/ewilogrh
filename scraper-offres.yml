@@ -1,0 +1,50 @@
+name: Scraper offres Gabon
+
+on:
+  schedule:
+    - cron: "0 */6 * * *"      # toutes les 6 heures (heure UTC = heure du Gabon moins 1h)
+  workflow_dispatch:            # bouton "Run workflow" pour lancer a la main
+
+permissions:
+  contents: write
+
+jobs:
+  scrape:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Installer les dependances
+        run: pip install requests beautifulsoup4 lxml feedparser cloudscraper
+
+      - name: Lancer le scraper (met a jour index.html et jobs.json)
+        env:
+          WA_NUMBER: ${{ secrets.WA_NUMBER }}
+          # Optionnel : envoi vers WordPress en plus
+          # PUSH_WP: "1"
+          # API_SECRET_KEY: ${{ secrets.API_SECRET_KEY }}
+          # WP_ENDPOINT: ${{ secrets.WP_ENDPOINT }}
+        run: python scraper_gabon_cron.py
+
+      - name: Enregistrer les changements
+        run: |
+          git config user.name "openseatin-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add -A index.html jobs.json
+          git diff --staged --quiet || (git commit -m "Mise a jour des offres" && git push)
+
+      # Optionnel : publier sur IONOS par FTP/SFTP (secrets FTP_SERVER, FTP_USER, FTP_PASSWORD)
+      # - uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+      #   with:
+      #     server: ${{ secrets.FTP_SERVER }}
+      #     username: ${{ secrets.FTP_USER }}
+      #     password: ${{ secrets.FTP_PASSWORD }}
+      #     local-dir: ./
+      #     exclude: |
+      #       **/.git*
+      #       **/.git*/**
+      #       scraper_gabon_cron.py

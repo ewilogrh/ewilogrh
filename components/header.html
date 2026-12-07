@@ -1,0 +1,227 @@
+<!-- ============================================
+     COMPOSANT HEADER - EWILO
+     Fragment HTML réutilisable
+     ============================================ -->
+
+<header class="header" id="mainHeader">
+    <div class="container">
+        <div class="header-top">
+            <div class="logo">
+                <a href="index.html">
+                    <i class="fas fa-briefcase"></i>
+                    <span>Emploi<span class="highlight">Gabon</span></span>
+                </a>
+            </div>
+            
+            <nav class="nav-desktop">
+                <ul>
+                    <li><a href="offres.html" data-nav="offres">Offres d'emploi</a></li>
+                    <li><a href="barometre.html" data-nav="barometre">Baromètre</a></li>
+                    <li><a href="blog.html" data-nav="blog">Ressources</a></li>
+                    <li><a href="guides.html" data-nav="guides">Guides</a></li>
+                    <li><a href="pricing.html" data-nav="pricing">Tarifs</a></li>
+                    <li><a href="about.html" data-nav="about">À propos</a></li>
+                    <li><a href="contact.html" data-nav="contact">Contact</a></li>
+                </ul>
+            </nav>
+            
+            <div class="header-actions" id="headerActions">
+                <!-- Injecté dynamiquement par auth.js selon l'état de connexion -->
+                <a href="login.html" class="btn btn-outline" id="btnLogin">Connexion</a>
+                <a href="register.html" class="btn btn-primary" id="btnRegister">Inscription</a>
+            </div>
+            
+            <button class="mobile-menu-toggle" id="mobileMenuToggle" aria-label="Menu">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </div>
+    
+    <!-- Menu Mobile -->
+    <div class="mobile-menu" id="mobileMenu">
+        <div class="mobile-menu-header">
+            <div class="logo">
+                <a href="index.html">
+                    <i class="fas fa-briefcase"></i>
+                    <span>Emploi<span class="highlight">Gabon</span></span>
+                </a>
+            </div>
+            <button class="mobile-menu-close" id="mobileMenuClose">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <ul class="mobile-menu-list">
+            <li><a href="offres.html"><i class="fas fa-briefcase"></i> Offres d'emploi</a></li>
+            <li><a href="barometre.html"><i class="fas fa-chart-line"></i> Baromètre</a></li>
+            <li><a href="blog.html"><i class="fas fa-newspaper"></i> Blog & Ressources</a></li>
+            <li><a href="guides.html"><i class="fas fa-book"></i> Guides pratiques</a></li>
+            <li><a href="pricing.html"><i class="fas fa-tag"></i> Tarifs</a></li>
+            <li><a href="about.html"><i class="fas fa-info-circle"></i> À propos</a></li>
+            <li><a href="contact.html"><i class="fas fa-envelope"></i> Contact</a></li>
+            <li class="mobile-menu-divider"></li>
+            <li><a href="login.html" class="mobile-btn-outline"><i class="fas fa-sign-in-alt"></i> Connexion</a></li>
+            <li><a href="register.html" class="mobile-btn-primary"><i class="fas fa-user-plus"></i> Inscription</a></li>
+        </ul>
+        <div class="mobile-menu-footer">
+            <div class="mobile-menu-contact">
+                <p><i class="fas fa-phone"></i> +241 01 72 00 00</p>
+                <p><i class="fab fa-whatsapp"></i> +241 077 00 00 00</p>
+            </div>
+            <div class="mobile-menu-social">
+                <a href="#"><i class="fab fa-facebook"></i></a>
+                <a href="#"><i class="fab fa-linkedin"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+            </div>
+        </div>
+    </div>
+</header>
+
+<style>
+/* Styles spécifiques au header */
+.mobile-menu-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 20px;
+    border-bottom: 1px solid var(--light);
+}
+
+.mobile-menu-close {
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    cursor: pointer;
+    color: var(--dark);
+}
+
+.mobile-menu-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.mobile-menu-list li a {
+    display: block;
+    padding: 15px 20px;
+    color: var(--dark);
+    text-decoration: none;
+    border-bottom: 1px solid var(--light);
+    transition: var(--transition);
+}
+
+.mobile-menu-list li a:hover {
+    background: var(--light);
+    padding-left: 25px;
+}
+
+.mobile-menu-list li a i {
+    margin-right: 10px;
+    width: 20px;
+    color: var(--primary);
+}
+
+.mobile-menu-divider {
+    height: 1px;
+    background: var(--light);
+    margin: 10px 0;
+}
+
+.mobile-btn-outline {
+    border: 2px solid var(--primary) !important;
+    color: var(--primary) !important;
+    margin: 5px 20px;
+    border-radius: var(--radius);
+    text-align: center;
+}
+
+.mobile-btn-primary {
+    background: var(--primary) !important;
+    color: white !important;
+    margin: 5px 20px;
+    border-radius: var(--radius);
+    text-align: center;
+}
+
+.mobile-menu-footer {
+    padding: 20px;
+    background: var(--light);
+    border-top: 1px solid var(--light);
+}
+
+.mobile-menu-contact p {
+    margin: 5px 0;
+    font-size: 0.9rem;
+    color: var(--gray);
+}
+
+.mobile-menu-contact i {
+    margin-right: 8px;
+    color: var(--primary);
+}
+
+.mobile-menu-social {
+    display: flex;
+    gap: 15px;
+    margin-top: 15px;
+    justify-content: center;
+}
+
+.mobile-menu-social a {
+    width: 40px;
+    height: 40px;
+    background: var(--primary);
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: var(--transition);
+}
+
+.mobile-menu-social a:hover {
+    transform: translateY(-3px);
+}
+</style>
+
+<script>
+// Script d'initialisation du header
+document.addEventListener('DOMContentLoaded', function() {
+    const toggle = document.getElementById('mobileMenuToggle');
+    const close = document.getElementById('mobileMenuClose');
+    const menu = document.getElementById('mobileMenu');
+    
+    if (toggle && menu) {
+        toggle.addEventListener('click', () => {
+            menu.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        });
+    }
+    
+    if (close && menu) {
+        close.addEventListener('click', () => {
+            menu.classList.remove('active');
+            document.body.style.overflow = '';
+        });
+    }
+    
+    // Fermer le menu au clic sur un lien
+    if (menu) {
+        menu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                menu.classList.remove('active');
+                document.body.style.overflow = '';
+            });
+        });
+    }
+    
+    // Marquer le lien actif
+    const currentPage = window.location.pathname.split('/').pop() || 'index.html';
+    document.querySelectorAll('[data-nav]').forEach(link => {
+        const href = link.getAttribute('href');
+        if (href === currentPage) {
+            link.classList.add('active');
+        }
+    });
+});
+</script>

@@ -1,0 +1,175 @@
+<!-- ============================================
+     COMPOSANT FOOTER - EWILO
+     Fragment HTML réutilisable
+     ============================================ -->
+
+<footer class="footer" id="mainFooter">
+    <div class="container">
+        <div class="footer-gridEmploiGabon
+            <!-- Colonne 1 : À propos -->
+            <div class="footer-col">
+                <h3>Ewilo</h3>
+                <p>La première plateforme d'emploi au Gabon qui agrège toutes les offres et outille candidats et recruteurs.</p>
+                <div class="social-links">
+                    <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                    <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="#" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                </div>
+                <div class="footer-app-badges" style="margin-top: 15px;">
+                    <p style="font-size: 0.85rem; color: rgba(255,255,255,0.7); margin-bottom: 8px;">Téléchargez notre app :</p>
+                    <button onclick="installPWA()" class="btn btn-outline" style="padding: 6px 12px; font-size: 0.8rem; border-color: rgba(255,255,255,0.3); color: white;">
+                        <i class="fas fa-mobile-alt"></i> Installer la PWA
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Colonne 2 : Navigation -->
+            <div class="footer-col">
+                <h3>Navigation</h3>
+                <ul>
+                    <li><a href="offres.html"><i class="fas fa-chevron-right"></i> Offres d'emploi</a></li>
+                    <li><a href="barometre.html"><i class="fas fa-chevron-right"></i> Baromètre emploi</a></li>
+                    <li><a href="blog.html"><i class="fas fa-chevron-right"></i> Blog & Actualités</a></li>
+                    <li><a href="guides.html"><i class="fas fa-chevron-right"></i> Guides pratiques</a></li>
+                    <li><a href="pricing.html"><i class="fas fa-chevron-right"></i> Tarifs</a></li>
+                    <li><a href="about.html"><i class="fas fa-chevron-right"></i> À propos</a></li>
+                    <li><a href="contact.html"><i class="fas fa-chevron-right"></i> Contact</a></li>
+                </ul>
+            </div>
+            
+            <!-- Colonne 3 : Espaces -->
+            <div class="footer-col">
+                <h3>Espaces</h3>
+                <ul>
+                    <li><a href="candidat-dashboard.html"><i class="fas fa-chevron-right"></i> Espace Candidat</a></li>
+                    <li><a href="agence-dashboard.html"><i class="fas fa-chevron-right"></i> Espace Agence</a></li>
+                    <li><a href="login.html"><i class="fas fa-chevron-right"></i> Connexion</a></li>
+                    <li><a href="register.html"><i class="fas fa-chevron-right"></i> Inscription</a></li>
+                    <li><a href="candidat-profil.html"><i class="fas fa-chevron-right"></i> Mon profil</a></li>
+                    <li><a href="candidat-alertes.html"><i class="fas fa-chevron-right"></i> Mes alertes</a></li>
+                </ul>
+            </div>
+            
+            <!-- Colonne 4 : Contact & Paiements -->
+            <div class="footer-col">
+                <h3>Contact</h3>
+                <ul>
+                    <li><i class="fas fa-map-marker-alt"></i> Boulevard Triomphal, Libreville</li>
+                    <li><i class="fas fa-phone"></i> +241 01 72 00 00</li>
+                    <li><i class="fab fa-whatsapp"></i> +241 077 00 00 00</li>
+                    <li><i class="fas fa-envelope"></i> contact@Ewilo.ga</li>
+                    <li><i class="fas fa-clock"></i> Lun-Ven: 8h-17h</li>
+                </ul>
+                
+                <div class="payment-methods" style="margin-top: 20px;">
+                    <h4 style="color: white; font-size: 0.9rem; margin-bottom: 10px;">Moyens de paiement</h4>
+                    <div class="payment-icons">
+                        <span class="payment-badge" style="background: #E60000; color: white;">Airtel Money</span>
+                        <span class="payment-badge" style="background: #0066B3; color: white;">Moov Money</span>
+                        <span class="payment-badge">Virement</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Footer Bottom -->
+        <div class="footer-bottom">
+            <div class="footer-bottom-left">
+                <p>&copy; 2026 Ewilo SARL. Tous droits réservés.</p>
+                <p style="font-size: 0.8rem; margin-top: 5px;">RCCM: LBV/2024/B/1234 | NIF: 1234567890</p>
+            </div>
+            <div class="footer-links">
+                <a href="mentions.html">Mentions légales</a>
+                <a href="cgu.html">CGU</a>
+                <a href="confidentialite.html">Confidentialité</a>
+                <a href="#">Cookies</a>
+                <a href="#">CNPD</a>
+                <a href="#">Accessibilité</a>
+            </div>
+        </div>
+        
+        <!-- Newsletter inline -->
+        <div class="footer-newsletter" style="margin-top: 30px; padding-top: 30px; border-top: 1px solid rgba(255,255,255,0.1);">
+            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px;">
+                <div>
+                    <h4 style="color: white; margin: 0 0 5px 0;">Restez informé</h4>
+                    <p style="color: rgba(255,255,255,0.7); margin: 0; font-size: 0.9rem;">Recevez les meilleures offres directement dans votre boîte mail</p>
+                </div>
+                <form class="newsletter-form" style="display: flex; gap: 10px; max-width: 400px; flex: 1;" onsubmit="event.preventDefault(); showToast('success', 'Inscription réussie', 'Vous recevrez nos offres');">
+                    <input type="email" placeholder="Votre email" required style="flex: 1; padding: 10px 15px; border: none; border-radius: var(--radius);">
+                    <button type="submit" class="btn btn-primary"><i class="fas fa-paper-plane"></i></button>
+                </form>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Bouton retour en haut -->
+    <button id="backToTop" class="back-to-top" style="position: fixed; bottom: 100px; right: 30px; width: 45px; height: 45px; background: var(--primary); color: white; border: none; border-radius: 50%; cursor: pointer; box-shadow: var(--shadow-lg); display: none; z-index: 998; transition: var(--transition);" aria-label="Retour en haut">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+</footer>
+
+<style>
+/* Styles spécifiques au footer */
+.footer-col ul li a i {
+    margin-right: 8px;
+    font-size: 0.75rem;
+    opacity: 0.7;
+}
+
+.footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.footer-bottom-left p {
+    margin: 0;
+}
+
+.back-to-top:hover {
+    background: var(--primary-light);
+    transform: translateY(-3px);
+}
+
+@media (max-width: 768px) {
+    .footer-newsletter > div {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    .footer-newsletter form {
+        width: 100%;
+    }
+}
+</style>
+
+<script>
+// Script footer
+document.addEventListener('DOMContentLoaded', function() {
+    // Bouton retour en haut
+    const backToTop = document.getElementById('backToTop');
+    if (backToTop) {
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 300) {
+                backToTop.style.display = 'block';
+            } else {
+                backToTop.style.display = 'none';
+            }
+        });
+        
+        backToTop.addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+    }
+    
+    // Année dynamique
+    const yearElements = document.querySelectorAll('.footer-year');
+    yearElements.forEach(el => {
+        el.textContent = new Date().getFullYear();
+    });
+});
+</script>

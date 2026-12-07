@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Agence - EmploiGabon</title>
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="header-top">
+                <div class="logo"><a href="index.html"><i class="fas fa-briefcase"></i><span>E<span class="highlight">wilo</span></span></a></div>
+                <nav class="nav-desktop"><ul><li><a href="offres.html">Offres</a></li><li><a href="barometre.html">Baromètre</a></li><li><a href="blog.html">Ressources</a></li><li><a href="contact.html">Contact</a></li></ul></nav>
+                <div class="header-actions">
+                    <a href="agence-dashboard.html" class="btn btn-primary"><i class="fas fa-building"></i> Espace Agence</a>
+                    <button class="btn btn-outline" onclick="logout()"><i class="fas fa-sign-out-alt"></i></button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <section class="dashboard-section">
+        <div class="container">
+            <div class="dashboard-layout">
+                <aside class="dashboard-sidebar">
+                    <div class="dashboard-user">
+                        <div class="user-avatar" style="background: linear-gradient(135deg, var(--secondary), #218838);"><i class="fas fa-building"></i></div>
+                        <div class="user-name">Cabinet Recrut+</div>
+                        <div class="user-role">Plan Pro</div>
+                    </div>
+                    <ul class="dashboard-nav">
+                        <li class="nav-section">Principal</li>
+                        <li><a href="agence-dashboard.html" class="active"><i class="fas fa-tachometer-alt"></i> Tableau de bord</a></li>
+                        <li><a href="agence-offres.html"><i class="fas fa-briefcase"></i> Mes offres <span style="margin-left: auto; background: var(--primary); color: white; padding: 2px 8px; border-radius: 10px; font-size: 0.75rem;">12</span></a></li>
+                        <li><a href="agence-candidatures.html"><i class="fas fa-users"></i> Candidatures <span style="margin-left: auto; background: var(--danger); color: white; padding: 2px 8px; border-radius: 10px; font-size: 0.75rem;">24</span></a></li>
+                        <li class="nav-section">Gestion</li>
+                        <li><a href="#"><i class="fas fa-building"></i> Mes clients</a></li>
+                        <li><a href="#"><i class="fas fa-user-tie"></i> Mon équipe</a></li>
+                        <li><a href="#"><i class="fas fa-calendar"></i> Planning</a></li>
+                        <li><a href="#"><i class="fas fa-file-invoice"></i> Facturation</a></li>
+                        <li class="nav-section">Communication</li>
+                        <li><a href="#"><i class="fas fa-comments"></i> Messagerie <span style="margin-left: auto; background: var(--danger); color: white; padding: 2px 8px; border-radius: 10px; font-size: 0.75rem;">5</span></a></li>
+                        <li><a href="#"><i class="fas fa-chart-bar"></i> Statistiques</a></li>
+                        <li class="nav-section">Paramètres</li>
+                        <li><a href="#"><i class="fas fa-cog"></i> Configuration</a></li>
+                        <li><a href="#"><i class="fas fa-eye"></i> Ma landing page</a></li>
+                        <li><a href="#" onclick="logout(); return false;"><i class="fas fa-sign-out-alt"></i> Déconnexion</a></li>
+                    </ul>
+                </aside>
+
+                <main class="dashboard-main">
+                    <div class="dashboard-header">
+                        <h1><i class="fas fa-tachometer-alt"></i> Tableau de bord</h1>
+                        <div style="display: flex; gap: 10px;">
+                            <button class="btn btn-outline"><i class="fas fa-download"></i> Rapport</button>
+                            <button class="btn btn-primary" onclick="window.location.href='agence-offres.html'"><i class="fas fa-plus"></i> Nouvelle offre</button>
+                        </div>
+                    </div>
+
+                    <!-- Stats -->
+                    <div class="stats-grid">
+                        <div class="stat-card"><div class="stat-icon"><i class="fas fa-briefcase"></i></div><div class="stat-value">12</div><div class="stat-label">Offres actives</div></div>
+                        <div class="stat-card"><div class="stat-icon"><i class="fas fa-users"></i></div><div class="stat-value">156</div><div class="stat-label">Candidatures reçues</div></div>
+                        <div class="stat-card"><div class="stat-icon"><i class="fas fa-calendar-check"></i></div><div class="stat-value">8</div><div class="stat-label">Entretiens cette semaine</div></div>
+                        <div class="stat-card"><div class="stat-icon"><i class="fas fa-trophy"></i></div><div class="stat-value">23</div><div class="stat-label">Placements ce mois</div></div>
+                    </div>
+
+                    <!-- Graphiques placeholder -->
+                    <div class="charts-grid" style="margin-top: 30px;">
+                        <div class="chart-card">
+                            <h3><i class="fas fa-chart-line"></i> Évolution des candidatures</h3>
+                            <div class="chart-placeholder" style="background: linear-gradient(135deg, rgba(30,60,114,0.1), rgba(42,82,152,0.1)); display: flex; flex-direction: column; gap: 10px;">
+                                <div style="display: flex; align-items: end; gap: 15px; height: 200px; padding: 20px;">
+                                    <div style="flex: 1; background: var(--primary); height: 40%; border-radius: 4px 4px 0 0;"></div>
+                                    <div style="flex: 1; background: var(--primary); height: 60%; border-radius: 4px 4px 0 0;"></div>
+                                    <div style="flex: 1; background: var(--primary); height: 45%; border-radius: 4px 4px 0 0;"></div>
+                                    <div style="flex: 1; background: var(--primary); height: 80%; border-radius: 4px 4px 0 0;"></div>
+                                    <div style="flex: 1; background: var(--primary); height: 65%; border-radius: 4px 4px 0 0;"></div>
+                                    <div style="flex: 1; background: var(--secondary); height: 90%; border-radius: 4px 4px 0 0;"></div>
+                                    <div style="flex: 1; background: var(--secondary); height: 75%; border-radius: 4px 4px 0 0;"></div>
+                                </div>
+                                <div style="display: flex; justify-content: space-around; font-size: 0.8rem; color: var(--gray);">
+                                    <span>Lun</span><span>Mar</span><span>Mer</span><span>Jeu</span><span>Ven</span><span>Sam</span><span>Dim</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="chart-card">
+                            <h3><i class="fas fa-chart-pie"></i> Répartition par secteur</h3>
+                            <div class="chart-placeholder">
+                                <div style="display: flex; flex-direction: column; gap: 15px; width: 100%; padding: 20px;">
+                                    <div><div style="display: flex; justify-content: space-between; margin-bottom: 5px;"><span>IT & Digital</span><strong>35%</strong></div><div style="height: 8px; background: var(--light); border-radius: 4px;"><div style="width: 35%; height: 100%; background: var(--primary); border-radius: 4px;"></div></div></div>
+                                    <div><div style="display: flex; justify-content: space-between; margin-bottom: 5px;"><span>Finance</span><strong>25%</strong></div><div style="height: 8px; background: var(--light); border-radius: 4px;"><div style="width: 25%; height: 100%; background: var(--secondary); border-radius: 4px;"></div></div></div>
+                                    <div><div style="display: flex; justify-content: space-between; margin-bottom: 5px;"><span>RH</span><strong>20%</strong></div><div style="height: 8px; background: var(--light); border-radius: 4px;"><div style="width: 20%; height: 100%; background: var(--accent); border-radius: 4px;"></div></div></div>
+                                    <div><div style="display: flex; justify-content: space-between; margin-bottom: 5px;"><span>Pétrole</span><strong>15%</strong></div><div style="height: 8px; background: var(--light); border-radius: 4px;"><div style="width: 15%; height: 100%; background: var(--info); border-radius: 4px;"></div></div></div>
+                                    <div><div style="display: flex; justify-content: space-between; margin-bottom: 5px;"><span>Autres</span><strong>5%</strong></div><div style="height: 8px; background: var(--light); border-radius: 4px;"><div style="width: 5%; height: 100%; background: var(--gray); border-radius: 4px;"></div></div></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Notifications -->
+                    <div class="content-section">
+                        <div class="content-section-header"><h2><i class="fas fa-bell"></i> Notifications récentes</h2></div>
+                        <div class="alert-card"><div class="alert-info"><div class="alert-title"><i class="fas fa-user-plus" style="color: var(--secondary);"></i> 5 nouvelles candidatures</div><div class="alert-meta">Développeur Full Stack - Il y a 10 minutes</div></div><div class="alert-actions"><button class="btn btn-primary" style="padding: 8px 15px; font-size: 0.9rem;">Voir</button></div></div>
+                        <div class="alert-card"><div class="alert-info"><div class="alert-title"><i class="fas fa-calendar" style="color: var(--primary);"></i> Entretien prévu</div><div class="alert-meta">Jean Dupont - Chef de projet IT - Demain 10h</div></div><div class="alert-actions"><button class="btn btn-outline" style="padding: 8px 15px; font-size: 0.9rem;">Détails</button></div></div>
+                        <div class="alert-card"><div class="alert-info"><div class="alert-title"><i class="fas fa-file-invoice" style="color: var(--accent);"></i> Facture en attente</div><div class="alert-meta">Client: Olam Gabon - 1 500 000 FCFA</div></div><div class="alert-actions"><button class="btn btn-outline" style="padding: 8px 15px; font-size: 0.9rem;">Voir</button></div></div>
+                    </div>
+
+                    <!-- Actions rapides -->
+                    <div class="content-section">
+                        <div class="content-section-header"><h2><i class="fas fa-bolt"></i> Actions rapides</h2></div>
+                        <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 15px;">
+                            <a href="agence-offres.html" class="action-card" style="padding: 20px; text-align: center; background: var(--light); border-radius: var(--radius); text-decoration: none; color: var(--dark);"><i class="fas fa-plus-circle" style="font-size: 2rem; color: var(--primary); margin-bottom: 10px;"></i><h4 style="margin: 0; font-size: 0.95rem;">Nouvelle offre</h4></a>
+                            <a href="agence-candidatures.html" class="action-card" style="padding: 20px; text-align: center; background: var(--light); border-radius: var(--radius); text-decoration: none; color: var(--dark);"><i class="fas fa-users" style="font-size: 2rem; color: var(--secondary); margin-bottom: 10px;"></i><h4 style="margin: 0; font-size: 0.95rem;">Voir candidatures</h4></a>
+                            <a href="#" class="action-card" style="padding: 20px; text-align: center; background: var(--light); border-radius: var(--radius); text-decoration: none; color: var(--dark);"><i class="fas fa-calendar-plus" style="font-size: 2rem; color: var(--accent); margin-bottom: 10px;"></i><h4 style="margin: 0; font-size: 0.95rem;">Planifier entretien</h4></a>
+                            <a href="#" class="action-card" style="padding: 20px; text-align: center; background: var(--light); border-radius: var(--radius); text-decoration: none; color: var(--dark);"><i class="fas fa-file-invoice-dollar" style="font-size: 2rem; color: var(--info); margin-bottom: 10px;"></i><h4 style="margin: 0; font-size: 0.95rem;">Facturer</h4></a>
+                        </div>
+                    </div>
+                </main>
+            </div>
+        </div>
+    </section>
+
+    <div class="toast-container" id="toastContainer"></div>
+    <script src="js/app.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/agence.js"></script>
+</body>
+</html>

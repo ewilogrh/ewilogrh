@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Facturation - EmploiGabon</title>
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="header-top">
+                <div class="logo"><a href="index.html"><i class="fas fa-briefcase"></i><span>E<span class="highlight">wilo</span></span></a></div>
+                <nav class="nav-desktop"><ul><li><a href="offres.html">Offres</a></li><li><a href="barometre.html">Baromètre</a></li><li><a href="blog.html">Ressources</a></li><li><a href="contact.html">Contact</a></li></ul></nav>
+                <div class="header-actions"><a href="agence-dashboard.html" class="btn btn-primary"><i class="fas fa-building"></i> Espace Agence</a><button class="btn btn-outline" onclick="logout()"><i class="fas fa-sign-out-alt"></i></button></div>
+            </div>
+        </div>
+    </header>
+
+    <section class="dashboard-section">
+        <div class="container">
+            <div class="dashboard-layout">
+                <aside class="dashboard-sidebar">
+                    <div class="dashboard-user"><div class="user-avatar" style="background: linear-gradient(135deg, var(--secondary), #218838);"><i class="fas fa-building"></i></div><div class="user-name">Cabinet Recrut+</div><div class="user-role">Plan Pro</div></div>
+                    <ul class="dashboard-nav">
+                        <li class="nav-section">Principal</li>
+                        <li><a href="agence-dashboard.html"><i class="fas fa-tachometer-alt"></i> Tableau de bord</a></li>
+                        <li><a href="agence-offres.html"><i class="fas fa-briefcase"></i> Mes offres</a></li>
+                        <li><a href="agence-candidatures.html"><i class="fas fa-users"></i> Candidatures</a></li>
+                        <li class="nav-section">Gestion</li>
+                        <li><a href="agence-clients.html"><i class="fas fa-building"></i> Mes clients</a></li>
+                        <li><a href="agence-equipe.html"><i class="fas fa-user-tie"></i> Mon équipe</a></li>
+                        <li><a href="agence-planning.html"><i class="fas fa-calendar"></i> Planning</a></li>
+                        <li><a href="agence-facturation.html" class="active"><i class="fas fa-file-invoice"></i> Facturation <span style="margin-left: auto; background: var(--danger); color: white; padding: 2px 8px; border-radius: 10px; font-size: 0.75rem;">3</span></a></li>
+                        <li class="nav-section">Communication</li>
+                        <li><a href="#"><i class="fas fa-comments"></i> Messagerie</a></li>
+                        <li><a href="#"><i class="fas fa-chart-bar"></i> Statistiques</a></li>
+                        <li class="nav-section">Paramètres</li>
+                        <li><a href="agence-parametres.html"><i class="fas fa-cog"></i> Configuration</a></li>
+                        <li><a href="#" onclick="logout(); return false;"><i class="fas fa-sign-out-alt"></i> Déconnexion</a></li>
+                    </ul>
+                </aside>
+
+                <main class="dashboard-main">
+                    <div class="dashboard-header">
+                        <h1><i class="fas fa-file-invoice-dollar"></i> Facturation</h1>
+                        <div style="display: flex; gap: 10px;">
+                            <button class="btn btn-outline"><i class="fas fa-download"></i> Exporter</button>
+                            <button class="btn btn-primary" onclick="openNewInvoiceModal()"><i class="fas fa-plus"></i> Nouvelle facture</button>
+                        </div>
+                    </div>
+
+                    <!-- Stats financières -->
+                    <div class="stats-grid" style="grid-template-columns: repeat(4, 1fr); margin-bottom: 30px;">
+                        <div class="stat-card" style="background: linear-gradient(135deg, #28a745, #1e7e34);"><div class="stat-icon"><i class="fas fa-check-circle"></i></div><div class="stat-value">4.2M</div><div class="stat-label">Encaissé (FCFA)</div></div>
+                        <div class="stat-card" style="background: linear-gradient(135deg, #ffc107, #e0a800); color: var(--dark);"><div class="stat-icon"><i class="fas fa-clock"></i></div><div class="stat-value">1.8M</div><div class="stat-label">En attente (FCFA)</div></div>
+                        <div class="stat-card" style="background: linear-gradient(135deg, #dc3545, #c82333);"><div class="stat-icon"><i class="fas fa-exclamation-triangle"></i></div><div class="stat-value">450K</div><div class="stat-label">En retard (FCFA)</div></div>
+                        <div class="stat-card" style="background: linear-gradient(135deg, #17a2b8, #138496);"><div class="stat-icon"><i class="fas fa-chart-line"></i></div><div class="stat-value">6.45M</div><div class="stat-label">CA total (FCFA)</div></div>
+                    </div>
+
+                    <!-- Filtres -->
+                    <div style="display: flex; gap: 15px; margin-bottom: 20px; flex-wrap: wrap;">
+                        <input type="text" class="form-control" placeholder="Rechercher une facture..." style="width: auto; padding: 8px 15px; flex: 1; min-width: 200px;">
+                        <select class="form-control" style="width: auto; padding: 8px 15px;">
+                            <option value="">Tous les statuts</option>
+                            <option>Payée</option>
+                            <option>En attente</option>
+                            <option>En retard</option>
+                            <option>Annulée</option>
+                        </select>
+                        <select class="form-control" style="width: auto; padding: 8px 15px;">
+                            <option value="">Tous les clients</option>
+                            <option>TechGabon SARL</option>
+                            <option>BGFI Bank</option>
+                            <option>Total Energies</option>
+                            <option>Olam Gabon</option>
+                        </select>
+                        <select class="form-control" style="width: auto; padding: 8px 15px;">
+                            <option value="">Toutes les périodes</option>
+                            <option>Ce mois</option>
+                            <option>Ce trimestre</option>
+                            <option>Cette année</option>
+                        </select>
+                    </div>
+
+                    <!-- Liste factures -->
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>N° Facture</th>
+                                <th>Client</th>
+                                <th>Description</th>
+                                <th>Montant</th>
+                                <th>Date émission</th>
+                                <th>Échéance</th>
+                                <th>Statut</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>FAC-2026-0042</strong></td>
+                                <td>TechGabon SARL</td>
+                                <td>Placement Dév. Full Stack</td>
+                                <td><strong>1 500 000 FCFA</strong></td>
+                                <td>01/09/2026</td>
+                                <td>30/09/2026</td>
+                                <td><span class="status-badge status-active">Payée</span></td>
+                                <td><div class="actions"><button class="btn btn-icon btn-outline" title="Voir"><i class="fas fa-eye"></i></button><button class="btn btn-icon btn-outline" title="PDF"><i class="fas fa-file-pdf"></i></button><button class="btn btn-icon btn-outline" title="Relancer"><i class="fas fa-bell"></i></button></div></td>
+                            </tr>
+                            <tr>
+                                <td><strong>FAC-2026-0041</strong></td>
+                                <td>BGFI Bank</td>
+                                <td>Placement CFO (Marie N.)</td>
+                                <td><strong>2 500 000 FCFA</strong></td>
+                                <td>28/08/2026</td>
+                                <td>27/09/2026</td>
+                                <td><span class="status-badge status-paused">En attente</span></td>
+                                <td><div class="actions"><button class="btn btn-icon btn-outline"><i class="fas fa-eye"></i></button><button class="btn btn-icon btn-outline"><i class="fas fa-file-pdf"></i></button><button class="btn btn-icon btn-success" title="Relancer WhatsApp"><i class="fab fa-whatsapp"></i></button></div></td>
+                            </tr>
+                            <tr>
+                                <td><strong>FAC-2026-0040</strong></td>
+                                <td>Total Energies</td>
+                                <td>Placement Ingénieur Pétrolier</td>
+                                <td><strong>3 500 000 FCFA</strong></td>
+                                <td>25/08/2026</td>
+                                <td>24/09/2026</td>
+                                <td><span class="status-badge status-paused">En attente</span></td>
+                                <td><div class="actions"><button class="btn btn-icon btn-outline"><i class="fas fa-eye"></i></button><button class="btn btn-icon btn-outline"><i class="fas fa-file-pdf"></i></button><button class="btn btn-icon btn-success"><i class="fab fa-whatsapp"></i></button></div></td>
+                            </tr>
+                            <tr>
+                                <td><strong>FAC-2026-0039</strong></td>
+                                <td>Olam Gabon</td>
+                                <td>Placement Responsable RH</td>
+                                <td><strong>1 800 000 FCFA</strong></td>
+                                <td>20/08/2026</td>
+                                <td>19/09/2026</td>
+                                <td><span class="status-badge status-rejected">En retard</span></td>
+                                <td><div class="actions"><button class="btn btn-icon btn-outline"><i class="fas fa-eye"></i></button><button class="btn btn-icon btn-outline"><i class="fas fa-file-pdf"></i></button><button class="btn btn-icon btn-danger" style="color: var(--danger);" title="Relance urgente"><i class="fas fa-exclamation"></i></button></div></td>
+                            </tr>
+                            <tr>
+                                <td><strong>FAC-2026-0038</strong></td>
+                                <td>SCBG Ciments</td>
+                                <td>Placement Chef de Projet BTP</td>
+                                <td><strong>2 000 000 FCFA</strong></td>
+                                <td>15/08/2026</td>
+                                <td>14/09/2026</td>
+                                <td><span class="status-badge status-active">Payée</span></td>
+                                <td><div class="actions"><button class="btn btn-icon btn-outline"><i class="fas fa-eye"></i></button><button class="btn btn-icon btn-outline"><i class="fas fa-file-pdf"></i></button></div></td>
+                            </tr>
+                            <tr>
+                                <td><strong>FAC-2026-0037</strong></td>
+                                <td>NSIA Assurances</td>
+                                <td>Placement Actuaire</td>
+                                <td><strong>1 200 000 FCFA</strong></td>
+                                <td>10/08/2026</td>
+                                <td>09/09/2026</td>
+                                <td><span class="status-badge status-active">Payée</span></td>
+                                <td><div class="actions"><button class="btn btn-icon btn-outline"><i class="fas fa-eye"></i></button><button class="btn btn-icon btn-outline"><i class="fas fa-file-pdf"></i></button></div></td>
+                            </tr>
+                            <tr>
+                                <td><strong>FAC-2026-0036</strong></td>
+                                <td>Airtel Gabon</td>
+                                <td>Placement Développeur Mobile</td>
+                                <td><strong>1 600 000 FCFA</strong></td>
+                                <td>05/08/2026</td>
+                                <td>04/09/2026</td>
+                                <td><span class="status-badge status-rejected">En retard</span></td>
+                                <td><div class="actions"><button class="btn btn-icon btn-outline"><i class="fas fa-eye"></i></button><button class="btn btn-icon btn-outline"><i class="fas fa-file-pdf"></i></button><button class="btn btn-icon btn-danger"><i class="fas fa-exclamation"></i></button></div></td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <!-- Graphique revenus -->
+                    <div style="margin-top: 40px;">
+                        <h3 style="color: var(--primary); margin-bottom: 20px;"><i class="fas fa-chart-bar"></i> Évolution des revenus (6 derniers mois)</h3>
+                        <div class="chart-card">
+                            <div style="display: flex; align-items: end; gap: 20px; height: 250px; padding: 20px;">
+                                <div style="flex: 1; text-align: center;">
+                                    <div style="background: var(--primary); height: 60%; border-radius: 4px 4px 0 0; position: relative;"><span style="position: absolute; top: -20px; left: 50%; transform: translateX(-50%); font-size: 0.75rem; font-weight: bold;">850K</span></div>
+                                    <div style="margin-top: 10px; font-size: 0.85rem; color: var(--gray);">Avril</div>
+                                </div>
+                                <div style="flex: 1; text-align: center;">
+                                    <div style="background: var(--primary); height: 75%; border-radius: 4px 4px 0 0; position: relative;"><span style="position: absolute; top: -20px; left: 50%; transform: translateX(-50%); font-size: 0.75rem; font-weight: bold;">1.1M</span></div>
+                                    <div style="margin-top: 10px; font-size: 0.85rem; color: var(--gray);">Mai</div>
+                                </div>
+                                <div style="flex: 1; text-align: center;">
+                                    <div style="background: var(--primary); height: 55%; border-radius: 4px 4px 0 0; position: relative;"><span style="position: absolute; top: -20px; left: 50%; transform: translateX(-50%); font-size: 0.75rem; font-weight: bold;">780K</span></div>
+                                    <div style="margin-top: 10px; font-size: 0.85rem; color: var(--gray);">Juin</div>
+                                </div>
+                                <div style="flex: 1; text-align: center;">
+                                    <div style="background: var(--primary); height: 85%; border-radius: 4px 4px 0 0; position: relative;"><span style="position: absolute; top: -20px; left: 50%; transform: translateX(-50%); font-size: 0.75rem; font-weight: bold;">1.3M</span></div>
+                                    <div style="margin-top: 10px; font-size: 0.85rem; color: var(--gray);">Juillet</div>
+                                </div>
+                                <div style="flex: 1; text-align: center;">
+                                    <div style="background: var(--primary); height: 70%; border-radius: 4px 4px 0 0; position: relative;"><span style="position: absolute; top: -20px; left: 50%; transform: translateX(-50%); font-size: 0.75rem; font-weight: bold;">980K</span></div>
+                                    <div style="margin-top: 10px; font-size: 0.85rem; color: var(--gray);">Août</div>
+                                </div>
+                                <div style="flex: 1; text-align: center;">
+                                    <div style="background: var(--secondary); height: 95%; border-radius: 4px 4px 0 0; position: relative;"><span style="position: absolute; top: -20px; left: 50%; transform: translateX(-50%); font-size: 0.75rem; font-weight: bold;">1.5M</span></div>
+                                    <div style="margin-top: 10px; font-size: 0.85rem; color: var(--gray);">Sept.</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Moyens de paiement -->
+                    <div style="margin-top: 30px;">
+                        <h3 style="color: var(--primary); margin-bottom: 20px;"><i class="fas fa-credit-card"></i> Moyens de paiement acceptés</h3>
+                        <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 15px;">
+                            <div class="chart-card" style="text-align: center;"><i class="fas fa-mobile-alt" style="font-size: 2rem; color: #E60000; margin-bottom: 10px;"></i><h4 style="margin: 0; font-size: 0.95rem;">Airtel Money</h4><p style="color: var(--gray); font-size: 0.85rem; margin: 5px 0 0;">45% des paiements</p></div>
+                            <div class="chart-card" style="text-align: center;"><i class="fas fa-mobile-alt" style="font-size: 2rem; color: #0066B3; margin-bottom: 10px;"></i><h4 style="margin: 0; font-size: 0.95rem;">Moov Money</h4><p style="color: var(--gray); font-size: 0.85rem; margin: 5px 0 0;">30% des paiements</p></div>
+                            <div class="chart-card" style="text-align: center;"><i class="fas fa-university" style="font-size: 2rem; color: var(--primary); margin-bottom: 10px;"></i><h4 style="margin: 0; font-size: 0.95rem;">Virement</h4><p style="color: var(--gray); font-size: 0.85rem; margin: 5px 0 0;">20% des paiements</p></div>
+                            <div class="chart-card" style="text-align: center;"><i class="fas fa-money-bill-wave" style="font-size: 2rem; color: var(--secondary); margin-bottom: 10px;"></i><h4 style="margin: 0; font-size: 0.95rem;">Espèces</h4><p style="color: var(--gray); font-size: 0.85rem; margin: 5px 0 0;">5% des paiements</p></div>
+                        </div>
+                    </div>
+                </main>
+            </div>
+        </div>
+    </section>
+
+    <!-- Modal Nouvelle Facture -->
+    <div class="modal-overlay" id="newInvoiceModal">
+        <div class="modal" style="max-width: 700px;">
+            <div class="modal-header">
+                <h2><i class="fas fa-file-invoice"></i> Nouvelle facture</h2>
+                <button class="modal-close" onclick="closeModal('newInvoiceModal')"><i class="fas fa-times"></i></button>
+            </div>
+            <form id="newInvoiceForm">
+                <div class="form-row">
+                    <div class="form-group"><label>N° Facture</label><input type="text" class="form-control" value="FAC-2026-0043" readonly></div>
+                    <div class="form-group"><label>Date d'émission</label><input type="date" class="form-control" value="2026-09-10"></div>
+                </div>
+                <div class="form-group"><label>Client <span class="required">*</span></label>
+                    <select class="form-control" required>
+                        <option value="">Sélectionnez un client...</option>
+                        <option>TechGabon SARL</option>
+                        <option>BGFI Bank Gabon</option>
+                        <option>Total Energies Gabon</option>
+                        <option>Olam Gabon</option>
+                        <option>SCBG Ciments</option>
+                        <option>NSIA Assurances</option>
+                        <option>Airtel Gabon</option>
+                    </select>
+                </div>
+                <div class="form-group"><label>Type de prestation <span class="required">*</span></label>
+                    <select class="form-control" required>
+                        <option value="">Sélectionnez...</option>
+                        <option>Placement CDI (20% du salaire annuel)</option>
+                        <option>Placement CDD (15% du salaire total)</option>
+                        <option>Chasse de tête (25% du salaire annuel)</option>
+                        <option>Intérim (10% de la masse salariale)</option>
+                        <option>Abonnement mensuel</option>
+                        <option>Autre</option>
+                    </select>
+                </div>
+                <div class="form-group"><label>Description</label><textarea class="form-control" rows="2" placeholder="Détails de la prestation..."></textarea></div>
+                <div class="form-row">
+                    <div class="form-group"><label>Montant HT (FCFA) <span class="required">*</span></label><input type="number" class="form-control" placeholder="1500000" required></div>
+                    <div class="form-group"><label>TVA (%)</label><input type="number" class="form-control" value="18"></div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group"><label>Date d'échéance <span class="required">*</span></label><input type="date" class="form-control" required></div>
+                    <div class="form-group"><label>Mode de paiement préféré</label><select class="form-control"><option>Airtel Money</option><option>Moov Money</option><option>Virement bancaire</option><option>Espèces</option></select></div>
+                </div>
+                <div class="form-group"><label>RIB / Coordonnées bancaires</label><input type="text" class="form-control" placeholder="BGFI Bank - 00000 00000 00000"></div>
+                <div class="form-group">
+                    <label>Options</label>
+                    <div style="display: flex; flex-direction: column; gap: 8px;">
+                        <label class="form-checkbox"><input type="checkbox" checked> <span>Envoyer la facture par email au client</span></label>
+                        <label class="form-checkbox"><input type="checkbox"> <span>Envoyer un rappel WhatsApp à l'échéance</span></label>
+                        <label class="form-checkbox"><input type="checkbox" checked> <span>Appliquer pénalités de retard (2%/mois)</span></label>
+                    </div>
+                </div>
+                <div style="background: var(--light); padding: 15px; border-radius: var(--radius); margin: 20px 0;">
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 8px;"><span>Montant HT:</span><strong>0 FCFA</strong></div>
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 8px;"><span>TVA (18%):</span><strong>0 FCFA</strong></div>
+                    <div style="display: flex; justify-content: space-between; padding-top: 10px; border-top: 2px solid var(--primary); font-size: 1.1rem;"><span>Total TTC:</span><strong style="color: var(--primary);">0 FCFA</strong></div>
+                </div>
+                <div style="display: flex; gap: 10px; justify-content: flex-end; margin-top: 20px;">
+                    <button type="button" class="btn btn-outline" onclick="closeModal('newInvoiceModal')">Annuler</button>
+                    <button type="button" class="btn btn-outline"><i class="fas fa-save"></i> Brouillon</button>
+                    <button type="submit" class="btn btn-primary"><i class="fas fa-paper-plane"></i> Créer et envoyer</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="toast-container" id="toastContainer"></div>
+    <script src="js/app.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/agence.js"></script>
+    <script>
+        function openNewInvoiceModal() { document.getElementById('newInvoiceModal').classList.add('active'); }
+        function closeModal(id) { document.getElementById(id).classList.remove('active'); }
+        
+        document.getElementById('newInvoiceForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            closeModal('newInvoiceModal');
+            showToast('success', 'Facture créée', 'La facture a été envoyée au client');
+        });
+    </script>
+</body>
+</html>
