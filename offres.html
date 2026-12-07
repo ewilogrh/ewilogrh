@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Offres d'emploi au Gabon - EwiloGRH</title>
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- ============================================
+         COMPOSANT HEADER (Chargé dynamiquement)
+    ============================================ -->
+    <div data-component="header"></div>
+
+    <!-- ============================================
+         CONTENU PRINCIPAL
+    ============================================ -->
+
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1>Toutes les offres d'emploi au Gabon</h1>
+            <p>Découvrez les dernières opportunités professionnelles</p>
+        </div>
+    </section>
+
+    <!-- Search & Filters -->
+    <section class="search-filters">
+        <div class="container">
+            <div class="search-bar">
+                <div class="search-field">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="filterKeyword" placeholder="Mot-clé...">
+                </div>
+                <div class="search-field">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <select id="filterLocation">
+                        <option value="">Toutes les localisations</option>
+                        <option value="libreville">Libreville</option>
+                        <option value="port-gentil">Port-Gentil</option>
+                        <option value="franceville">Franceville</option>
+                        <option value="oyem">Oyem</option>
+                        <option value="moanda">Moanda</option>
+                        <option value="nkok">Nkok (GSEZ)</option>
+                    </select>
+                </div>
+                <div class="search-field">
+                    <i class="fas fa-briefcase"></i>
+                    <select id="filterContract">
+                        <option value="">Tous les contrats</option>
+                        <option value="cdi">CDI</option>
+                        <option value="cdd">CDD</option>
+                        <option value="interim">Intérim</option>
+                        <option value="stage">Stage</option>
+                        <option value="freelance">Freelance</option>
+                    </select>
+                </div>
+                <div class="search-field">
+                    <i class="fas fa-industry"></i>
+                    <select id="filterSector">
+                        <option value="">Tous les secteurs</option>
+                        <option value="petrole">Pétrole & Mines</option>
+                        <option value="bois">Bois & Foresterie</option>
+                        <option value="btp">BTP & Construction</option>
+                        <option value="commerce">Commerce & Distribution</option>
+                        <option value="services">Services & Conseil</option>
+                        <option value="sante">Santé</option>
+                        <option value="education">Éducation</option>
+                        <option value="tech">Technologies</option>
+                    </select>
+                </div>
+                <button class="btn btn-primary" id="applyFilters">
+                    <i class="fas fa-filter"></i> Filtrer
+                </button>
+            </div>
+            
+            <!-- Advanced Filters -->
+            <div class="advanced-filters" id="advancedFilters">
+                <button class="btn btn-outline" id="toggleAdvanced">
+                    <i class="fas fa-sliders-h"></i> Filtres avancés
+                </button>
+                
+                <div class="advanced-content hidden">
+                    <div class="filter-group">
+                        <label>Salaire minimum (FCFA)</label>
+                        <input type="number" id="filterSalary" placeholder="500000">
+                    </div>
+                    
+                    <div class="filter-group">
+                        <label>Expérience</label>
+                        <select id="filterExperience">
+                            <option value="">Tous niveaux</option>
+                            <option value="debutant">Débutant</option>
+                            <option value="confirme">Confirmé (2-5 ans)</option>
+                            <option value="senior">Senior (5-10 ans)</option>
+                            <option value="expert">Expert (10+ ans)</option>
+                        </select>
+                    </div>
+                    
+                    <div class="filter-group">
+                        <label>Télétravail</label>
+                        <select id="filterRemote">
+                            <option value="">Tous</option>
+                            <option value="oui">Oui</option>
+                            <option value="hybride">Hybride</option>
+                            <option value="non">Non</option>
+                        </select>
+                    </div>
+                    
+                    <div class="filter-group">
+                        <label>Date de publication</label>
+                        <select id="filterDate">
+                            <option value="">Toutes</option>
+                            <option value="today">Aujourd'hui</option>
+                            <option value="week">Cette semaine</option>
+                            <option value="month">Ce mois</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Results -->
+    <section class="results-section">
+        <div class="container">
+            <div class="results-header">
+                <div class="results-info">
+                    <span id="resultsCount">0</span> offres trouvées
+                </div>
+                <div class="results-sort">
+                    <label for="sortBy">Trier par:</label>
+                    <select id="sortBy">
+                        <option value="date">Date (plus récent)</option>
+                        <option value="relevance">Pertinence</option>
+                        <option value="salary">Salaire</option>
+                    </select>
+                </div>
+            </div>
+            
+            <div class="results-layout">
+                <!-- Sidebar -->
+                <aside class="results-sidebar">
+                    <div class="filter-card">
+                        <h3><i class="fas fa-map-marker-alt"></i> Localisation</h3>
+                        <ul class="filter-list">
+                            <li><label><input type="checkbox" value="libreville"> Libreville (456)</label></li>
+                            <li><label><input type="checkbox" value="port-gentil"> Port-Gentil (234)</label></li>
+                            <li><label><input type="checkbox" value="franceville"> Franceville (123)</label></li>
+                            <li><label><input type="checkbox" value="oyem"> Oyem (89)</label></li>
+                            <li><label><input type="checkbox" value="moanda"> Moanda (67)</label></li>
+                            <li><label><input type="checkbox" value="nkok"> Nkok (145)</label></li>
+                        </ul>
+                    </div>
+                    
+                    <div class="filter-card">
+                        <h3><i class="fas fa-briefcase"></i> Type de contrat</h3>
+                        <ul class="filter-list">
+                            <li><label><input type="checkbox" value="cdi"> CDI (567)</label></li>
+                            <li><label><input type="checkbox" value="cdd"> CDD (234)</label></li>
+                            <li><label><input type="checkbox" value="interim"> Intérim (123)</label></li>
+                            <li><label><input type="checkbox" value="stage"> Stage (89)</label></li>
+                            <li><label><input type="checkbox" value="freelance"> Freelance (67)</label></li>
+                        </ul>
+                    </div>
+                    
+                    <div class="filter-card">
+                        <h3><i class="fas fa-money-bill-wave"></i> Salaire</h3>
+                        <ul class="filter-list">
+                            <li><label><input type="checkbox" value="0-500000"> 0 - 500 000 FCFA</label></li>
+                            <li><label><input type="checkbox" value="500000-1000000"> 500 000 - 1 000 000 FCFA</label></li>
+                            <li><label><input type="checkbox" value="1000000-2000000"> 1 000 000 - 2 000 000 FCFA</label></li>
+                            <li><label><input type="checkbox" value="2000000+"> 2 000 000+ FCFA</label></li>
+                        </ul>
+                    </div>
+                    
+                    <div class="filter-card">
+                        <h3><i class="fas fa-industry"></i> Secteur</h3>
+                        <ul class="filter-list">
+                            <li><label><input type="checkbox" value="petrole"> Pétrole & Mines</label></li>
+                            <li><label><input type="checkbox" value="bois"> Bois & Foresterie</label></li>
+                            <li><label><input type="checkbox" value="btp"> BTP & Construction</label></li>
+                            <li><label><input type="checkbox" value="tech"> Technologies</label></li>
+                            <li><label><input type="checkbox" value="sante"> Santé</label></li>
+                        </ul>
+                    </div>
+                    
+                    <button class="btn btn-outline" id="clearFilters" style="width: 100%;">
+                        <i class="fas fa-times"></i> Effacer les filtres
+                    </button>
+                </aside>
+                
+                <!-- Main Content -->
+                <div class="results-main">
+                    <div class="jobs-list" id="jobsList">
+                        <!-- Jobs will be loaded dynamically -->
+                    </div>
+                    
+                    <!-- Pagination -->
+                    <div class="pagination" id="pagination">
+                        <!-- Pagination will be loaded dynamically -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+         COMPOSANTS DYNAMIQUES (Footer + Cookies)
+    ============================================ -->
+    <div data-component="footer"></div>
+    <div data-component="cookie-banner"></div>
+
+    <!-- ============================================
+         BOUTON WHATSAPP FLOTTANT
+    ============================================ -->
+    <a href="https://wa.me/24174034270?text=Bonjour%20Ewilo%2C%20j%27ai%20une%20question" class="whatsapp-float" target="_blank" rel="noopener">
+        <i class="fab fa-whatsapp"></i>
+        <span class="whatsapp-tooltip">Contactez-nous sur WhatsApp</span>
+    </a>
+
+    <!-- ============================================
+         SCRIPTS (Ordre important : loader en premier)
+    ============================================ -->
+    <script src="js/components-loader.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/utils.js"></script>
+
+    <script src="js/search.js"></script>
+</body>
+</html>

@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Politique de Cookies - EwiloGRH</title>
+<link rel="stylesheet" href="css/main.css">
+<link rel="stylesheet" href="css/components.css">
+<link rel="stylesheet" href="css/responsive.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- ============================================
+         COMPOSANT HEADER (Chargé dynamiquement)
+    ============================================ -->
+    <div data-component="header"></div>
+
+    <!-- ============================================
+         CONTENU PRINCIPAL
+    ============================================ -->
+
+
+<section class="page-header">
+<div class="container">
+<h1><i class="fas fa-cookie-bite"></i> Politique de Cookies</h1>
+<p>Comment EwiloGRH utilise les cookies et traceurs</p>
+</div>
+</section>
+
+<section style="padding: 60px 0; background: var(--white);">
+<div class="container" style="max-width: 900px;">
+
+<div class="alert-card" style="background: #e3f2fd; border-left: 4px solid var(--primary); margin-bottom: 30px;">
+<div class="alert-info">
+<div class="alert-title"><i class="fas fa-info-circle"></i> Qu'est-ce qu'un cookie ?</div>
+<div class="alert-meta">Un cookie est un petit fichier texte déposé sur votre terminal (ordinateur, tablette, smartphone) lors de la visite d'un site web. Il permet au site de mémoriser des informations sur votre visite.</div>
+</div>
+</div>
+
+<div class="chart-card" style="margin-bottom: 20px;">
+<h2 style="color: var(--primary);">1. Cookies essentiels (obligatoires)</h2>
+<p>Ces cookies sont nécessaires au fonctionnement du site et ne peuvent pas être désactivés.</p>
+<table class="data-table" style="margin-top: 15px;">
+<thead><tr><th>Nom</th><th>Finalité</th><th>Durée</th></tr></thead>
+<tbody>
+<tr><td><code>session_id</code></td><td>Identification de votre session</td><td>Session</td></tr>
+<tr><td><code>auth_token</code></td><td>Authentification sécurisée</td><td>7 jours</td></tr>
+<tr><td><code>cookie_consent</code></td><td>Mémoriser vos choix de cookies</td><td>13 mois</td></tr>
+<tr><td><code>csrf_token</code></td><td>Protection contre les attaques CSRF</td><td>Session</td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="chart-card" style="margin-bottom: 20px;">
+<h2 style="color: var(--primary);">2. Cookies de performance (analytiques)</h2>
+<p>Ces cookies nous permettent de mesurer l'audience du site et d'améliorer nos services.</p>
+<table class="data-table" style="margin-top: 15px;">
+<thead><tr><th>Nom</th><th>Finalité</th><th>Durée</th></tr></thead>
+<tbody>
+<tr><td><code>_ga</code>, <code>_ga_*</code></td><td>Google Analytics - Mesure d'audience</td><td>13 mois</td></tr>
+<tr><td><code>_gid</code></td><td>Google Analytics - Identification session</td><td>24 heures</td></tr>
+<tr><td><code>_fbp</code></td><td>Facebook Pixel - Suivi conversions</td><td>3 mois</td></tr>
+</tbody>
+</table>
+<p style="margin-top: 15px;"><strong>Base légale :</strong> Consentement (vous pouvez les accepter ou les refuser).</p>
+</div>
+
+<div class="chart-card" style="margin-bottom: 20px;">
+<h2 style="color: var(--primary);">3. Cookies fonctionnels</h2>
+<p>Ces cookies améliorent votre expérience en mémorisant vos préférences.</p>
+<table class="data-table" style="margin-top: 15px;">
+<thead><tr><th>Nom</th><th>Finalité</th><th>Durée</th></tr></thead>
+<tbody>
+<tr><td><code>lang</code></td><td>Langue préférée (fr/en)</td><td>12 mois</td></tr>
+<tr><td><code>theme</code></td><td>Thème (clair/sombre)</td><td>12 mois</td></tr>
+<tr><td><code>last_search</code></td><td>Dernière recherche effectuée</td><td>30 jours</td></tr>
+<tr><td><code>data_saver</code></td><td>Mode économie de données</td><td>12 mois</td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="chart-card" style="margin-bottom: 20px;">
+<h2 style="color: var(--primary);">4. Cookies publicitaires</h2>
+<p>EwiloGRH <strong>n'utilise PAS de cookies publicitaires tiers</strong> pour le suivi comportemental. Nous respectons votre vie privée.</p>
+</div>
+
+<div class="chart-card" style="margin-bottom: 20px;">
+<h2 style="color: var(--primary);">5. Gérer vos cookies</h2>
+<p>Vous pouvez à tout moment modifier vos préférences :</p>
+
+<div style="margin-top: 20px;">
+<h4 style="color: var(--primary); margin-bottom: 15px;">Via notre bandeau cookies</h4>
+<button class="btn btn-primary" onclick="openCookieSettings()">
+<i class="fas fa-cog"></i> Gérer mes préférences cookies
+</button>
+</div>
+
+<div style="margin-top: 20px;">
+<h4 style="color: var(--primary); margin-bottom: 15px;">Via votre navigateur</h4>
+<ul>
+<li><strong>Chrome :</strong> Paramètres → Confidentialité → Cookies</li>
+<li><strong>Firefox :</strong> Options → Vie privée → Cookies</li>
+<li><strong>Safari :</strong> Préférences → Confidentialité</li>
+<li><strong>Edge :</strong> Paramètres → Cookies et autorisations</li>
+</ul>
+</div>
+</div>
+
+<div class="chart-card">
+<h2 style="color: var(--primary);">6. Contact</h2>
+<p>Pour toute question relative aux cookies :</p>
+<p><strong>Délégué à la Protection des Données (DPO)</strong><br>
+Email : dengewilo@gmail.com<br>
+Téléphone : +241 74 03 42 70<br>
+Site : <a href="https://ewilogrh.rf.gd">ewilogrh.rf.gd</a></p>
+<p style="margin-top: 20px;"><em>Dernière mise à jour : 18 novembre 2026</em></p>
+</div>
+
+</div>
+</section>
+
+    <!-- ============================================
+         COMPOSANTS DYNAMIQUES (Footer + Cookies)
+    ============================================ -->
+    <div data-component="footer"></div>
+    <div data-component="cookie-banner"></div>
+
+    <!-- ============================================
+         BOUTON WHATSAPP FLOTTANT
+    ============================================ -->
+    <a href="https://wa.me/24174034270?text=Bonjour%20Ewilo%2C%20j%27ai%20une%20question" class="whatsapp-float" target="_blank" rel="noopener">
+        <i class="fab fa-whatsapp"></i>
+        <span class="whatsapp-tooltip">Contactez-nous sur WhatsApp</span>
+    </a>
+
+    <!-- ============================================
+         SCRIPTS (Ordre important : loader en premier)
+    ============================================ -->
+    <script src="js/components-loader.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/utils.js"></script>
+<script>
+function openCookieSettings() {
+    showToast('info', 'Paramètres cookies', 'Ouverture du gestionnaire de cookies...');
+    // En production : ouvrir le bandeau cookies complet
+}
+</script>
+</body>
+</html>

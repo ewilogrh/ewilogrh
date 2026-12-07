@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Page introuvable - EwiloGRH</title>
+<link rel="stylesheet" href="css/main.css">
+<link rel="stylesheet" href="css/components.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+.error-page { min-height: 100vh; display: flex; align-items: center; justify-content: center; background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%); color: white; text-align: center; padding: 40px 20px; }
+.error-content { max-width: 600px; }
+.error-code { font-size: 10rem; font-weight: 700; line-height: 1; margin-bottom: 20px; text-shadow: 0 10px 30px rgba(0,0,0,0.2); }
+.error-title { font-size: 2rem; margin-bottom: 15px; }
+.error-subtitle { font-size: 1.1rem; opacity: 0.95; margin-bottom: 40px; }
+.error-actions { display: flex; gap: 15px; justify-content: center; flex-wrap: wrap; }
+.error-actions .btn { padding: 15px 30px; font-size: 1rem; }
+.btn-white { background: white; color: #1e3c72; }
+.btn-white:hover { background: #f8f9fa; transform: translateY(-2px); }
+.btn-outline-white { background: transparent; color: white; border: 2px solid white; }
+.btn-outline-white:hover { background: white; color: #1e3c72; }
+.error-search { margin-top: 40px; background: rgba(255,255,255,0.15); padding: 25px; border-radius: 12px; backdrop-filter: blur(10px); }
+.error-search input { width: 100%; padding: 15px; border: none; border-radius: 8px; font-size: 1rem; margin-bottom: 10px; }
+.error-illustration { font-size: 5rem; margin-bottom: 20px; opacity: 0.3; }
+</style>
+</head>
+<body>
+<div class="error-page">
+<div class="error-content">
+<div class="error-illustration"><i class="fas fa-search"></i></div>
+<div class="error-code">404</div>
+<h1 class="error-title">Page introuvable</h1>
+<p class="error-subtitle">Oups ! La page que vous recherchez n'existe pas ou a été déplacée. Pas de panique, nous allons vous aider à retrouver votre chemin.</p>
+<div class="error-actions">
+<a href="index.html" class="btn btn-white"><i class="fas fa-home"></i> Retour à l'accueil</a>
+<a href="offres.html" class="btn btn-outline-white"><i class="fas fa-briefcase"></i> Voir les offres</a>
+<a href="contact.html" class="btn btn-outline-white"><i class="fas fa-envelope"></i> Nous contacter</a>
+</div>
+<div class="error-search">
+<h3 style="margin-bottom: 15px;"><i class="fas fa-search"></i> Rechercher une offre</h3>
+<form onsubmit="event.preventDefault(); window.location.href='offres.html?q='+encodeURIComponent(this.q.value);">
+<input type="text" name="q" placeholder="Ex: Développeur, Comptable, Ingénieur...">
+<button type="submit" class="btn btn-white" style="width: 100%;"><i class="fas fa-search"></i> Rechercher</button>
+</form>
+</div>
+<div style="margin-top: 40px; font-size: 0.9rem; opacity: 0.8;">
+<p><strong>Pages populaires :</strong></p>
+<div style="display: flex; gap: 15px; justify-content: center; flex-wrap: wrap; margin-top: 10px;">
+<a href="offres.html" style="color: white;">Offres d'emploi</a>
+<a href="barometre.html" style="color: white;">Baromètre</a>
+<a href="blog.html" style="color: white;">Blog</a>
+<a href="pricing.html" style="color: white;">Tarifs</a>
+<a href="about.html" style="color: white;">À propos</a>
+</div>
+</div>
+</div>
+</div>
+<script>
+console.warn('404 - Page introuvable:', window.location.href);
+if (window.ga) { ga('send', 'event', '404', 'Page not found', window.location.href); }
+</script>
+</body>
+</html>

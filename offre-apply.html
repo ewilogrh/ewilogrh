@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Postuler - Développeur Full Stack - EmploiGabon</title>
+    <title>Postuler - Développeur Full Stack - EwiloGRH</title>
     <link rel="stylesheet" href="css/main.css">
     <link rel="stylesheet" href="css/components.css">
     <link rel="stylesheet" href="css/responsive.css">
@@ -11,15 +11,16 @@
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 </head>
 <body>
-    <header class="header">
-        <div class="container">
-            <div class="header-top">
-                <div class="logo"><a href="index.html"><i class="fas fa-briefcase"></i><span>E<span class="highlight">wilo</span></span></a></div>
-                <nav class="nav-desktop"><ul><li><a href="offres.html">Offres</a></li><li><a href="barometre.html">Baromètre</a></li><li><a href="blog.html">Ressources</a></li><li><a href="contact.html">Contact</a></li></ul></nav>
-                <div class="header-actions"><a href="login.html" class="btn btn-outline">Connexion</a><a href="register.html" class="btn btn-primary">Inscription</a></div>
-            </div>
-        </div>
-    </header>
+
+    <!-- ============================================
+         COMPOSANT HEADER (Chargé dynamiquement)
+    ============================================ -->
+    <div data-component="header"></div>
+
+    <!-- ============================================
+         CONTENU PRINCIPAL
+    ============================================ -->
+
 
     <div style="background: var(--light); padding: 15px 0;">
         <div class="container">
@@ -98,15 +99,29 @@
         </div>
     </section>
 
-    <footer class="footer">
-        <div class="container">
-            <div class="footer-bottom"><p>&copy; 2026 EmploiGabon. Tous droits réservés.</p><div class="footer-links"><a href="mentions.html">Mentions légales</a><a href="cgu.html">CGU</a><a href="confidentialite.html">Confidentialité</a></div></div>
-        </div>
-    </footer>
+    <!-- ============================================
+         COMPOSANTS DYNAMIQUES (Footer + Cookies)
+    ============================================ -->
+    <div data-component="footer"></div>
+    <div data-component="cookie-banner"></div>
 
-    <div class="toast-container" id="toastContainer"></div>
+    <!-- ============================================
+         BOUTON WHATSAPP FLOTTANT
+    ============================================ -->
+    <a href="https://wa.me/24174034270?text=Bonjour%20Ewilo%2C%20j%27ai%20une%20question" class="whatsapp-float" target="_blank" rel="noopener">
+        <i class="fab fa-whatsapp"></i>
+        <span class="whatsapp-tooltip">Contactez-nous sur WhatsApp</span>
+    </a>
+
+    <!-- ============================================
+         SCRIPTS (Ordre important : loader en premier)
+    ============================================ -->
+    <script src="js/components-loader.js"></script>
     <script src="js/app.js"></script>
     <script src="js/utils.js"></script>
+
+
+    <div class="toast-container" id="toastContainer"></div>
     <script>
         document.getElementById('applyForm').addEventListener('submit', function(e) {
             e.preventDefault();

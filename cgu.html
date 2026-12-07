@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Conditions Générales d'Utilisation - EmploiGabon</title>
+    <title>Conditions Générales d'Utilisation - EwiloGRH</title>
     <link rel="stylesheet" href="css/main.css">
     <link rel="stylesheet" href="css/components.css">
     <link rel="stylesheet" href="css/responsive.css">
@@ -11,15 +11,16 @@
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 </head>
 <body>
-    <header class="header">
-        <div class="container">
-            <div class="header-top">
-                <div class="logo"><a href="index.html"><i class="fas fa-briefcase"></i><span>E<span class="highlight">wilo</span></span></a></div>
-                <nav class="nav-desktop"><ul><li><a href="offres.html">Offres</a></li><li><a href="barometre.html">Baromètre</a></li><li><a href="blog.html">Ressources</a></li><li><a href="contact.html">Contact</a></li></ul></nav>
-                <div class="header-actions"><a href="login.html" class="btn btn-outline">Connexion</a><a href="register.html" class="btn btn-primary">Inscription</a></div>
-            </div>
-        </div>
-    </header>
+
+    <!-- ============================================
+         COMPOSANT HEADER (Chargé dynamiquement)
+    ============================================ -->
+    <div data-component="header"></div>
+
+    <!-- ============================================
+         CONTENU PRINCIPAL
+    ============================================ -->
+
 
     <section class="page-header">
         <div class="container">
@@ -32,13 +33,13 @@
         <div class="container" style="max-width: 900px;">
             <div class="chart-card" style="margin-bottom: 20px;">
                 <h2 style="color: var(--primary);">Article 1 - Objet</h2>
-                <p>Les présentes Conditions Générales d'Utilisation (CGU) ont pour objet de définir les modalités et conditions d'utilisation du site web EmploiGabon (ci-après "le Site") et de ses services, ainsi que de définir les droits et obligations des parties dans ce cadre.</p>
+                <p>Les présentes Conditions Générales d'Utilisation (CGU) ont pour objet de définir les modalités et conditions d'utilisation du site web EwiloGRH (ci-après "le Site") et de ses services, ainsi que de définir les droits et obligations des parties dans ce cadre.</p>
                 <p>Tout accès et/ou utilisation du Site implique l'acceptation sans réserve des présentes CGU.</p>
             </div>
 
             <div class="chart-card" style="margin-bottom: 20px;">
                 <h2 style="color: var(--primary);">Article 2 - Services proposés</h2>
-                <p>Le Site EmploiGabon propose les services suivants :</p>
+                <p>Le Site EwiloGRH propose les services suivants :</p>
                 <ul>
                     <li>Agrégation et publication d'offres d'emploi provenant de multiples sources</li>
                     <li>Espace candidat permettant la gestion de profil, CV, candidatures et alertes</li>
@@ -56,7 +57,7 @@
                     <li>Fournir des informations exactes, complètes et à jour</li>
                     <li>Ne créer qu'un seul compte par personne</li>
                     <li>Ne pas partager ses identifiants avec des tiers</li>
-                    <li>Notifier immédiatement EmploiGabon de toute utilisation non autorisée de son compte</li>
+                    <li>Notifier immédiatement EwiloGRH de toute utilisation non autorisée de son compte</li>
                 </ul>
             </div>
 
@@ -74,19 +75,19 @@
 
             <div class="chart-card" style="margin-bottom: 20px;">
                 <h2 style="color: var(--primary);">Article 5 - Propriété intellectuelle</h2>
-                <p>L'ensemble des éléments du Site (marque, logo, design, interface, base de données, etc.) sont la propriété exclusive d'EmploiGabon SARL ou de ses partenaires. Toute reproduction ou utilisation non autorisée est interdite.</p>
-                <p>Les utilisateurs conservent la propriété des contenus qu'ils publient (CV, lettres de motivation), mais accordent à EmploiGabon une licence d'utilisation pour les besoins du service.</p>
+                <p>L'ensemble des éléments du Site (marque, logo, design, interface, base de données, etc.) sont la propriété exclusive d'EwiloGRH SARL ou de ses partenaires. Toute reproduction ou utilisation non autorisée est interdite.</p>
+                <p>Les utilisateurs conservent la propriété des contenus qu'ils publient (CV, lettres de motivation), mais accordent à EwiloGRH une licence d'utilisation pour les besoins du service.</p>
             </div>
 
             <div class="chart-card" style="margin-bottom: 20px;">
                 <h2 style="color: var(--primary);">Article 6 - Protection des données personnelles</h2>
-                <p>EmploiGabon SARL collecte et traite les données personnelles des utilisateurs conformément à la loi gabonaise n°001/2011 portant protection des données à caractère personnel et aux recommandations de la CNPD (Commission Nationale de la Protection des Données).</p>
+                <p>EwiloGRH SARL collecte et traite les données personnelles des utilisateurs conformément à la loi gabonaise n°001/2011 portant protection des données à caractère personnel et aux recommandations de la CNPD (Commission Nationale de la Protection des Données).</p>
                 <p>Pour plus de détails, consultez notre <a href="confidentialite.html">Politique de Confidentialité</a>.</p>
             </div>
 
             <div class="chart-card" style="margin-bottom: 20px;">
                 <h2 style="color: var(--primary);">Article 7 - Responsabilité</h2>
-                <p>EmploiGabon SARL agit en tant qu'intermédiaire technique pour la mise en relation entre candidats et recruteurs. Le Site ne saurait être tenu responsable :</p>
+                <p>EwiloGRH SARL agit en tant qu'intermédiaire technique pour la mise en relation entre candidats et recruteurs. Le Site ne saurait être tenu responsable :</p>
                 <ul>
                     <li>De la véracité des informations publiées par les utilisateurs</li>
                     <li>Des décisions de recrutement prises par les entreprises</li>
@@ -103,28 +104,41 @@
 
             <div class="chart-card" style="margin-bottom: 20px;">
                 <h2 style="color: var(--primary);">Article 9 - Résiliation</h2>
-                <p>EmploiGabon SARL se réserve le droit de suspendre ou résilier le compte d'un utilisateur en cas de non-respect des présentes CGU, sans préavis et sans indemnité.</p>
+                <p>EwiloGRH SARL se réserve le droit de suspendre ou résilier le compte d'un utilisateur en cas de non-respect des présentes CGU, sans préavis et sans indemnité.</p>
                 <p>L'utilisateur peut résilier son compte à tout moment depuis son espace personnel.</p>
             </div>
 
             <div class="chart-card" style="margin-bottom: 20px;">
                 <h2 style="color: var(--primary);">Article 10 - Modification des CGU</h2>
-                <p>EmploiGabon SARL se réserve le droit de modifier les présentes CGU à tout moment. Les utilisateurs seront informés des modifications par email ou notification sur le Site. L'utilisation continue du Site après modification vaut acceptation des nouvelles CGU.</p>
+                <p>EwiloGRH SARL se réserve le droit de modifier les présentes CGU à tout moment. Les utilisateurs seront informés des modifications par email ou notification sur le Site. L'utilisation continue du Site après modification vaut acceptation des nouvelles CGU.</p>
             </div>
 
             <div class="chart-card">
                 <h2 style="color: var(--primary);">Article 11 - Droit applicable et juridiction</h2>
                 <p>Les présentes CGU sont soumises au droit gabonais. Tout litige sera soumis à la compétence exclusive des tribunaux de Libreville, Gabon.</p>
-                <p style="margin-top: 20px;"><strong>Contact :</strong> contact@ewilo.ga | +241 01 72 00 00</p>
+                <p style="margin-top: 20px;"><strong>Contact :</strong> dengewilo@gmail.com | +241 74 03 42 70</p>
             </div>
         </div>
     </section>
 
-    <footer class="footer">
-        <div class="container">
-            <div class="footer-bottom"><p>&copy; 2026 EmploiGabon. Tous droits réservés.</p><div class="footer-links"><a href="mentions.html">Mentions légales</a><a href="cgu.html">CGU</a><a href="confidentialite.html">Confidentialité</a></div></div>
-        </div>
-    </footer>
+    <!-- ============================================
+         COMPOSANTS DYNAMIQUES (Footer + Cookies)
+    ============================================ -->
+    <div data-component="footer"></div>
+    <div data-component="cookie-banner"></div>
+
+    <!-- ============================================
+         BOUTON WHATSAPP FLOTTANT
+    ============================================ -->
+    <a href="https://wa.me/24174034270?text=Bonjour%20Ewilo%2C%20j%27ai%20une%20question" class="whatsapp-float" target="_blank" rel="noopener">
+        <i class="fab fa-whatsapp"></i>
+        <span class="whatsapp-tooltip">Contactez-nous sur WhatsApp</span>
+    </a>
+
+    <!-- ============================================
+         SCRIPTS (Ordre important : loader en premier)
+    ============================================ -->
+    <script src="js/components-loader.js"></script>
     <script src="js/app.js"></script>
-</body>
+    <script src="js/utils.js"></script></body>
 </html>

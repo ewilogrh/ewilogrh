@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Politique de Confidentialité - EmploiGabon</title>
+    <title>Politique de Confidentialité - EwiloGRH</title>
     <link rel="stylesheet" href="css/main.css">
     <link rel="stylesheet" href="css/components.css">
     <link rel="stylesheet" href="css/responsive.css">
@@ -11,15 +11,16 @@
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 </head>
 <body>
-    <header class="header">
-        <div class="container">
-            <div class="header-top">
-                <div class="logo"><a href="index.html"><i class="fas fa-briefcase"></i><span>E<span class="highlight">wilo</span></span></a></div>
-                <nav class="nav-desktop"><ul><li><a href="offres.html">Offres</a></li><li><a href="barometre.html">Baromètre</a></li><li><a href="blog.html">Ressources</a></li><li><a href="contact.html">Contact</a></li></ul></nav>
-                <div class="header-actions"><a href="login.html" class="btn btn-outline">Connexion</a><a href="register.html" class="btn btn-primary">Inscription</a></div>
-            </div>
-        </div>
-    </header>
+
+    <!-- ============================================
+         COMPOSANT HEADER (Chargé dynamiquement)
+    ============================================ -->
+    <div data-component="header"></div>
+
+    <!-- ============================================
+         CONTENU PRINCIPAL
+    ============================================ -->
+
 
     <section class="page-header">
         <div class="container">
@@ -33,13 +34,13 @@
             <div class="alert-card" style="background: #e3f2fd; border-left: 4px solid var(--primary); margin-bottom: 30px;">
                 <div class="alert-info">
                     <div class="alert-title"><i class="fas fa-info-circle"></i> Notre engagement</div>
-                    <div class="alert-meta">EmploiGabon SARL s'engage à protéger vos données personnelles conformément à la loi gabonaise n°001/2011 et aux recommandations de la CNPD (Commission Nationale de la Protection des Données).</div>
+                    <div class="alert-meta">EwiloGRH SARL s'engage à protéger vos données personnelles conformément à la loi gabonaise n°001/2011 et aux recommandations de la CNPD (Commission Nationale de la Protection des Données).</div>
                 </div>
             </div>
 
             <div class="chart-card" style="margin-bottom: 20px;">
                 <h2 style="color: var(--primary);">1. Responsable du traitement</h2>
-                <p><strong>EmploiGabon SARL</strong><br>Boulevard Triomphal, Quartier Louis, Libreville, Gabon<br>Email : dpo@ewilo.ga<br>Téléphone : +241 01 72 00 00</p>
+                <p><strong>EwiloGRH SARL</strong><br>Boulevard Triomphal, Quartier Louis, Libreville, Gabon<br>Email : dpo@ewilo.ga<br>Téléphone : +241 74 03 42 70</p>
             </div>
 
             <div class="chart-card" style="margin-bottom: 20px;">
@@ -156,17 +157,30 @@
             <div class="chart-card">
                 <h2 style="color: var(--primary);">12. Contact DPO</h2>
                 <p>Pour toute question relative à cette politique de confidentialité :</p>
-                <p><strong>Délégué à la Protection des Données</strong><br>Email : dpo@ewilo.ga<br>Téléphone : +241 01 72 00 00<br>Adresse : Boulevard Triomphal, Libreville, Gabon</p>
+                <p><strong>Délégué à la Protection des Données</strong><br>Email : dpo@ewilo.ga<br>Téléphone : +241 74 03 42 70<br>Adresse : Boulevard Triomphal, Libreville, Gabon</p>
                 <p style="margin-top: 20px;"><em>Dernière mise à jour : 1er septembre 2026</em></p>
             </div>
         </div>
     </section>
 
-    <footer class="footer">
-        <div class="container">
-            <div class="footer-bottom"><p>&copy; 2026 EmploiGabon. Tous droits réservés.</p><div class="footer-links"><a href="mentions.html">Mentions légales</a><a href="cgu.html">CGU</a><a href="confidentialite.html">Confidentialité</a></div></div>
-        </div>
-    </footer>
+    <!-- ============================================
+         COMPOSANTS DYNAMIQUES (Footer + Cookies)
+    ============================================ -->
+    <div data-component="footer"></div>
+    <div data-component="cookie-banner"></div>
+
+    <!-- ============================================
+         BOUTON WHATSAPP FLOTTANT
+    ============================================ -->
+    <a href="https://wa.me/24174034270?text=Bonjour%20Ewilo%2C%20j%27ai%20une%20question" class="whatsapp-float" target="_blank" rel="noopener">
+        <i class="fab fa-whatsapp"></i>
+        <span class="whatsapp-tooltip">Contactez-nous sur WhatsApp</span>
+    </a>
+
+    <!-- ============================================
+         SCRIPTS (Ordre important : loader en premier)
+    ============================================ -->
+    <script src="js/components-loader.js"></script>
     <script src="js/app.js"></script>
-</body>
+    <script src="js/utils.js"></script></body>
 </html>

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Erreur serveur - EwiloGRH</title>
+<link rel="stylesheet" href="css/main.css">
+<link rel="stylesheet" href="css/components.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+.error-page { min-height: 100vh; display: flex; align-items: center; justify-content: center; background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%); color: white; text-align: center; padding: 40px 20px; }
+.error-content { max-width: 600px; }
+.error-code { font-size: 10rem; font-weight: 700; line-height: 1; margin-bottom: 20px; text-shadow: 0 10px 30px rgba(0,0,0,0.2); }
+.error-title { font-size: 2rem; margin-bottom: 15px; }
+.error-subtitle { font-size: 1.1rem; opacity: 0.95; margin-bottom: 40px; }
+.error-actions { display: flex; gap: 15px; justify-content: center; flex-wrap: wrap; }
+.error-actions .btn { padding: 15px 30px; font-size: 1rem; }
+.btn-white { background: white; color: #1e3c72; }
+.btn-white:hover { background: #f8f9fa; transform: translateY(-2px); }
+.btn-outline-white { background: transparent; color: white; border: 2px solid white; }
+.btn-outline-white:hover { background: white; color: #1e3c72; }
+.status-indicator { display: inline-flex; align-items: center; gap: 10px; background: rgba(255,255,255,0.15); padding: 10px 20px; border-radius: 30px; margin-bottom: 30px; backdrop-filter: blur(10px); }
+.status-dot { width: 10px; height: 10px; background: #ffc107; border-radius: 50%; animation: pulse 2s infinite; }
+@keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.5; } }
+</style>
+</head>
+<body>
+<div class="error-page">
+<div class="error-content">
+<div class="status-indicator">
+<span class="status-dot"></span>
+<span>Incident en cours de résolution</span>
+</div>
+<div class="error-code">500</div>
+<h1 class="error-title">Erreur interne du serveur</h1>
+<p class="error-subtitle">Nous rencontrons actuellement un problème technique. Notre équipe est informée et travaille à résoudre la situation. Veuillez réessayer dans quelques instants.</p>
+
+<div class="error-actions">
+<button class="btn btn-white" onclick="window.location.reload()"><i class="fas fa-sync"></i> Rafraîchir la page</button>
+<a href="index.html" class="btn btn-outline-white"><i class="fas fa-home"></i> Accueil</a>
+<a href="https://wa.me/24174034270" class="btn btn-outline-white" target="_blank"><i class="fab fa-whatsapp"></i> WhatsApp</a>
+</div>
+
+<div style="margin-top: 50px; padding: 25px; background: rgba(255,255,255,0.1); border-radius: 12px; backdrop-filter: blur(10px);">
+<h3 style="margin-bottom: 15px;"><i class="fas fa-life-ring"></i> Besoin d'aide immédiate ?</h3>
+<p style="margin-bottom: 15px; opacity: 0.9;">Contactez notre support disponible 24h/24</p>
+<div style="display: flex; gap: 15px; justify-content: center; flex-wrap: wrap;">
+<a href="mailto:dengewilo@gmail.com" style="color: white;"><i class="fas fa-envelope"></i> dengewilo@gmail.com</a>
+<a href="tel:+24174034270" style="color: white;"><i class="fas fa-phone"></i> +241 74 03 42 70</a>
+</div>
+</div>
+
+<div style="margin-top: 30px; font-size: 0.85rem; opacity: 0.7;">
+<p>Code d'erreur : <code id="errorCode">ERR-500-<span id="timestamp"></span></code></p>
+<p style="margin-top: 10px;">Conservez ce code si vous contactez le support</p>
+</div>
+</div>
+</div>
+
+<script>
+document.getElementById('timestamp').textContent = Date.now();
+console.error('500 - Erreur serveur:', window.location.href);
+// Auto-refresh après 60s
+setTimeout(() => { window.location.reload(); }, 60000);
+</script>
+</body>
+</html>

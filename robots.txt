@@ -1,5 +1,5 @@
 # ============================================
-# EMPLOI GABON - ROBOTS.TXT
+# EWILO GRH - ROBOTS.TXT
 # Instructions pour les crawlers
 # ============================================
 
@@ -52,7 +52,7 @@ Disallow: /*?session=
 Disallow: /*?token=
 
 # Sitemaps
-Sitemap: https://ewilo.ga/sitemap.xml
+Sitemap: https://ewilogrh.rf.gd/sitemap.xml
 
 # ============================================
 # Instructions spécifiques par crawler
@@ -95,4 +95,4 @@ Allow: /offre-detail.html
 # ============================================
 # Host
 # ============================================
-Host: https://ewilo.ga
+Host: https://ewilogrh.rf.gd

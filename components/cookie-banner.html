@@ -1,0 +1,124 @@
+<!-- ============================================
+BANDEAU COOKIES - EWILOGRH
+Conforme Loi n°001/2011 (CNPD Gabon)
+============================================ -->
+<div id="cookieBanner" class="cookie-banner" style="display: none; position: fixed; bottom: 0; left: 0; right: 0; background: white; box-shadow: 0 -5px 20px rgba(0,0,0,0.15); padding: 20px; z-index: 9999;">
+<div class="container" style="display: flex; gap: 20px; align-items: center; flex-wrap: wrap;">
+<div style="flex: 1; min-width: 300px;">
+<h4 style="color: var(--primary); margin-bottom: 8px;"><i class="fas fa-cookie-bite"></i> Nous respectons votre vie privée</h4>
+<p style="margin: 0; font-size: 0.9rem; color: var(--gray);">
+EwiloGRH utilise des cookies pour améliorer votre expérience. 
+Conformément à la loi gabonaise n°001/2011, vous pouvez accepter, refuser ou personnaliser.
+<a href="cookies.html" style="color: var(--primary);">En savoir plus</a>
+</p>
+</div>
+<div style="display: flex; gap: 10px; flex-wrap: wrap;">
+<button class="btn btn-outline" onclick="rejectCookies()" style="padding: 10px 20px;">
+<i class="fas fa-times"></i> Tout refuser
+</button>
+<button class="btn btn-outline" onclick="customizeCookies()" style="padding: 10px 20px;">
+<i class="fas fa-cog"></i> Personnaliser
+</button>
+<button class="btn btn-primary" onclick="acceptAllCookies()" style="padding: 10px 20px;">
+<i class="fas fa-check"></i> Tout accepter
+</button>
+</div>
+</div>
+</div>
+
+<!-- Modal personnalisation -->
+<div id="cookieModal" class="modal-overlay" style="display: none;">
+<div class="modal" style="max-width: 600px;">
+<div class="modal-header">
+<h2><i class="fas fa-cog"></i> Personnaliser les cookies</h2>
+<button class="modal-close" onclick="closeCookieModal()"><i class="fas fa-times"></i></button>
+</div>
+<div style="padding: 20px 0;">
+<div style="display: flex; flex-direction: column; gap: 15px;">
+<label style="display: flex; justify-content: space-between; align-items: center; padding: 15px; background: var(--light); border-radius: var(--radius);">
+<div>
+<strong>Cookies essentiels</strong>
+<p style="margin: 5px 0 0; font-size: 0.85rem; color: var(--gray);">Nécessaires au fonctionnement du site</p>
+</div>
+<input type="checkbox" checked disabled>
+</label>
+<label style="display: flex; justify-content: space-between; align-items: center; padding: 15px; background: var(--light); border-radius: var(--radius);">
+<div>
+<strong>Cookies analytiques</strong>
+<p style="margin: 5px 0 0; font-size: 0.85rem; color: var(--gray);">Mesure d'audience (Google Analytics)</p>
+</div>
+<input type="checkbox" id="cookieAnalytics">
+</label>
+<label style="display: flex; justify-content: space-between; align-items: center; padding: 15px; background: var(--light); border-radius: var(--radius);">
+<div>
+<strong>Cookies fonctionnels</strong>
+<p style="margin: 5px 0 0; font-size: 0.85rem; color: var(--gray);">Mémorisation de vos préférences</p>
+</div>
+<input type="checkbox" id="cookieFunctional" checked>
+</label>
+</div>
+<div style="display: flex; gap: 10px; margin-top: 20px; justify-content: flex-end;">
+<button class="btn btn-outline" onclick="closeCookieModal()">Annuler</button>
+<button class="btn btn-primary" onclick="saveCookiePreferences()">Enregistrer mes choix</button>
+</div>
+</div>
+</div>
+</div>
+
+<script>
+(function() {
+    const consent = localStorage.getItem('cookie_consent');
+    if (!consent) {
+        setTimeout(() => {
+            document.getElementById('cookieBanner').style.display = 'block';
+        }, 1000);
+    }
+})();
+
+function acceptAllCookies() {
+    localStorage.setItem('cookie_consent', JSON.stringify({
+        essential: true,
+        analytics: true,
+        functional: true,
+        date: new Date().toISOString()
+    }));
+    document.getElementById('cookieBanner').style.display = 'none';
+    initAnalytics();
+}
+
+function rejectCookies() {
+    localStorage.setItem('cookie_consent', JSON.stringify({
+        essential: true,
+        analytics: false,
+        functional: false,
+        date: new Date().toISOString()
+    }));
+    document.getElementById('cookieBanner').style.display = 'none';
+}
+
+function customizeCookies() {
+    document.getElementById('cookieModal').style.display = 'flex';
+}
+
+function closeCookieModal() {
+    document.getElementById('cookieModal').style.display = 'none';
+}
+
+function saveCookiePreferences() {
+    const consent = {
+        essential: true,
+        analytics: document.getElementById('cookieAnalytics').checked,
+        functional: document.getElementById('cookieFunctional').checked,
+        date: new Date().toISOString()
+    };
+    localStorage.setItem('cookie_consent', JSON.stringify(consent));
+    closeCookieModal();
+    document.getElementById('cookieBanner').style.display = 'none';
+    if (consent.analytics) initAnalytics();
+}
+
+function initAnalytics() {
+    // Initialiser Google Analytics si accepté
+    console.log('Analytics activé');
+}
+</script>

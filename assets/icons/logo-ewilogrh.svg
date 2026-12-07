@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 100" role="img" aria-label="EwiloGRH">
+  <defs>
+    <linearGradient id="grad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#0B6E4F;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#08A775;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  <!-- Icône : bonhomme + briefcase stylisé -->
+  <g transform="translate(10,15)">
+    <circle cx="30" cy="20" r="12" fill="url(#grad)"/>
+    <path d="M 15 45 Q 30 30 45 45 L 45 65 L 15 65 Z" fill="url(#grad)"/>
+    <rect x="50" y="35" width="25" height="18" rx="2" fill="#1a1a1a"/>
+    <rect x="58" y="32" width="9" height="5" rx="1" fill="none" stroke="#1a1a1a" stroke-width="2"/>
+  </g>
+  <!-- Texte -->
+  <text x="100" y="58" font-family="Poppins, Arial, sans-serif" font-size="42" font-weight="700" fill="#1a1a1a">
+    Ewilo<tspan fill="url(#grad)">GRH</tspan>
+  </text>
+  <text x="100" y="80" font-family="Poppins, Arial, sans-serif" font-size="12" font-weight="400" fill="#6c757d" letter-spacing="2">
+    RECRUTEMENT DIGITAL • GABON
+  </text>
+</svg>

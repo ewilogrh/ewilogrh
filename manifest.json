@@ -1,6 +1,6 @@
 {
-    "name": "EmploiGabon - Plateforme d'Emploi au Gabon",
-    "short_name": "EmploiGabon",
+    "name": "EwiloGRH - Plateforme d'Emploi au Gabon",
+    "short_name": "EwiloGRH",
     "description": "Toutes les offres d'emploi du Gabon en un seul endroit. Agrégateur national + Outils candidats et recruteurs.",
     "start_url": "/index.html",
     "display": "standalone",
@@ -59,7 +59,7 @@
             "sizes": "1280x720",
             "type": "image/png",
             "platform": "wide",
-            "label": "Page d'accueil EmploiGabon"
+            "label": "Page d'accueil EwiloGRH"
         },
         {
             "src": "assets/screenshots/offres.png",
