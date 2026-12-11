@@ -1,7 +1,18 @@
 {
-  "updated": "2026-12-10 11:52",
+  "updated": "2026-12-11 04:56",
   "count": 63,
   "jobs": [
+    {
+      "titre": "Accompagnant Éducatif Spécialisé (H/F)",
+      "url": "https://www.altemploi5.com/offre/01-accompagnant-educatif-specialise-h-f/",
+      "source": "Altemploi Gabon",
+      "ville": "Libreville",
+      "type": "Emploi",
+      "contrat": "CDD",
+      "niveau": "Bac +2",
+      "date": "2026-12-10",
+      "whatsapp_number": "24174034270"
+    },
     {
       "titre": "Assistant Administratif (H/F)",
       "url": "https://www.altemploi5.com/offre/01-assistant-administratif-h-f-2/",
@@ -36,17 +47,6 @@
       "whatsapp_number": "24174034270"
     },
     {
-      "titre": "Responsable Système et Réseaux (H/F)",
-      "url": "https://www.altemploi5.com/offre/01-responsable-systeme-et-reseaux-h-f/",
-      "source": "Altemploi Gabon",
-      "ville": "Libreville",
-      "type": "Emploi",
-      "contrat": "CDI",
-      "niveau": "Bac +3",
-      "date": "2026-12-02",
-      "whatsapp_number": "24174034270"
-    },
-    {
       "titre": "Accounting & Tax Manager - Gabon (F/H)",
       "url": "https://www.michaelpageafrica.com/fr/job-detail/accounting-tax-manager-gabon-fh/ref/jn-102026-7128699",
       "source": "Michael Page Africa",
@@ -55,6 +55,28 @@
       "contrat": "",
       "niveau": "",
       "date": "",
+      "whatsapp_number": "24174034270"
+    },
+    {
+      "titre": "Assistante de Direction - Libreville",
+      "url": "https://www.emploi.ga/offre-emploi-gabon/assistante-direction-libreville-448358",
+      "source": "Emploi.ga",
+      "ville": "Libreville",
+      "type": "Emploi",
+      "contrat": "",
+      "niveau": "",
+      "date": "2026-12-10",
+      "whatsapp_number": "24174034270"
+    },
+    {
+      "titre": "Chef d´Atelier Maritime et Levage (H/F) - NKOK",
+      "url": "https://www.emploi.ga/offre-emploi-gabon/chef-atelier-maritime-levage-hf-nkok-448112",
+      "source": "Emploi.ga",
+      "ville": "Gabon",
+      "type": "Emploi",
+      "contrat": "",
+      "niveau": "",
+      "date": "2026-12-10",
       "whatsapp_number": "24174034270"
     },
     {
@@ -469,28 +491,6 @@
       "url": "https://www.emploi.ga/offre-emploi-gabon/manager-institut-beaute-angondje-444470",
       "source": "Emploi.ga",
       "ville": "Gabon",
-      "type": "Emploi",
-      "contrat": "",
-      "niveau": "",
-      "date": "2026-12-09",
-      "whatsapp_number": "24174034270"
-    },
-    {
-      "titre": "Chauffeur Mécanicien - La lopé",
-      "url": "https://www.emploi.ga/offre-emploi-gabon/chauffeur-mecanicien-lope-444876",
-      "source": "Emploi.ga",
-      "ville": "Gabon",
-      "type": "Emploi",
-      "contrat": "",
-      "niveau": "",
-      "date": "2026-12-09",
-      "whatsapp_number": "24174034270"
-    },
-    {
-      "titre": "Agent Opérationnel - Libreville",
-      "url": "https://www.emploi.ga/offre-emploi-gabon/agent-operationnel-libreville-445463",
-      "source": "Emploi.ga",
-      "ville": "Libreville",
       "type": "Emploi",
       "contrat": "",
       "niveau": "",
