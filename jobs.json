@@ -1,49 +1,38 @@
 {
-  "updated": "2026-12-17 12:00",
-  "count": 28,
+  "updated": "2026-12-17 17:45",
+  "count": 27,
   "jobs": [
     {
-      "titre": "Data Analyst (H/F)",
-      "url": "https://www.altemploi5.com/offre/01-data-analyst-h-f/",
-      "source": "Altemploi Gabon",
-      "ville": "Libreville",
-      "type": "Emploi",
-      "contrat": "CDI",
-      "niveau": "Bac +5",
-      "date": "2026-12-17",
-      "whatsapp_number": "24174034270"
-    },
-    {
-      "titre": "Directeur Administratif et Financier (H/F)",
-      "url": "https://www.altemploi5.com/offre/01-directeur-administratif-et-financier-h-f/",
-      "source": "Altemploi Gabon",
-      "ville": "Libreville",
-      "type": "Emploi",
-      "contrat": "CDI",
-      "niveau": "Bac +5",
-      "date": "2026-12-17",
-      "whatsapp_number": "24174034270"
-    },
-    {
-      "titre": "Responsable des Ressources Humaines (H/F)",
-      "url": "https://www.altemploi5.com/offre/01-responsable-des-ressources-humaines-h-f-3/",
+      "titre": "Assistant en Communication Digitale (H/F)",
+      "url": "https://www.altemploi5.com/offre/01-assistant-en-communication-digitale-h-f/",
       "source": "Altemploi Gabon",
       "ville": "Libreville",
       "type": "Emploi",
       "contrat": "CDD",
-      "niveau": "Bac +5",
-      "date": "2026-12-16",
+      "niveau": "Bac +3",
+      "date": "2026-12-17",
       "whatsapp_number": "24174034270"
     },
     {
-      "titre": "Responsable Juridique H/F",
-      "url": "https://www.altemploi5.com/offre/01-responsable-juridique-h-f-4/",
+      "titre": "Assistant Marketing & Commercial (H/F)",
+      "url": "https://www.altemploi5.com/offre/01-assistant-marketing-commercial-h-f/",
       "source": "Altemploi Gabon",
       "ville": "Libreville",
       "type": "Emploi",
       "contrat": "CDD",
-      "niveau": "Bac +5",
-      "date": "2026-12-16",
+      "niveau": "Bac +3",
+      "date": "2026-12-17",
+      "whatsapp_number": "24174034270"
+    },
+    {
+      "titre": "Assistant Comptable (H/F)",
+      "url": "https://www.altemploi5.com/offre/01-assistant-comptable-h-f-3/",
+      "source": "Altemploi Gabon",
+      "ville": "Libreville",
+      "type": "Emploi",
+      "contrat": "CDD",
+      "niveau": "Bac +3",
+      "date": "2026-12-17",
       "whatsapp_number": "24174034270"
     },
     {
